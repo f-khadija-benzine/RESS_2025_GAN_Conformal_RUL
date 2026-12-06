@@ -7,30 +7,30 @@
 
 \subsection{Role of Each Contribution}
 
-The three contributions do not act in the same way. Multi-task learning
-(C2) is the only component that improves the point prediction, and its
+The three components do not act in the same way. Multi-task learning
+is the only component that improves the point prediction, and its
 effect is largest on the healthy windows, where the stage task gives
 the encoder an explicit signal that the RUL target is flat. Its role
 does not end with accuracy: its stage head supplies the grouping that
-makes the conformal intervals of C3 about 20\% narrower than a single
+makes the conformal intervals about 20\% narrower than a single
 quantile over the whole life, at nominal coverage. The auxiliary task
 therefore serves twice, first to shape the representation and then to
 condition the uncertainty, and a single network provides the RUL, the
-stage and the interval.\\
+stage and the interval.
 
-The calibration scheme of C3 mattered more than any modelling choice
+The calibration scheme mattered more than any modelling choice
 for the validity of the intervals. With two calibration bearings, no
 version of the intervals reached its target, including the version
 grouped by the true stage. With CV+, every version came close to it.
 On a dataset of fifteen units, the number of bearings that inform the
 calibration is the binding constraint, and a held-out calibration split
 spends too few of them. The price is computational: CV+ trains $K$
-models per fold instead of one.\\
+models per fold instead of one.
 
-Generative augmentation (C1) produced windows that are hard to
+Generative augmentation produced windows that are hard to
 distinguish from real ones and as diverse, but it did not change
 accuracy or interval quality beyond the seed-to-seed variability, alone
-or combined with C2. The duplication control points to the reason: the
+or combined with multi-task learning. The duplication control points to the reason: the
 predictor did not improve when the number of real near-failure windows
 was increased either, so it was not limited by their number. Earlier
 GAN studies on XJTU-SY report gains of 15--30\% in
@@ -53,7 +53,7 @@ that miss most of its near-failure windows. No calibration scheme can
 repair such errors, as the bearing-balanced variant confirms, because
 they come from degradation behaviour that the other bearings do not
 exhibit. Reporting coverage per bearing is therefore necessary to
-interpret an aggregate coverage on a dataset of this size.\\
+interpret an aggregate coverage on a dataset of this size.
 
 Conditioning on the predicted stage also moves coverage between stages.
 The guarantee holds within the predicted stages, and on the true stages

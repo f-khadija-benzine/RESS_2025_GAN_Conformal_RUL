@@ -24,7 +24,7 @@ heimes_recurrent_2008}. Their performance, however, is strongly
 conditioned on the volume, quality, and representativeness of the
 available training data, a dependency that becomes critical in
 industrial prognostics where run-to-failure experiments are both costly
-and time-consuming~\cite{s25144481, pan2025remaining}.\\
+and time-consuming~\cite{s25144481, pan2025remaining}.
 
 Within the data-driven paradigm, early efforts relied on shallow
 machine learning algorithms such as Artificial Neural
@@ -54,7 +54,7 @@ horizons through gated mechanisms~\cite{inproceedingsLSTM}. Standard
 LSTM architectures, however, tend to prioritize information from the
 later parts of the input sequence, potentially ignoring critical
 early-stage degradation signals that are often informative for bearing
-prognostics~\cite{bai_towards_2024}.\\
+prognostics~\cite{bai_towards_2024}.
 
 To capture degradation dynamics in both temporal directions,
 Bidirectional LSTM (BiLSTM) networks have emerged as a particularly
@@ -94,7 +94,7 @@ as the current state of the art, while
 Palaniappan et al.~\cite{palaniappan_systematic_2026} systematically
 examined AI-based approaches across multiple bearing benchmark datasets
 and reached a similar conclusion regarding the superiority of hybrid
-deep learning models.\\
+deep learning models.
 
 Although these architectures are frequently evaluated on the XJTU-SY
 benchmark, their reported errors are difficult to compare directly. A
@@ -111,7 +111,7 @@ that a single headline number conveys little without its accompanying
 protocol. This observation motivates the explicit reporting convention
 adopted in this work, in which every reported error is qualified by its
 scale, scoring window, and aggregation, so that it can be interpreted
-unambiguously against the literature.\\
+unambiguously against the literature.
 
 Despite these architectural advances, a fundamental limitation
 persists: the performance of all data-driven models is ultimately
@@ -150,7 +150,7 @@ the degradation trajectories preceding failure. This observation
 motivates the generative data augmentation approach developed in
 Section~\ref{sec:gan_augmentation}, which specifically targets the
 underrepresented near-failure regime through stage-conditioned
-synthetic data generation.\\
+synthetic data generation.
 
 A second limitation, closely related to the first, concerns the
 absence of uncertainty quantification in the majority of reviewed deep
@@ -188,7 +188,7 @@ realistic degradation trajectories that augment the training set and
 improve prediction accuracy. This section reviews the current
 landscape of GAN-based augmentation for RUL prediction and identifies
 three specific limitations of existing approaches that the proposed
-framework addresses.\\
+framework addresses.
 
 The effectiveness of GAN augmentation for RUL has been demonstrated
 across diverse equipment domains and GAN architectures.
@@ -224,7 +224,7 @@ It should be noted, however, that these reported gains are almost
 invariably expressed as relative reductions against a study-specific
 baseline rather than as absolute, protocol-qualified errors, which,
 as noted in Section~\ref{sec:dl_rul}, limits their comparability
-across studies.\\
+across studies.
 
 Despite these encouraging results, a first limitation of the existing
 literature concerns the representation of the input data fed to the
@@ -250,7 +250,7 @@ C-MAPSS and FEMTO. However, none of these multivariate approaches
 target bearing datasets, where the sensor dimensionality is lower but
 the cross-channel correlations between horizontal and vertical
 vibration signals are physically significant for degradation
-characterization.\\
+characterization.
 
 A second limitation concerns the conditioning strategy of the
 generator. Most existing GANs generate degradation trajectories
@@ -276,7 +276,7 @@ conditioned on degradation stage for C-MAPSS augmentation, achieving
 up to 27.3\% RMSE improvement. Nevertheless, none of these
 stage-conditioned approaches have been applied to bearing datasets,
 where degradation stages can be automatically derived from health
-indicator trajectories without requiring external annotation.\\
+indicator trajectories without requiring external annotation.
 
 A third and critical limitation is the near-complete absence of
 rigorous uncertainty quantification in GAN-augmented RUL frameworks,
@@ -306,7 +306,7 @@ reliability engineering perspective: a point estimate of
 RUL without a calibrated prediction interval provides insufficient
 information for risk-informed maintenance scheduling, where the
 consequence of overestimation---predicting a component will last
-longer than it actually does---is a potential safety hazard.\\
+longer than it actually does---is a potential safety hazard.
 
 These three limitations (scalar health indicator input,
 unconditional generation, and the unexamined interaction between
@@ -330,7 +330,7 @@ both using parametric methods without coverage guarantees. This section
 reviews the broader landscape of uncertainty quantification (UQ)
 methods for RUL prediction to situate conformal prediction within the
 existing literature and to identify why its interaction with generative
-augmentation remains unexplored.\\
+augmentation remains unexplored.
 
 Parametric UQ methods represent the most widely adopted approach in
 the RUL literature. Bayesian Neural Networks (BNNs) have been applied
@@ -372,7 +372,7 @@ data, requiring post-processing corrections to mitigate
 overconfidence. Similarly, Lu et al.~\cite{lu_joint_2022}, the only
 study combining GAN augmentation with parametric UQ, showed through
 reliability curves that their Gaussian layer produces systematically
-overconfident intervals on the XJTU-SY bearing dataset.\\
+overconfident intervals on the XJTU-SY bearing dataset.
 
 Quantile regression and VAE-based approaches offer partially
 distribution-free alternatives but introduce their own limitations.
@@ -392,7 +392,7 @@ inseparable from the generative model, making it impossible to
 independently evaluate the contribution of data augmentation versus
 uncertainty estimation---a methodological limitation that the proposed
 framework avoids by deliberately separating the generative component
-(the GAN) from the UQ component (conformal prediction).\\
+(the GAN) from the UQ component (conformal prediction).
 
 Conformal prediction has recently emerged as a principled alternative
 that provides distribution-free, finite-sample coverage guarantees
@@ -434,7 +434,7 @@ Xu et al.~\cite{xu_novel_2026} paired Bayesian deep learning with
 split conformal prediction on C-MAPSS and a lithium-ion battery
 dataset; and
 Wen et al.~\cite{en19020414} combined MC Dropout with inductive
-conformal prediction for battery RUL.\\
+conformal prediction for battery RUL.
 
 Only very recently has conformal prediction been applied to bearing
 RUL specifically, in two concurrent 2026 studies.
@@ -464,7 +464,7 @@ stages places the strongest demands on the calibration procedure. Second, and mo
 fundamentally, both calibrate a model trained on real data only (Wang
 et al.) or on physics-simulated data (Bott et al.); neither employs
 generative adversarial augmentation, and neither investigates how such
-augmentation affects conformal coverage.\\
+augmentation affects conformal coverage.
 
 Three gaps therefore persist in the conformal prediction literature for
 RUL estimation. First, no study examines the effect of generative
@@ -504,7 +504,7 @@ identification, both of which share informative features with RUL
 regression: the temporal patterns that distinguish fault types or
 degradation stages are often the same patterns that characterize
 degradation severity. This section reviews the growing body of
-multi-task learning research for RUL prediction.\\
+multi-task learning research for RUL prediction.
 
 The effectiveness of multi-task learning for RUL has been
 demonstrated through two dominant formulations. The first combines
@@ -531,7 +531,7 @@ Liu et al.~\cite{11434241} proposed MSDA-Net, combining a
 sensor-wise CNN with a BiLSTM and dual attention for joint failure
 classification and RUL estimation on C-MAPSS, explicitly
 identifying the absence of uncertainty quantification as a
-limitation and recommending Bayesian methods for future work.\\
+limitation and recommending Bayesian methods for future work.
 
 The second formulation combines RUL regression with health state or
 degradation stage assessment. This approach has gained particular
@@ -568,7 +568,7 @@ identification and continuous RUL regression on a large-scale
 bearing dataset, with a weighted MSE loss that emphasizes the
 near-failure regime, an approach that addresses the same
 data imbalance problem as the proposed GAN augmentation, but
-through loss weighting rather than synthetic data generation.\\
+through loss weighting rather than synthetic data generation.
 
 Despite these advances, three critical gaps persist in the
 multi-task RUL literature. The first concerns the combination of
@@ -590,7 +590,7 @@ data scarcity that limits single-task models. The proposed framework
 addresses this gap by training the multi-task BiLSTM on
 GAN-augmented data conditioned on degradation stage, simultaneously
 enriching the training set for both the RUL regression and stage
-classification heads.\\
+classification heads.
 
 The second gap concerns uncertainty quantification. Among the
 reviewed multi-task studies, only a minority incorporate any form
@@ -610,7 +610,7 @@ with conformal prediction on N-CMAPSS, achieving 97.3\% empirical
 coverage, but without generative augmentation and only on turbofan
 engine data. The proposed framework extends this direction by
 combining conformal prediction with both multi-task learning and GAN
-augmentation on bearing datasets.\\
+augmentation on bearing datasets.
 
 The third gap concerns the choice and derivation of auxiliary task
 labels. The majority of fault-based multi-task studies require
@@ -641,7 +641,7 @@ The preceding review reveals that while substantial progress has been
 made in each individual research direction, no existing study
 simultaneously addresses the compounding limitations that
 constrain the reliability of bearing RUL prediction in
-safety-critical industrial settings.\\
+safety-critical industrial settings.
 
 Section~\ref{sec:dl_rul} established that deep learning architectures,
 particularly BiLSTM networks with attention mechanisms, have
@@ -651,7 +651,7 @@ quantity and distribution of their training data: the critical
 near-failure regime is systematically underrepresented in
 run-to-failure experiments, and the reported errors are difficult to
 compare across studies because evaluation protocols are rarely stated
-in full.\\
+in full.
 
 Section~\ref{sec:gan_augmentation} showed that GAN-based data
 augmentation effectively mitigates near-failure data scarcity, with
@@ -660,7 +660,7 @@ approaches operate predominantly on scalar health indicators rather
 than multivariate sensor sequences, generate degradation trajectories
 without conditioning on degradation stage, and evaluate the
 augmentation exclusively through point accuracy, leaving its effect on
-the calibration of prediction intervals entirely unexamined.\\
+the calibration of prediction intervals entirely unexamined.
 
 Section~\ref{sec:uq_rul} demonstrated that uncertainty quantification
 for RUL prediction is a rapidly growing field, with parametric methods
@@ -671,7 +671,7 @@ finite-sample coverage guarantees. It has only very recently been
 applied to bearing RUL, by two concurrent 2026 studies, and in both
 cases to a model trained without generative augmentation, with coverage
 reported only in aggregate rather than within the critical near-failure
-regime.\\
+regime.
 
 Section~\ref{sec:multitask_rul} established that multi-task learning
 improves RUL accuracy through shared representation learning,
@@ -679,7 +679,7 @@ with degradation stage classification emerging as a particularly
 effective auxiliary task for bearing applications. However, no
 existing multi-task framework simultaneously incorporates generative
 augmentation to address near-failure data scarcity and conformal
-prediction to provide coverage-guaranteed intervals.\\
+prediction to provide coverage-guaranteed intervals.
 
 Table~\ref{tab:comparison} provides a systematic comparison of the
 proposed framework against the most relevant existing methods across
@@ -709,7 +709,7 @@ intervals over and above its effect on point accuracy.
 %  Qualitative comparison table (seven dimensions)
 % ============================================================
 
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
 \caption{Comparison of the proposed framework against existing methods.}
 \label{tab:comparison}
@@ -765,4 +765,4 @@ Gao et al.~\cite{gao_bmtr-former_2026}      & 2026 & \texttimes & \checkmark & \
 GL: Gaussian layer. WP: Wiener process. CP: conformal prediction.
 MDN: mixture density network. BDL: Bayesian deep learning.
 --: no uncertainty quantification.
-\end{table}
+\end{table*}
