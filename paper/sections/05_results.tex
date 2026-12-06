@@ -53,13 +53,13 @@ separate cluster. The per-feature distributions of
 Fig.~\ref{fig:feature_dist} coincide for all twenty features,
 including the bimodal shape of the amplitude features near failure.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/04_tsne_real_vs_synthetic.png}
   \caption{t-SNE embedding of real (blue) and synthetic (red)
   near-failure windows for each fold.}
   \label{fig:tsne}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[htbp]
   \centering
@@ -108,14 +108,14 @@ stage. Multi-task learning is the component that improves accuracy.
 It lowers the near-failure RMSE from 0.225 to 0.216, and to 0.206 when
 combined with augmentation, the lowest and least variable value. The
 effect is larger over the whole life: the overall RMSE falls from 0.385
-to 0.297 with C2 and to 0.291 with both components. Most of this gain
+to 0.297 with multi-task learning and to 0.291 with both components. Most of this gain
 comes from the healthy windows, whose error is the largest and most
 variable in the baseline (0.392 $\pm$ 0.290) and drops to about 0.26
-with C2. Augmentation alone leaves the near-failure RMSE unchanged
+with multi-task learning. Augmentation alone leaves the near-failure RMSE unchanged
 (0.226) and lowers the overall RMSE from 0.385 to 0.347, a difference
 within the seed-to-seed variability of that metric.
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
 \caption{RMSE (normalised RUL, per bearing) by stage, mean $\pm$
 standard deviation over five seeds. Point estimate: mean of the four
@@ -135,9 +135,9 @@ Baseline & $0.392 \pm 0.290$ & $0.360 \pm 0.120$ & $0.225 \pm 0.041$ & $0.339 \p
 +GAN+MT  & $0.266 \pm 0.166$ & $0.280 \pm 0.075$ & $\mathbf{0.206 \pm 0.026}$ & $\mathbf{0.275 \pm 0.041}$ & $\mathbf{0.291 \pm 0.098}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-The stage on which C3 is conditioned is recognised with an accuracy of
+The stage on which the intervals are conditioned is recognised with an accuracy of
 $0.722 \pm 0.021$ by the stage network of the configurations without
 augmentation, and $0.706 \pm 0.018$ by the stage head of the full
 framework. Near-failure windows are found reliably, with a recall of
@@ -201,7 +201,7 @@ All remaining results use CV+.
 \subsection{Interval Quality and Stage Conditioning}
 \label{sec:res_intervals}
 
-Table~\ref{tab:intervals} compares the three versions of C3 for the
+Table~\ref{tab:intervals} compares the three versions of the conformal layer for the
 four configurations.
 
 \begin{table*}[!htbp]
@@ -253,7 +253,7 @@ comes from the healthy windows, whose intervals narrow from 0.74 to
 stages, on which the guarantee is defined, the full framework covers
 $0.941 \pm 0.037$ of the windows predicted healthy,
 $0.895 \pm 0.072$ of those predicted in early degradation and
-$0.937 \pm 0.035$ of those predicted near failure.\\
+$0.937 \pm 0.035$ of those predicted near failure.
 
 \textit{Cost of stage errors.} Measured on the true stages, the
 predicted-stage version over-covers the near-failure windows
@@ -264,15 +264,15 @@ intervals of 0.54--0.58, about 35\% narrower. The difference follows
 from the precision of Section~\ref{sec:res_accuracy}: early-degradation
 windows predicted as near-failure enter the near-failure calibration
 group with larger residuals and widen its quantile, while the
-near-failure windows themselves receive more width than they need.\\
+near-failure windows themselves receive more width than they need.
 
-\textit{Effect of C1 and C2 on the intervals.} With the predicted
+\textit{Effect of augmentation and multi-task learning on the intervals.} With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). Augmentation leaves
 the width unchanged (0.66) and lowers the overall coverage of the
 single-task model to 0.872, a difference of the order of one seed
-standard deviation. Combined with C2, augmentation gives the same
-width as C2 alone (0.60) and a coverage of 0.917.\\
+standard deviation. Combined with multi-task learning, augmentation
+gives the same width (0.60) and a coverage of 0.917.
 
 \textit{Other confidence levels.} Table~\ref{tab:alpha} reports the
 predicted-stage version at four levels. Coverage follows the nominal
@@ -282,7 +282,7 @@ near-failure coverage stays between 0.95 and 0.97 at every level,
 consistent with the over-coverage described above, and the post-FPT
 coverage remains a few points below target.
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
 \caption{CV+ with predicted-stage conditioning at four confidence
 levels: PICP over all windows, post-FPT and near-failure windows, and
@@ -309,7 +309,7 @@ MPIW over all windows.}
  & 0.80 & 0.882 & 0.823 & 0.946 & 0.56 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 % ------------------------------------------------------------
 \subsection{Coverage per Bearing}
@@ -323,14 +323,15 @@ for each bearing, each tested once over the five folds.
 \centering
 \caption{Per-bearing coverage of the full framework (+GAN+MT, CV+,
 predicted stage, 90\% target), mean over five seeds. $n$: test windows
-(near-failure windows).}
+(near-failure windows). NF: near-failure.}
 \label{tab:per_bearing}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Bearing} & \textbf{$n$} & \textbf{PICP all} &
-\textbf{PICP near-failure} & \textbf{MPIW all} \\
+\textbf{PICP NF} & \textbf{MPIW all} \\
 \midrule
 1-1 & 92 (4)      & 0.95 & 1.00 & 0.80 \\
 1-2 & 130 (43)    & 0.97 & 1.00 & 0.91 \\
@@ -362,7 +363,7 @@ overall while its three near-failure windows are covered; its errors
 lie in the earlier stages. Bearing~3-2, which holds about half of all
 near-failure windows, is fully covered near failure but at 0.84 overall.
 Three of the four weakest bearings (1-4, 2-4 and 3-5) are among the
-shortest-lived of the dataset.\\
+shortest-lived of the dataset.
 
 Because the CV+ quantiles weight every calibration window equally, a
 long bearing such as 3-2 contributes most of the calibration windows of

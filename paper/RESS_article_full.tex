@@ -1,85 +1,96 @@
 % ============================================================
-%  RESS submission — full article
+%  Reliability Engineering & System Safety -- manuscript
+%  Elsevier CAS template, double column (cas-dc.cls, v2.3)
 %  Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main
 %  Bibliography: reference.bib (existing) + new_bib_entries.bib
 % ============================================================
-\documentclass[review]{elsarticle}
+\documentclass[a4paper,fleqn]{cas-dc}
 
+\usepackage[numbers]{natbib}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs, multirow}
-\usepackage{colortbl, xcolor}
+\usepackage[table]{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{rotating}
-\usepackage[hidelinks]{hyperref}
-
-\journal{Reliability Engineering \& System Safety}
 
 \begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\let\printorcid\relax
 
-\begin{frontmatter}
+\shorttitle{Bearing RUL prediction with conformal intervals}
+\shortauthors{F.K. Benzine}
 
-\title{Three-Stage Framework for Bearing Remaining Useful Life
-Prediction: Conditional GAN Augmentation, Multi-task Learning, and
-Conformal Prediction Intervals}
+\title[mode = title]{Three-stage framework for bearing remaining useful
+life prediction: conditional GAN augmentation, multi-task learning, and
+conformal prediction intervals}
 
-\author[ensta]{Fatima Khadija Benzine}
-% \author[...]{Co-author}
-\affiliation[ensta]{organization={IECPS Laboratory, \'Ecole Nationale
-Sup\'erieure de Technologie Avanc\'ee (ENSTA)}, city={Algiers},
-country={Algeria}}
+\author[1]{Fatima Khadija Benzine}
+\cormark[1]
+% \ead{<email>}
+\credit{Conceptualization, Methodology, Software, Formal analysis,
+Writing -- original draft}
+% \author[2]{Co-author}
+% \credit{...}
+
+\affiliation[1]{organization={IECPS Laboratory, \'Ecole Nationale
+Sup\'erieure de Technologie Avanc\'ee (ENSTA)},
+            city={Algiers},
+            country={Algeria}}
+
+\cortext[1]{Corresponding author}
 
 % ============================================================
-%  Front matter: title, abstract, highlights, keywords, Section 1
+%  Front matter (Elsevier CAS template): abstract, highlights,
+%  keywords; then Section 1
 % ============================================================
 
 \begin{abstract}
-Remaining useful life (RUL) predictions support maintenance decisions
-only if their uncertainty is reported reliably, and most reliably in
-the near-failure regime where decisions are taken. That regime is also
-the least represented in run-to-failure data, and the few available
-run-to-failure units leave little data for calibrating uncertainty.
-This paper proposes a three-stage framework for bearing RUL prediction
-that addresses these constraints together. A stage-conditioned
-Wasserstein GAN synthesises complete multivariate near-failure windows
-for training (C1). A multi-task BiLSTM with temporal attention predicts
-the RUL and the degradation stage jointly from a shared encoder (C2).
-Stage-conditional cross-conformal prediction (CV+) turns each point
-prediction into an interval, uses every non-test bearing for
-calibration, and conditions the interval on the stage predicted by
-C2 (C3). Stage labels and RUL targets are derived automatically from a
-guarded health-indicator criterion. On the XJTU-SY dataset, evaluated
-with bearing-level cross-validation over five seeds, multi-task
-learning lowers the near-failure RMSE from 0.225 to 0.206 and the
-overall RMSE from 0.385 to 0.291. Cross-conformal calibration restores
-nominal coverage: 0.917 overall at a 90\% target, against 0.74--0.83
-for split conformal calibrated on two bearings. Conditioning on the
-stage predicted by the multi-task model narrows the intervals of the
-full framework by about 20\% relative to a single quantile, at higher
-coverage.
-Generative augmentation produces realistic windows but does not change
-accuracy or interval quality significantly on its own. A per-bearing
-analysis shows that coverage holds on average over bearings but not
-for every bearing, with the shortest-lived bearings least well
-covered.
+Remaining useful life (RUL) prognostics can inform maintenance
+decisions only when their uncertainty is quantified reliably,
+particularly close to failure. Run-to-failure datasets, however,
+contain few near-failure observations and few units, which limits both
+the training of data-driven models and the calibration of their
+uncertainty. This paper proposes a framework for bearing RUL prediction
+that combines stage-conditioned generative augmentation, multi-task
+learning and conformal prediction. Degradation stages and piecewise
+RUL targets are derived automatically from a health indicator. A
+conditional Wasserstein generative adversarial network synthesises
+multivariate near-failure windows for training. A bidirectional long
+short-term memory network with temporal attention predicts the RUL and
+the degradation stage jointly. Cross-conformal prediction (CV+),
+conditioned on the predicted stage, converts each prediction into an
+interval calibrated on all non-test bearings. On the XJTU-SY dataset,
+with bearing-level cross-validation over five random seeds, multi-task
+learning reduced the near-failure root mean square error from 0.225 to
+0.206 and the whole-life error from 0.385 to 0.291. Cross-conformal
+calibration achieved an empirical coverage of 0.917 at a nominal level
+of 0.90, against 0.74--0.83 for split conformal calibration on two
+bearings, and conditioning on the predicted stage reduced the mean
+interval width by about 20\% relative to an unconditional interval.
+Generative augmentation produced realistic windows but did not change
+accuracy or interval quality significantly. A per-bearing analysis
+shows that coverage holds on average across bearings but not for every
+bearing, the shortest-lived bearings being the least well covered.
 \end{abstract}
 
 \begin{highlights}
-\item Stage labels and piecewise RUL targets derived without manual annotation.
-\item Multi-task RUL and stage learning lowers near-failure and overall RMSE.
-\item Cross-conformal calibration uses all non-test bearings and restores 90\% coverage.
-\item The predicted stage narrows conformal intervals by about 20\% at equal coverage.
-\item Per-bearing coverage exposes the limits of the guarantee on short-lived bearings.
+\item Degradation stages and RUL targets are derived without manual labelling.
+\item Joint RUL and stage learning lowers prediction error near failure.
+\item Cross-conformal calibration on all bearings restores nominal coverage.
+\item Conditioning on the predicted stage narrows intervals by about 20\%.
+\item Per-bearing coverage reveals where the conformal guarantee fails.
 \end{highlights}
 
-\begin{keyword}
+\begin{keywords}
 Remaining useful life \sep Rolling bearings \sep Conformal prediction
 \sep Uncertainty quantification \sep Multi-task learning
 \sep Generative adversarial networks
-\end{keyword}
+\end{keywords}
 
-\end{frontmatter}
+\maketitle
 
 % ------------------------------------------------------------
 \section{Introduction}
@@ -96,7 +107,7 @@ benchmarks such as XJTU-SY~\cite{8576668, lei2019xjtusy}. A point
 estimate alone, however, is a weak basis for a maintenance decision.
 The decision maker must also know how far the true RUL may lie from the
 estimate, and this knowledge matters most close to failure, when the
-cost of an error is highest.\\
+cost of an error is highest.
 
 Three properties of run-to-failure data make this difficult. First,
 bearings spend most of their life in a healthy state, so the
@@ -113,7 +124,7 @@ data. Third, a run-to-failure dataset contains few units: XJTU-SY has
 fifteen bearings. Holding out a calibration set therefore leaves very
 few bearings to represent the variability between units, and the
 coverage guarantee, which is formally marginal, may not hold where it
-is needed.\\
+is needed.
 
 Each of these difficulties has been addressed separately. Generative
 adversarial networks have been used to enlarge the near-failure
@@ -125,31 +136,31 @@ recently been applied to bearing RUL~\cite{wang_uncertainty-aware_2026,
 11373138}, with coverage reported in aggregate over all windows. No
 existing study combines the three, and none conditions the conformal
 interval on the degradation stage that a multi-task model predicts, or
-addresses the small number of units available for calibration.\\
+addresses the small number of units available for calibration.
 
-This paper proposes a three-stage framework that addresses these
-constraints together, and makes the following contributions:
+This paper proposes a framework that addresses these constraints
+together. Its main contributions are as follows.
 \begin{itemize}
-  \item \textbf{C1, stage-conditioned generative augmentation.} A
-  Wasserstein GAN with gradient penalty, conditioned on the degradation
-  stage, synthesises complete multivariate near-failure windows, which
-  enter the training data only.
-  \item \textbf{C2, multi-task RUL and stage prediction.} A BiLSTM with
-  temporal attention predicts the RUL and the degradation stage from a
-  shared encoder. The stage labels are derived automatically from a
-  guarded health-indicator criterion, and the RUL target is piecewise.
-  \item \textbf{C3, stage-conditional cross-conformal prediction.}
-  Cross-conformal calibration (CV+) uses every non-test bearing for
-  calibration, and the interval is conditioned on the stage predicted
-  by the multi-task model of C2, so that a single network supplies the
-  RUL estimate, the stage and the interval.
+  \item A Wasserstein generative adversarial network with gradient
+  penalty, conditioned on the degradation stage, synthesises complete
+  multivariate near-failure windows, which enter the training data
+  only.
+  \item A bidirectional LSTM with temporal attention predicts the RUL
+  and the degradation stage from a shared encoder. The stage labels are
+  derived automatically from a guarded health-indicator criterion, and
+  the RUL target is piecewise.
+  \item Cross-conformal calibration (CV+) uses every non-test bearing
+  for calibration, and each interval is conditioned on the stage
+  predicted by the multi-task model, so that a single network supplies
+  the RUL estimate, the stage and the interval.
 \end{itemize}
 The framework is evaluated on XJTU-SY with bearing-level
-cross-validation, a $2 \times 2$ ablation of C1 and C2, five random
-seeds, and a per-bearing analysis of coverage. The evaluation is
+cross-validation, a $2 \times 2$ ablation of augmentation and
+multi-task learning, five random seeds, and a per-bearing analysis of
+coverage. The evaluation is
 reported with its full protocol (RUL scale, target shape, scoring
 window and aggregation), so that the results can be compared with the
-literature without ambiguity.\\
+literature without ambiguity.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related_work} reviews related work.
@@ -186,7 +197,7 @@ heimes_recurrent_2008}. Their performance, however, is strongly
 conditioned on the volume, quality, and representativeness of the
 available training data, a dependency that becomes critical in
 industrial prognostics where run-to-failure experiments are both costly
-and time-consuming~\cite{s25144481, pan2025remaining}.\\
+and time-consuming~\cite{s25144481, pan2025remaining}.
 
 Within the data-driven paradigm, early efforts relied on shallow
 machine learning algorithms such as Artificial Neural
@@ -216,7 +227,7 @@ horizons through gated mechanisms~\cite{inproceedingsLSTM}. Standard
 LSTM architectures, however, tend to prioritize information from the
 later parts of the input sequence, potentially ignoring critical
 early-stage degradation signals that are often informative for bearing
-prognostics~\cite{bai_towards_2024}.\\
+prognostics~\cite{bai_towards_2024}.
 
 To capture degradation dynamics in both temporal directions,
 Bidirectional LSTM (BiLSTM) networks have emerged as a particularly
@@ -256,7 +267,7 @@ as the current state of the art, while
 Palaniappan et al.~\cite{palaniappan_systematic_2026} systematically
 examined AI-based approaches across multiple bearing benchmark datasets
 and reached a similar conclusion regarding the superiority of hybrid
-deep learning models.\\
+deep learning models.
 
 Although these architectures are frequently evaluated on the XJTU-SY
 benchmark, their reported errors are difficult to compare directly. A
@@ -273,7 +284,7 @@ that a single headline number conveys little without its accompanying
 protocol. This observation motivates the explicit reporting convention
 adopted in this work, in which every reported error is qualified by its
 scale, scoring window, and aggregation, so that it can be interpreted
-unambiguously against the literature.\\
+unambiguously against the literature.
 
 Despite these architectural advances, a fundamental limitation
 persists: the performance of all data-driven models is ultimately
@@ -312,7 +323,7 @@ the degradation trajectories preceding failure. This observation
 motivates the generative data augmentation approach developed in
 Section~\ref{sec:gan_augmentation}, which specifically targets the
 underrepresented near-failure regime through stage-conditioned
-synthetic data generation.\\
+synthetic data generation.
 
 A second limitation, closely related to the first, concerns the
 absence of uncertainty quantification in the majority of reviewed deep
@@ -350,7 +361,7 @@ realistic degradation trajectories that augment the training set and
 improve prediction accuracy. This section reviews the current
 landscape of GAN-based augmentation for RUL prediction and identifies
 three specific limitations of existing approaches that the proposed
-framework addresses.\\
+framework addresses.
 
 The effectiveness of GAN augmentation for RUL has been demonstrated
 across diverse equipment domains and GAN architectures.
@@ -386,7 +397,7 @@ It should be noted, however, that these reported gains are almost
 invariably expressed as relative reductions against a study-specific
 baseline rather than as absolute, protocol-qualified errors, which,
 as noted in Section~\ref{sec:dl_rul}, limits their comparability
-across studies.\\
+across studies.
 
 Despite these encouraging results, a first limitation of the existing
 literature concerns the representation of the input data fed to the
@@ -412,7 +423,7 @@ C-MAPSS and FEMTO. However, none of these multivariate approaches
 target bearing datasets, where the sensor dimensionality is lower but
 the cross-channel correlations between horizontal and vertical
 vibration signals are physically significant for degradation
-characterization.\\
+characterization.
 
 A second limitation concerns the conditioning strategy of the
 generator. Most existing GANs generate degradation trajectories
@@ -438,7 +449,7 @@ conditioned on degradation stage for C-MAPSS augmentation, achieving
 up to 27.3\% RMSE improvement. Nevertheless, none of these
 stage-conditioned approaches have been applied to bearing datasets,
 where degradation stages can be automatically derived from health
-indicator trajectories without requiring external annotation.\\
+indicator trajectories without requiring external annotation.
 
 A third and critical limitation is the near-complete absence of
 rigorous uncertainty quantification in GAN-augmented RUL frameworks,
@@ -468,7 +479,7 @@ reliability engineering perspective: a point estimate of
 RUL without a calibrated prediction interval provides insufficient
 information for risk-informed maintenance scheduling, where the
 consequence of overestimation---predicting a component will last
-longer than it actually does---is a potential safety hazard.\\
+longer than it actually does---is a potential safety hazard.
 
 These three limitations (scalar health indicator input,
 unconditional generation, and the unexamined interaction between
@@ -492,7 +503,7 @@ both using parametric methods without coverage guarantees. This section
 reviews the broader landscape of uncertainty quantification (UQ)
 methods for RUL prediction to situate conformal prediction within the
 existing literature and to identify why its interaction with generative
-augmentation remains unexplored.\\
+augmentation remains unexplored.
 
 Parametric UQ methods represent the most widely adopted approach in
 the RUL literature. Bayesian Neural Networks (BNNs) have been applied
@@ -534,7 +545,7 @@ data, requiring post-processing corrections to mitigate
 overconfidence. Similarly, Lu et al.~\cite{lu_joint_2022}, the only
 study combining GAN augmentation with parametric UQ, showed through
 reliability curves that their Gaussian layer produces systematically
-overconfident intervals on the XJTU-SY bearing dataset.\\
+overconfident intervals on the XJTU-SY bearing dataset.
 
 Quantile regression and VAE-based approaches offer partially
 distribution-free alternatives but introduce their own limitations.
@@ -554,7 +565,7 @@ inseparable from the generative model, making it impossible to
 independently evaluate the contribution of data augmentation versus
 uncertainty estimation---a methodological limitation that the proposed
 framework avoids by deliberately separating the generative component
-(the GAN) from the UQ component (conformal prediction).\\
+(the GAN) from the UQ component (conformal prediction).
 
 Conformal prediction has recently emerged as a principled alternative
 that provides distribution-free, finite-sample coverage guarantees
@@ -596,7 +607,7 @@ Xu et al.~\cite{xu_novel_2026} paired Bayesian deep learning with
 split conformal prediction on C-MAPSS and a lithium-ion battery
 dataset; and
 Wen et al.~\cite{en19020414} combined MC Dropout with inductive
-conformal prediction for battery RUL.\\
+conformal prediction for battery RUL.
 
 Only very recently has conformal prediction been applied to bearing
 RUL specifically, in two concurrent 2026 studies.
@@ -626,7 +637,7 @@ stages places the strongest demands on the calibration procedure. Second, and mo
 fundamentally, both calibrate a model trained on real data only (Wang
 et al.) or on physics-simulated data (Bott et al.); neither employs
 generative adversarial augmentation, and neither investigates how such
-augmentation affects conformal coverage.\\
+augmentation affects conformal coverage.
 
 Three gaps therefore persist in the conformal prediction literature for
 RUL estimation. First, no study examines the effect of generative
@@ -666,7 +677,7 @@ identification, both of which share informative features with RUL
 regression: the temporal patterns that distinguish fault types or
 degradation stages are often the same patterns that characterize
 degradation severity. This section reviews the growing body of
-multi-task learning research for RUL prediction.\\
+multi-task learning research for RUL prediction.
 
 The effectiveness of multi-task learning for RUL has been
 demonstrated through two dominant formulations. The first combines
@@ -693,7 +704,7 @@ Liu et al.~\cite{11434241} proposed MSDA-Net, combining a
 sensor-wise CNN with a BiLSTM and dual attention for joint failure
 classification and RUL estimation on C-MAPSS, explicitly
 identifying the absence of uncertainty quantification as a
-limitation and recommending Bayesian methods for future work.\\
+limitation and recommending Bayesian methods for future work.
 
 The second formulation combines RUL regression with health state or
 degradation stage assessment. This approach has gained particular
@@ -730,7 +741,7 @@ identification and continuous RUL regression on a large-scale
 bearing dataset, with a weighted MSE loss that emphasizes the
 near-failure regime, an approach that addresses the same
 data imbalance problem as the proposed GAN augmentation, but
-through loss weighting rather than synthetic data generation.\\
+through loss weighting rather than synthetic data generation.
 
 Despite these advances, three critical gaps persist in the
 multi-task RUL literature. The first concerns the combination of
@@ -752,7 +763,7 @@ data scarcity that limits single-task models. The proposed framework
 addresses this gap by training the multi-task BiLSTM on
 GAN-augmented data conditioned on degradation stage, simultaneously
 enriching the training set for both the RUL regression and stage
-classification heads.\\
+classification heads.
 
 The second gap concerns uncertainty quantification. Among the
 reviewed multi-task studies, only a minority incorporate any form
@@ -772,7 +783,7 @@ with conformal prediction on N-CMAPSS, achieving 97.3\% empirical
 coverage, but without generative augmentation and only on turbofan
 engine data. The proposed framework extends this direction by
 combining conformal prediction with both multi-task learning and GAN
-augmentation on bearing datasets.\\
+augmentation on bearing datasets.
 
 The third gap concerns the choice and derivation of auxiliary task
 labels. The majority of fault-based multi-task studies require
@@ -803,7 +814,7 @@ The preceding review reveals that while substantial progress has been
 made in each individual research direction, no existing study
 simultaneously addresses the compounding limitations that
 constrain the reliability of bearing RUL prediction in
-safety-critical industrial settings.\\
+safety-critical industrial settings.
 
 Section~\ref{sec:dl_rul} established that deep learning architectures,
 particularly BiLSTM networks with attention mechanisms, have
@@ -813,7 +824,7 @@ quantity and distribution of their training data: the critical
 near-failure regime is systematically underrepresented in
 run-to-failure experiments, and the reported errors are difficult to
 compare across studies because evaluation protocols are rarely stated
-in full.\\
+in full.
 
 Section~\ref{sec:gan_augmentation} showed that GAN-based data
 augmentation effectively mitigates near-failure data scarcity, with
@@ -822,7 +833,7 @@ approaches operate predominantly on scalar health indicators rather
 than multivariate sensor sequences, generate degradation trajectories
 without conditioning on degradation stage, and evaluate the
 augmentation exclusively through point accuracy, leaving its effect on
-the calibration of prediction intervals entirely unexamined.\\
+the calibration of prediction intervals entirely unexamined.
 
 Section~\ref{sec:uq_rul} demonstrated that uncertainty quantification
 for RUL prediction is a rapidly growing field, with parametric methods
@@ -833,7 +844,7 @@ finite-sample coverage guarantees. It has only very recently been
 applied to bearing RUL, by two concurrent 2026 studies, and in both
 cases to a model trained without generative augmentation, with coverage
 reported only in aggregate rather than within the critical near-failure
-regime.\\
+regime.
 
 Section~\ref{sec:multitask_rul} established that multi-task learning
 improves RUL accuracy through shared representation learning,
@@ -841,7 +852,7 @@ with degradation stage classification emerging as a particularly
 effective auxiliary task for bearing applications. However, no
 existing multi-task framework simultaneously incorporates generative
 augmentation to address near-failure data scarcity and conformal
-prediction to provide coverage-guaranteed intervals.\\
+prediction to provide coverage-guaranteed intervals.
 
 Table~\ref{tab:comparison} provides a systematic comparison of the
 proposed framework against the most relevant existing methods across
@@ -871,7 +882,7 @@ intervals over and above its effect on point accuracy.
 %  Qualitative comparison table (seven dimensions)
 % ============================================================
 
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
 \caption{Comparison of the proposed framework against existing methods.}
 \label{tab:comparison}
@@ -927,7 +938,7 @@ Gao et al.~\cite{gao_bmtr-former_2026}      & 2026 & \texttimes & \checkmark & \
 GL: Gaussian layer. WP: Wiener process. CP: conformal prediction.
 MDN: mixture density network. BDL: Bayesian deep learning.
 --: no uncertainty quantification.
-\end{table}
+\end{table*}
 
 % ============================================================
 %  Section 3 — Methodology
@@ -947,7 +958,7 @@ MDN: mixture density network. BDL: Bayesian deep learning.
 
 This section presents the proposed framework. Its overall structure
 is given first, followed by the notation, the automatic construction
-of degradation stages and RUL targets, and the three contributions:
+of degradation stages and RUL targets, and its three components:
 stage-conditioned generative augmentation, multi-task prediction, and
 stage-conditional cross-conformal calibration.
 
@@ -965,18 +976,17 @@ are then segmented into fixed-length windows. The test bearings are
 set aside, and the remaining bearings are used in turn for training
 and for calibration through a cross-conformal scheme, so that every
 non-test bearing contributes to calibration without ever being scored
-by a model trained on it.\\
+by a model trained on it.
 
-The three contributions act at successive points of this pipeline.
-The stage-conditioned generator (C1) is trained on the training
-partition and produces synthetic near-failure windows, which enter
-the training set only. The multi-task predictor (C2) is trained on
-this augmented set to estimate the RUL and the degradation stage
-jointly from a shared representation. Finally, the stage-conditional
-cross-conformal procedure (C3) uses the out-of-sample errors of the
-predictor on real bearings to turn each point prediction into an
-interval, and conditions that interval on the stage predicted by the
-stage head of C2.\\
+The three components act at successive points of this pipeline. A
+stage-conditioned generator is trained on the training partition and
+produces synthetic near-failure windows, which enter the training set
+only. A multi-task predictor is trained on this augmented set to
+estimate the RUL and the degradation stage jointly from a shared
+representation. Finally, a stage-conditional cross-conformal procedure
+uses the out-of-sample errors of the predictor on real bearings to turn
+each point prediction into an interval, and conditions that interval on
+the stage predicted by the stage head of the same predictor.
 
 One constraint governs the whole pipeline: synthetic data never
 reaches the calibration or test partitions. The coverage guarantee of
@@ -991,12 +1001,12 @@ can only change the predictor, and the guarantee is preserved.
   \centering
   \includegraphics[width=\textwidth]{figures/framework_overview.png}
   \caption{Overview of the proposed framework. Synthetic windows
-  produced by the stage-conditioned generator (C1) enter the training
-  set only (dashed arrow); calibration and test use real recordings
-  exclusively. The RUL head of the multi-task predictor (C2) supplies the
+  produced by the stage-conditioned generator enter the training set
+  only (dashed arrow); calibration and test use real recordings
+  exclusively. The RUL head of the multi-task predictor supplies the
   point estimates whose out-of-sample residuals define the conformal
-  intervals, and its stage head supplies the stage on which the interval
-  is conditioned (C3).}
+  intervals, and its stage head supplies the stage on which each
+  interval is conditioned.}
   \label{fig:framework}
 \end{figure*}
 
@@ -1020,7 +1030,7 @@ which contains no information posterior to $t$. Each window carries
 two labels taken at its final time step: a normalised RUL target
 $y^{b}_{t} \in [0,1]$ and a degradation stage
 $s^{b}_{t} \in \{1, 2, 3\}$, both defined in
-Section~\ref{sec:method_staging}.\\
+Section~\ref{sec:method_staging}.
 
 For a given model, the bearings are split into disjoint training,
 validation, calibration and test sets, denoted
@@ -1030,8 +1040,8 @@ level of whole bearings. This choice follows from
 Eq.~\eqref{eq:window}: consecutive windows of the same bearing share
 $w-1$ of their $w$ time steps, so a window-level split would place
 near-duplicates on both sides of the training--calibration boundary.
-Section~\ref{sec:c3_conformal} describes how these roles rotate among
-the non-test bearings.\\
+Section~\ref{sec:conformal} describes how these roles rotate among
+the non-test bearings.
 
 The objective is twofold. The first is a point predictor
 $\hat{f}: \mathbb{R}^{w \times d} \to [0,1]$ with small error on
@@ -1057,7 +1067,7 @@ drives maintenance decisions, is under-covered.
 Stage labels and RUL targets are derived from a scalar health
 indicator (HI) rather than annotated by hand. The HI $h_t$ is the root
 mean square of one vibration channel, computed per recording and
-smoothed with a short moving average.\\
+smoothed with a short moving average.
 
 The First Prediction Time $t_{\mathrm{F}}$ marks the end of the healthy
 regime. A healthy baseline with mean $\mu_b$ and standard deviation
@@ -1081,7 +1091,7 @@ baseline noise. The relative term $\rho$ guards against bearings whose
 baseline is so stable that $\sigma_b$ is close to zero, in which case
 $\mu_b + 3\sigma_b$ alone would be crossed by ordinary fluctuations.
 The persistence length $m$ in Eq.~\eqref{eq:fpt} prevents a single
-transient from being taken as a change of regime.\\
+transient from being taken as a change of regime.
 
 Within the degradation phase, an acceleration point $t_{\mathrm{A}}$
 separates gradual from severe degradation. Let
@@ -1128,15 +1138,15 @@ degradation phase keeps the target on a common scale across bearings
 whose lifetimes may differ by orders of magnitude.
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditioned Generative Augmentation (C1)}
-\label{sec:c1_gan}
+\subsection{Stage-Conditioned Generative Augmentation}
+\label{sec:gan}
 
 The near-failure stage is the least represented in run-to-failure data
-and the most important for maintenance. C1 enlarges it with synthetic
+and the most important for maintenance. It is enlarged with synthetic
 windows produced by a conditional generative adversarial network. The
 generator produces complete multivariate windows of dimension
 $w \times d$, rather than a scalar degradation curve, so that the
-correlations between features and between channels are reproduced.\\
+correlations between features and between channels are reproduced.
 
 \textit{Architecture.} The generator $G$ receives a noise vector
 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ concatenated with
@@ -1150,7 +1160,7 @@ stage encoding, repeated at every time step, and passes it through two
 convolutional layers and a bidirectional LSTM. The final hidden state
 is layer-normalised and mapped to an unbounded scalar score. Layer
 normalisation is used instead of batch normalisation because the
-gradient penalty below is defined per sample.\\
+gradient penalty below is defined per sample.
 
 Conditioning both networks on the stage is what allows a specific
 regime to be requested. An unconditional generator would reproduce the
@@ -1158,7 +1168,7 @@ distribution of its training data, which is dominated by healthy
 windows, and leave the scarcity unaddressed. The generator is
 therefore trained on windows of all three stages, so that it learns
 how the stages differ, and is queried only for $c = 3$ at
-augmentation time.\\
+augmentation time.
 
 \textit{Training objective.} Training follows the Wasserstein
 formulation with gradient penalty~\cite{NIPS2017_892c3b1c}, chosen for
@@ -1166,12 +1176,14 @@ its resistance to mode collapse. A collapsed generator would emit
 near-identical windows and add no information to the training set.
 The critic minimises
 \begin{equation}
-  \mathcal{L}_{D} =
+  \begin{aligned}
+  \mathcal{L}_{D} ={}&
   \mathbb{E}\big[ D(\tilde{\mathbf{X}}, \mathbf{e}_c) \big]
-  - \mathbb{E}\big[ D(\mathbf{X}, \mathbf{e}_c) \big]
-  + \lambda_{\mathrm{gp}}\,
+  - \mathbb{E}\big[ D(\mathbf{X}, \mathbf{e}_c) \big] \\
+  &+ \lambda_{\mathrm{gp}}\,
   \mathbb{E}\Big[ \big( \lVert \nabla_{\hat{\mathbf{X}}}
   D(\hat{\mathbf{X}}, \mathbf{e}_c) \rVert_2 - 1 \big)^2 \Big],
+  \end{aligned}
   \label{eq:critic_loss}
 \end{equation}
 where $\mathbf{X}$ is a real window of stage $c$, $\tilde{\mathbf{X}}$
@@ -1188,7 +1200,7 @@ estimate depends. The generator minimises
 and is updated once for every $n_{\mathrm{c}}$ critic updates. A
 separate generator is trained for every predictor, on that predictor's
 training windows only, so that no synthetic window derives from a
-bearing later used to calibrate it.\\
+bearing later used to calibrate it.
 
 \textit{Augmentation and labelling.} Let $N_3$ be the number of real
 near-failure windows in $\mathcal{D}_{\mathrm{tr}}$. For an
@@ -1213,14 +1225,14 @@ training the predictor. The validation, calibration and test sets are
 left unchanged.
 
 % ------------------------------------------------------------
-\subsection{Multi-task RUL and Stage Prediction (C2)}
-\label{sec:c2_multitask}
+\subsection{Multi-task RUL and Stage Prediction}
+\label{sec:multitask}
 
 The predictor estimates the RUL and the degradation stage jointly from
 a shared encoder. The auxiliary stage task asks the encoder to
 separate the three regimes, which are the same regimes in which the
 RUL behaves differently. The stage labels come from
-Eq.~\eqref{eq:stages} and therefore cost no annotation.\\
+Eq.~\eqref{eq:stages} and therefore cost no annotation.
 
 \textit{Shared encoder.} A two-layer bidirectional LSTM maps the input
 window to a sequence of hidden states
@@ -1228,14 +1240,16 @@ $\mathbf{H} = [\mathbf{h}_1, \dots, \mathbf{h}_w]$, where each
 $\mathbf{h}_k$ concatenates the forward and backward states. A temporal
 attention layer pools this sequence into a context vector,
 \begin{equation}
+  \begin{gathered}
   a_k = \mathbf{v}^{\top} \tanh\left( \mathbf{W}_a \mathbf{h}_k +
   \mathbf{b}_a \right), \qquad
-  \beta_k = \frac{\exp(a_k)}{\sum_{j=1}^{w} \exp(a_j)}, \qquad
+  \beta_k = \frac{\exp(a_k)}{\sum_{j=1}^{w} \exp(a_j)}, \\
   \mathbf{c} = \sum_{k=1}^{w} \beta_k \mathbf{h}_k ,
+  \end{gathered}
   \label{eq:attention}
 \end{equation}
 so that the time steps most informative about the current state of
-degradation receive the largest weights.\\
+degradation receive the largest weights.
 
 \textit{Task heads.} Two heads read the context vector $\mathbf{c}$.
 The RUL head is a small feed-forward network whose output is clipped to
@@ -1250,7 +1264,7 @@ Eq.~\eqref{eq:rul_target} takes the exact value 1 on every healthy
 window, a value a sigmoid only approaches asymptotically. The stage
 head is a feed-forward network followed by a softmax over the three
 stages, giving the predicted probabilities
-$\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.\\
+$\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.
 
 \textit{Joint objective.} Both heads are trained together on every
 window of $\mathcal{D}_{\mathrm{tr}}^{+}$ by minimising
@@ -1271,14 +1285,14 @@ validation error are retained.
 
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditional Cross-Conformal Prediction (C3)}
-\label{sec:c3_conformal}
+\subsection{Stage-Conditional Cross-Conformal Prediction}
+\label{sec:conformal}
 
-C3 converts the point prediction into an interval with a
+The conformal layer converts the point prediction into an interval with a
 distribution-free coverage guarantee. It makes no assumption about the
 predictor or the error distribution, and it is applied after training,
 so it leaves the predictor unchanged~\cite{lei2018distribution,
-angelopoulos2023gentle}.\\
+angelopoulos2023gentle}.
 
 \textit{Split conformal prediction.} In its simplest form, a trained
 predictor $\hat{f}$ is applied to a held-out calibration set, and each
@@ -1298,7 +1312,7 @@ $\hat{f}(\mathbf{X}) \pm \hat{q}$ with
 \end{equation}
 The correction $(n+1)$ yields the finite-sample guarantee
 $\mathbb{P}(y \in \hat{C}(\mathbf{X})) \geq 1 - \alpha$ whenever the
-calibration and test windows are exchangeable.\\
+calibration and test windows are exchangeable.
 
 \textit{Why a single calibration split is insufficient.} Exchangeability
 must hold between bearings, not only between windows, because the
@@ -1308,12 +1322,12 @@ removed from training. A held-out calibration set therefore represents
 the variability between bearings through very few units, and the
 intervals inherit whatever is specific to those units. The framework
 avoids this by using every non-test bearing for calibration through
-cross-conformal prediction.\\
+cross-conformal prediction.
 
 \textit{Cross-conformal calibration (CV+).} The non-test bearings are
 divided into $K$ disjoint groups $\mathcal{G}_1, \dots, \mathcal{G}_K$.
 For each $j$, a predictor $\hat{f}_{-j}$ is trained without the
-bearings of $\mathcal{G}_j$, including its own generator (C1), feature
+bearings of $\mathcal{G}_j$, including its own generator, feature
 scaler and early stopping, and is applied to the windows of
 $\mathcal{G}_j$. Every non-test window $i$ thus receives an
 out-of-sample score
@@ -1339,11 +1353,24 @@ If the $K$ models gave identical predictions, Eq.~\eqref{eq:cvplus}
 would reduce to the split interval of Eq.~\eqref{eq:quantile}; it
 accounts for their disagreement otherwise. The guarantee is
 $1 - 2\alpha$ in the worst case and close to $1 - \alpha$ in
-practice~\cite{barber2021jackknife}. The point estimate is the mean of
+practice~\cite{barber2021jackknife}. Fig.~\ref{fig:cvplus} shows the
+scheme for one set of test bearings. The point estimate is the mean of
 the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 \hat{f}_{-j}(\mathbf{X})$. Because the RUL lies in $[0,1]$, the
 interval is finally intersected with the unit interval, which removes
-impossible values without changing coverage.\\
+impossible values without changing coverage.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/cvplus_scheme.png}
+  \caption{Cross-conformal calibration for one set of test bearings.
+  Each inner model is trained on three of the four groups of non-test
+  bearings (one training bearing is used for early stopping), scores
+  the held-out group, and predicts the test bearings. The out-of-fold
+  residuals of all groups and the four test predictions define the
+  interval.}
+  \label{fig:cvplus}
+\end{figure}
 
 \textit{Conditioning on the predicted stage.} The coverage of
 Eq.~\eqref{eq:cvplus} holds on average over all windows, which is
@@ -1362,15 +1389,15 @@ stage predicted by the stage head of the model that did not see it,
 and a test window takes the stage that maximises the average of the
 $K$ stage heads' probabilities. Because $\hat{s}$ depends on the input
 only, the guarantee holds within each predicted stage; coverage within
-the true stages is measured empirically in Section~\ref{sec:results}.\\
+the true stages is measured empirically in Section~\ref{sec:results}.
 
-In the multi-task configurations this links C2 and C3 directly: the
+In the multi-task configurations this links prediction and calibration directly: the
 stage head that shapes the shared representation during training also
 supplies the stage on which the interval is conditioned, so a single
 network provides the RUL estimate, the stage and the interval. In the
 single-task configurations, which have no stage head, the stage is
 provided by a separate network with the same encoder and stage head,
-trained on the same real training windows.\\
+trained on the same real training windows.
 
 Three design choices protect the exchangeability on which these
 guarantees rest. Partitioning is done at the bearing level, so that no
@@ -1388,10 +1415,12 @@ as fully as the dataset allows.
 
 Algorithm~\ref{alg:framework} summarises the procedure for one set of
 test bearings. The four configurations compared in
-Section~\ref{sec:results} are obtained by switching C1 and C2 on or
-off: the baseline uses neither ($r = 0$, $\lambda = 0$), the augmented
-configuration uses C1 only, the multi-task configuration uses C2 only,
-and the full framework uses both. C3 is applied identically to all
+Section~\ref{sec:results} are obtained by switching augmentation and
+multi-task learning on or off: the baseline uses neither ($r = 0$,
+$\lambda = 0$), the augmented configuration (+GAN) uses augmentation
+only, the multi-task configuration (+MT) uses multi-task learning only,
+and the full framework (+GAN+MT) uses both. The conformal layer is
+applied identically to all
 four, so that differences in the intervals can be attributed to the
 predictor.
 
@@ -1408,19 +1437,19 @@ predictor.
   \State $\mathcal{D}_{\mathrm{tr}}, \mathcal{D}_{\mathrm{val}} \gets$
          non-test bearings outside $\mathcal{G}_j$
   \State Fit the feature scaler on $\mathcal{D}_{\mathrm{tr}}$
-  \If{$r > 0$} \Comment{C1}
+  \If{$r > 0$} \Comment{augmentation}
     \State Train $(G, D)$ on $\mathcal{D}_{\mathrm{tr}}$; generate
            $\lfloor r N_3 \rceil$ windows with $c=3$, labelled by
            Eq.~\eqref{eq:syn_label}
   \EndIf
   \State Train $\hat{f}_{-j}$ on $\mathcal{D}_{\mathrm{tr}}^{+}$ with
          Eq.~\eqref{eq:mt_loss}; early-stop on $\mathcal{D}_{\mathrm{val}}$
-         \Comment{C2}
+         \Comment{prediction}
   \State Score $\mathcal{G}_j$: $R_i$ by Eq.~\eqref{eq:oof_score} and
          $\hat{s}_i$ from the stage head
   \State Predict $\mathcal{D}_{\mathrm{te}}$: RUL and stage probabilities
 \EndFor
-\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{C3}
+\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{calibration}
   \State $\hat{s} \gets$ stage of the averaged probabilities;
          $\bar{f}(\mathbf{X}) \gets$ mean of the $K$ predictions
   \State $\hat{C}(\mathbf{X}) \gets$ Eq.~\eqref{eq:cvplus} over the
@@ -1453,7 +1482,7 @@ horizontal and vertical vibration simultaneously. Each recording lasts
 1.28~s (32,768~samples at 25.6~kHz) and is taken once per minute until
 failure.
 
-\begin{table}[htbp]
+\begin{table*}[!htbp]
 \centering
 \caption{XJTU-SY operating conditions and bearing characteristics.}
 \label{tab:xjtu_conditions}
@@ -1477,7 +1506,7 @@ failure.
 
 \vspace{2pt}
 \raggedright\scriptsize OR: outer race. IR: inner race.
-\end{table}
+\end{table*}
 
 Bearing lifetimes vary widely across and within operating conditions
 (Fig.~\ref{fig:lifetime_distribution}). Condition~1, with the heaviest
@@ -1486,7 +1515,7 @@ Condition~3 ranges from 114 to over 2,500~min. Within Condition~2,
 Bearing~2-4 failed after 42~min and Bearing~2-3 after 533~min under
 identical settings. Failure modes also differ between bearings of the
 same condition, so the operating parameters influence the failure mode
-without determining it.\\
+without determining it.
 
 \begin{figure}[htbp]
   \centering
@@ -1506,14 +1535,14 @@ recoveries (Bearing~2-5), or several distinct rates of change
 (Bearing~1-2). A predictor must learn from all of these patterns, and
 an interval must remain valid across them.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
-  \includegraphics[width=\columnwidth]{figures/01_all_15_bearings_rms_overview.png}
+  \includegraphics[width=\textwidth]{figures/01_all_15_bearings_rms_overview.png}
   \caption{RMS vibration amplitude (horizontal channel) over the
   operational life of all 15~XJTU-SY bearings, organised by operating
   condition, with bearing ID, failure mode and lifetime.}
   \label{fig:all_bearings_rms}
-\end{figure}
+\end{figure*}
 
 % ------------------------------------------------------------
 \subsection{Health Indicator, Stage Labels and Features}
@@ -1524,7 +1553,7 @@ the horizontal channel, which responds most strongly to the radial
 load applied in these tests~\cite{lu_joint_2022}, smoothed with a
 short moving average. The healthy baseline is estimated over the first
 $\eta = 20\%$ of each bearing's life, the relative floor is
-$\rho = 0.20$, and the persistence length is $m = 5$ recordings.\\
+$\rho = 0.20$, and the persistence length is $m = 5$ recordings.
 
 The relative floor is necessary on this dataset. Long-lived bearings
 have an exceptionally stable baseline: for Bearing~3-1 the healthy RMS
@@ -1537,7 +1566,7 @@ of all recordings, so the error would propagate into every partition.
 Across the 15~bearings, healthy fluctuations remain within about 10\%
 of the baseline, whereas degradation raises the RMS by close to an
 order of magnitude, so a 20\% floor separates the two regimes with a
-wide margin.\\
+wide margin.
 
 Fig.~\ref{fig:hi_all_bearings} overlays the resulting stages on the
 health indicator. In every bearing the onset of Stage~2 coincides with
@@ -1550,7 +1579,7 @@ with oscillations (Bearings~1-2, 2-3, 2-5 and~3-2). Abrupt failures
 occur in short- and long-lived bearings alike, which is why the
 threshold is expressed in relative terms.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/02_all_bearings_stages.png}
   \caption{Health indicator (horizontal RMS) of all 15~bearings with
@@ -1558,14 +1587,14 @@ threshold is expressed in relative terms.
   Stage~2 (early degradation). Red: Stage~3 (near-failure). Dashed
   lines: FPT and acceleration point.}
   \label{fig:hi_all_bearings}
-\end{figure}
+\end{figure*}
 
 Over all 9,216~recordings, Stage~1 accounts for 70.7\%, Stage~2 for
 15.9\% and Stage~3 for only 13.4\% (Fig.~\ref{fig:stage_distribution}).
 The imbalance is stronger still within bearings: several bearings
 contribute only a handful of near-failure recordings, and Bearing~3-2
 alone holds about half of all near-failure windows. This is the
-scarcity that C1 targets, and the concentration that makes calibration
+scarcity that generative augmentation targets, and the concentration that makes calibration
 on few bearings fragile.
 
 \begin{figure}[htbp]
@@ -1606,7 +1635,7 @@ Windows of $w = 32$ recordings are taken with a stride of one, giving
 inputs of dimension $32 \times 20$. The unit stride is kept despite the
 overlap between adjacent windows because the shortest bearings would
 otherwise contribute almost nothing: Bearing~2-4 yields only
-11~windows even at unit stride.\\
+11~windows even at unit stride.
 
 The amplitude, impulse and kurtosis features are strictly positive and
 grow by about a factor of twenty near failure. They are log-transformed
@@ -1615,12 +1644,12 @@ abundant healthy windows and place near-failure values tens of
 standard deviations from the mean. Standardisation statistics are
 estimated on the training windows of each model only, and the
 standardised values are clipped to $\pm 5$ standard deviations to bound
-the low-variance shape features.\\
+the low-variance shape features.
 
 \textit{Outer folds.} Five folds are formed following the protocol of
 Lu et al.~\cite{lu_joint_2022}: fold~$k$ tests on Bearings~1-$k$, 2-$k$
 and~3-$k$, so that every fold spans the three operating conditions and
-every bearing is tested exactly once.\\
+every bearing is tested exactly once.
 
 \textit{Inner groups for cross-conformal calibration.} The 12 non-test
 bearings of each fold contain four bearings per operating condition.
@@ -1633,7 +1662,7 @@ bearing that yields at least 300~windows, so that the validation error
 is stable enough to detect a genuine plateau, while as few windows as
 possible are withheld from training. The remaining 8~bearings form the
 training set. Over the 12 non-test bearings, the four inner models
-provide out-of-sample residuals for every window.\\
+provide out-of-sample residuals for every window.
 
 Because three bearings account for most of the recordings, the folds
 remain unbalanced after partitioning: test sets range from 412 to
@@ -1650,7 +1679,7 @@ ratio $r = 0.75$ and the stage-loss weight $\lambda = 1.0$ were
 selected on preliminary runs over $r \in \{0.25, 0.5, 0.75, 1.0\}$ and
 $\lambda \in \{0.3, 0.5, 1.0\}$. A generator is trained for each of the
 20 inner models (5 folds $\times$ 4 groups); it does not depend on the
-seed. In the single-task configurations, the stage used by C3 comes
+seed. In the single-task configurations, the stage used by the conformal layer comes
 from a stage network identical in architecture and training to the
 multi-task predictor without augmentation.
 
@@ -1658,13 +1687,14 @@ multi-task predictor without augmentation.
 \centering
 \caption{Hyperparameters of the framework components.}
 \label{tab:hyperparams}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lll}
 \toprule
 \textbf{Component} & \textbf{Setting} & \textbf{Value} \\
 \midrule
-\multirow{8}{*}{C1 (generator, critic)}
+\multirow{8}{*}{Generator, critic}
  & Noise dimension & 64 \\
  & Conv.\ channels / kernel & 128 / 5 \\
  & BiLSTM units per direction & 128 \\
@@ -1674,7 +1704,7 @@ multi-task predictor without augmentation.
  & Critic steps $n_{\mathrm{c}}$ & 3 \\
  & Penalty weight $\lambda_{\mathrm{gp}}$ & 10 \\
 \midrule
-\multirow{8}{*}{C2 (predictor)}
+\multirow{8}{*}{Predictor}
  & BiLSTM layers / units & 2 / 48 \\
  & Head hidden units & 48 \\
  & Dropout & 0.4 \\
@@ -1685,7 +1715,7 @@ multi-task predictor without augmentation.
  & Stage-loss weight $\lambda$ & 1.0 \\
 \midrule
 Augmentation & Ratio $r$ & 0.75 \\
-\multirow{2}{*}{C3 (conformal)} & Inner groups $K$ & 4 \\
+\multirow{2}{*}{Conformal layer} & Inner groups $K$ & 4 \\
  & Miscoverage $\alpha$ & 0.10\textsuperscript{a} \\
 \bottomrule
 \end{tabular}
@@ -1723,11 +1753,13 @@ where $\mathcal{W}_b$ is the set of evaluated windows of bearing $b$.
 Interval quality is measured by the prediction interval coverage
 probability and the mean prediction interval width,
 \begin{equation}
+  \begin{gathered}
   \mathrm{PICP} = \frac{1}{n} \sum_{i=1}^{n}
   \mathbb{1}\left\{ y_i \in \hat{C}(\mathbf{X}_i) \right\},
-  \qquad
+  \\
   \mathrm{MPIW} = \frac{1}{n} \sum_{i=1}^{n}
   \left| \hat{C}(\mathbf{X}_i) \right| ,
+  \end{gathered}
   \label{eq:picp_mpiw}
 \end{equation}
 computed over the test windows of each fold, with intervals clipped to
@@ -1736,9 +1768,9 @@ MPIW is better only when PICP is maintained, so the two are always
 reported together. All metrics are reported for the healthy, early and
 near-failure stages, for the post-FPT windows and for all windows.
 Stage subsets are always defined by the true stage, so that the
-configurations are compared on the same windows.\\
+configurations are compared on the same windows.
 
-Three versions of C3 are compared, all built on the same CV+
+Three versions of the conformal layer are compared, all built on the same CV+
 residuals: a single quantile for all windows; quantiles per
 \emph{predicted} stage, which is the deployable framework; and
 quantiles per \emph{true} stage, which uses information available only
@@ -1802,13 +1834,13 @@ separate cluster. The per-feature distributions of
 Fig.~\ref{fig:feature_dist} coincide for all twenty features,
 including the bimodal shape of the amplitude features near failure.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/04_tsne_real_vs_synthetic.png}
   \caption{t-SNE embedding of real (blue) and synthetic (red)
   near-failure windows for each fold.}
   \label{fig:tsne}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[htbp]
   \centering
@@ -1857,14 +1889,14 @@ stage. Multi-task learning is the component that improves accuracy.
 It lowers the near-failure RMSE from 0.225 to 0.216, and to 0.206 when
 combined with augmentation, the lowest and least variable value. The
 effect is larger over the whole life: the overall RMSE falls from 0.385
-to 0.297 with C2 and to 0.291 with both components. Most of this gain
+to 0.297 with multi-task learning and to 0.291 with both components. Most of this gain
 comes from the healthy windows, whose error is the largest and most
 variable in the baseline (0.392 $\pm$ 0.290) and drops to about 0.26
-with C2. Augmentation alone leaves the near-failure RMSE unchanged
+with multi-task learning. Augmentation alone leaves the near-failure RMSE unchanged
 (0.226) and lowers the overall RMSE from 0.385 to 0.347, a difference
 within the seed-to-seed variability of that metric.
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
 \caption{RMSE (normalised RUL, per bearing) by stage, mean $\pm$
 standard deviation over five seeds. Point estimate: mean of the four
@@ -1884,9 +1916,9 @@ Baseline & $0.392 \pm 0.290$ & $0.360 \pm 0.120$ & $0.225 \pm 0.041$ & $0.339 \p
 +GAN+MT  & $0.266 \pm 0.166$ & $0.280 \pm 0.075$ & $\mathbf{0.206 \pm 0.026}$ & $\mathbf{0.275 \pm 0.041}$ & $\mathbf{0.291 \pm 0.098}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-The stage on which C3 is conditioned is recognised with an accuracy of
+The stage on which the intervals are conditioned is recognised with an accuracy of
 $0.722 \pm 0.021$ by the stage network of the configurations without
 augmentation, and $0.706 \pm 0.018$ by the stage head of the full
 framework. Near-failure windows are found reliably, with a recall of
@@ -1950,7 +1982,7 @@ All remaining results use CV+.
 \subsection{Interval Quality and Stage Conditioning}
 \label{sec:res_intervals}
 
-Table~\ref{tab:intervals} compares the three versions of C3 for the
+Table~\ref{tab:intervals} compares the three versions of the conformal layer for the
 four configurations.
 
 \begin{table*}[!htbp]
@@ -2002,7 +2034,7 @@ comes from the healthy windows, whose intervals narrow from 0.74 to
 stages, on which the guarantee is defined, the full framework covers
 $0.941 \pm 0.037$ of the windows predicted healthy,
 $0.895 \pm 0.072$ of those predicted in early degradation and
-$0.937 \pm 0.035$ of those predicted near failure.\\
+$0.937 \pm 0.035$ of those predicted near failure.
 
 \textit{Cost of stage errors.} Measured on the true stages, the
 predicted-stage version over-covers the near-failure windows
@@ -2013,15 +2045,15 @@ intervals of 0.54--0.58, about 35\% narrower. The difference follows
 from the precision of Section~\ref{sec:res_accuracy}: early-degradation
 windows predicted as near-failure enter the near-failure calibration
 group with larger residuals and widen its quantile, while the
-near-failure windows themselves receive more width than they need.\\
+near-failure windows themselves receive more width than they need.
 
-\textit{Effect of C1 and C2 on the intervals.} With the predicted
+\textit{Effect of augmentation and multi-task learning on the intervals.} With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). Augmentation leaves
 the width unchanged (0.66) and lowers the overall coverage of the
 single-task model to 0.872, a difference of the order of one seed
-standard deviation. Combined with C2, augmentation gives the same
-width as C2 alone (0.60) and a coverage of 0.917.\\
+standard deviation. Combined with multi-task learning, augmentation
+gives the same width (0.60) and a coverage of 0.917.
 
 \textit{Other confidence levels.} Table~\ref{tab:alpha} reports the
 predicted-stage version at four levels. Coverage follows the nominal
@@ -2031,7 +2063,7 @@ near-failure coverage stays between 0.95 and 0.97 at every level,
 consistent with the over-coverage described above, and the post-FPT
 coverage remains a few points below target.
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 \centering
 \caption{CV+ with predicted-stage conditioning at four confidence
 levels: PICP over all windows, post-FPT and near-failure windows, and
@@ -2058,7 +2090,7 @@ MPIW over all windows.}
  & 0.80 & 0.882 & 0.823 & 0.946 & 0.56 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 % ------------------------------------------------------------
 \subsection{Coverage per Bearing}
@@ -2072,14 +2104,15 @@ for each bearing, each tested once over the five folds.
 \centering
 \caption{Per-bearing coverage of the full framework (+GAN+MT, CV+,
 predicted stage, 90\% target), mean over five seeds. $n$: test windows
-(near-failure windows).}
+(near-failure windows). NF: near-failure.}
 \label{tab:per_bearing}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Bearing} & \textbf{$n$} & \textbf{PICP all} &
-\textbf{PICP near-failure} & \textbf{MPIW all} \\
+\textbf{PICP NF} & \textbf{MPIW all} \\
 \midrule
 1-1 & 92 (4)      & 0.95 & 1.00 & 0.80 \\
 1-2 & 130 (43)    & 0.97 & 1.00 & 0.91 \\
@@ -2111,7 +2144,7 @@ overall while its three near-failure windows are covered; its errors
 lie in the earlier stages. Bearing~3-2, which holds about half of all
 near-failure windows, is fully covered near failure but at 0.84 overall.
 Three of the four weakest bearings (1-4, 2-4 and 3-5) are among the
-shortest-lived of the dataset.\\
+shortest-lived of the dataset.
 
 Because the CV+ quantiles weight every calibration window equally, a
 long bearing such as 3-2 contributes most of the calibration windows of
@@ -2203,30 +2236,30 @@ norm.: normalised. rel.: relative. conf.: conformal. cov.: coverage.
 
 \subsection{Role of Each Contribution}
 
-The three contributions do not act in the same way. Multi-task learning
-(C2) is the only component that improves the point prediction, and its
+The three components do not act in the same way. Multi-task learning
+is the only component that improves the point prediction, and its
 effect is largest on the healthy windows, where the stage task gives
 the encoder an explicit signal that the RUL target is flat. Its role
 does not end with accuracy: its stage head supplies the grouping that
-makes the conformal intervals of C3 about 20\% narrower than a single
+makes the conformal intervals about 20\% narrower than a single
 quantile over the whole life, at nominal coverage. The auxiliary task
 therefore serves twice, first to shape the representation and then to
 condition the uncertainty, and a single network provides the RUL, the
-stage and the interval.\\
+stage and the interval.
 
-The calibration scheme of C3 mattered more than any modelling choice
+The calibration scheme mattered more than any modelling choice
 for the validity of the intervals. With two calibration bearings, no
 version of the intervals reached its target, including the version
 grouped by the true stage. With CV+, every version came close to it.
 On a dataset of fifteen units, the number of bearings that inform the
 calibration is the binding constraint, and a held-out calibration split
 spends too few of them. The price is computational: CV+ trains $K$
-models per fold instead of one.\\
+models per fold instead of one.
 
-Generative augmentation (C1) produced windows that are hard to
+Generative augmentation produced windows that are hard to
 distinguish from real ones and as diverse, but it did not change
 accuracy or interval quality beyond the seed-to-seed variability, alone
-or combined with C2. The duplication control points to the reason: the
+or combined with multi-task learning. The duplication control points to the reason: the
 predictor did not improve when the number of real near-failure windows
 was increased either, so it was not limited by their number. Earlier
 GAN studies on XJTU-SY report gains of 15--30\% in
@@ -2249,7 +2282,7 @@ that miss most of its near-failure windows. No calibration scheme can
 repair such errors, as the bearing-balanced variant confirms, because
 they come from degradation behaviour that the other bearings do not
 exhibit. Reporting coverage per bearing is therefore necessary to
-interpret an aggregate coverage on a dataset of this size.\\
+interpret an aggregate coverage on a dataset of this size.
 
 Conditioning on the predicted stage also moves coverage between stages.
 The guarantee holds within the predicted stages, and on the true stages
@@ -2318,11 +2351,13 @@ reported on small run-to-failure datasets.
 
 
 \section*{Data and code availability}
-The XJTU-SY dataset is publicly available~\cite{lei2019xjtusy}. The code,
-the saved predictions and the analysis scripts are available at
+The XJTU-SY dataset is publicly available~\cite{lei2019xjtusy}. The
+code, the saved predictions and the analysis scripts are available at
 \url{https://github.com/f-khadija-benzine/RESS_2025_GAN_Conformal_RUL}.
 
-\bibliographystyle{elsarticle-num}
+\printcredits
+
+\bibliographystyle{cas-model2-names}
 \bibliography{reference,new_bib_entries}
 
 \end{document}

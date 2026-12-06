@@ -1,34 +1,46 @@
 % ============================================================
-%  RESS submission — full article
+%  Reliability Engineering & System Safety -- manuscript
+%  Elsevier CAS template, double column (cas-dc.cls, v2.3)
 %  Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main
 %  Bibliography: reference.bib (existing) + new_bib_entries.bib
 % ============================================================
-\documentclass[review]{elsarticle}
+\documentclass[a4paper,fleqn]{cas-dc}
 
+\usepackage[numbers]{natbib}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs, multirow}
-\usepackage{colortbl, xcolor}
+\usepackage[table]{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{rotating}
-\usepackage[hidelinks]{hyperref}
-
-\journal{Reliability Engineering \& System Safety}
 
 \begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+\let\printorcid\relax
 
-\begin{frontmatter}
+\shorttitle{Bearing RUL prediction with conformal intervals}
+\shortauthors{F.K. Benzine}
 
-\title{Three-Stage Framework for Bearing Remaining Useful Life
-Prediction: Conditional GAN Augmentation, Multi-task Learning, and
-Conformal Prediction Intervals}
+\title[mode = title]{Three-stage framework for bearing remaining useful
+life prediction: conditional GAN augmentation, multi-task learning, and
+conformal prediction intervals}
 
-\author[ensta]{Fatima Khadija Benzine}
-% \author[...]{Co-author}
-\affiliation[ensta]{organization={IECPS Laboratory, \'Ecole Nationale
-Sup\'erieure de Technologie Avanc\'ee (ENSTA)}, city={Algiers},
-country={Algeria}}
+\author[1]{Fatima Khadija Benzine}
+\cormark[1]
+% \ead{<email>}
+\credit{Conceptualization, Methodology, Software, Formal analysis,
+Writing -- original draft}
+% \author[2]{Co-author}
+% \credit{...}
+
+\affiliation[1]{organization={IECPS Laboratory, \'Ecole Nationale
+Sup\'erieure de Technologie Avanc\'ee (ENSTA)},
+            city={Algiers},
+            country={Algeria}}
+
+\cortext[1]{Corresponding author}
 
 \input{sections/00_front}
 
@@ -39,11 +51,13 @@ country={Algeria}}
 \input{sections/06_discussion}
 
 \section*{Data and code availability}
-The XJTU-SY dataset is publicly available~\cite{lei2019xjtusy}. The code,
-the saved predictions and the analysis scripts are available at
+The XJTU-SY dataset is publicly available~\cite{lei2019xjtusy}. The
+code, the saved predictions and the analysis scripts are available at
 \url{https://github.com/f-khadija-benzine/RESS_2025_GAN_Conformal_RUL}.
 
-\bibliographystyle{elsarticle-num}
+\printcredits
+
+\bibliographystyle{cas-model2-names}
 \bibliography{reference,new_bib_entries}
 
 \end{document}

@@ -22,7 +22,7 @@ horizontal and vertical vibration simultaneously. Each recording lasts
 1.28~s (32,768~samples at 25.6~kHz) and is taken once per minute until
 failure.
 
-\begin{table}[htbp]
+\begin{table*}[!htbp]
 \centering
 \caption{XJTU-SY operating conditions and bearing characteristics.}
 \label{tab:xjtu_conditions}
@@ -46,7 +46,7 @@ failure.
 
 \vspace{2pt}
 \raggedright\scriptsize OR: outer race. IR: inner race.
-\end{table}
+\end{table*}
 
 Bearing lifetimes vary widely across and within operating conditions
 (Fig.~\ref{fig:lifetime_distribution}). Condition~1, with the heaviest
@@ -55,7 +55,7 @@ Condition~3 ranges from 114 to over 2,500~min. Within Condition~2,
 Bearing~2-4 failed after 42~min and Bearing~2-3 after 533~min under
 identical settings. Failure modes also differ between bearings of the
 same condition, so the operating parameters influence the failure mode
-without determining it.\\
+without determining it.
 
 \begin{figure}[htbp]
   \centering
@@ -75,14 +75,14 @@ recoveries (Bearing~2-5), or several distinct rates of change
 (Bearing~1-2). A predictor must learn from all of these patterns, and
 an interval must remain valid across them.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
-  \includegraphics[width=\columnwidth]{figures/01_all_15_bearings_rms_overview.png}
+  \includegraphics[width=\textwidth]{figures/01_all_15_bearings_rms_overview.png}
   \caption{RMS vibration amplitude (horizontal channel) over the
   operational life of all 15~XJTU-SY bearings, organised by operating
   condition, with bearing ID, failure mode and lifetime.}
   \label{fig:all_bearings_rms}
-\end{figure}
+\end{figure*}
 
 % ------------------------------------------------------------
 \subsection{Health Indicator, Stage Labels and Features}
@@ -93,7 +93,7 @@ the horizontal channel, which responds most strongly to the radial
 load applied in these tests~\cite{lu_joint_2022}, smoothed with a
 short moving average. The healthy baseline is estimated over the first
 $\eta = 20\%$ of each bearing's life, the relative floor is
-$\rho = 0.20$, and the persistence length is $m = 5$ recordings.\\
+$\rho = 0.20$, and the persistence length is $m = 5$ recordings.
 
 The relative floor is necessary on this dataset. Long-lived bearings
 have an exceptionally stable baseline: for Bearing~3-1 the healthy RMS
@@ -106,7 +106,7 @@ of all recordings, so the error would propagate into every partition.
 Across the 15~bearings, healthy fluctuations remain within about 10\%
 of the baseline, whereas degradation raises the RMS by close to an
 order of magnitude, so a 20\% floor separates the two regimes with a
-wide margin.\\
+wide margin.
 
 Fig.~\ref{fig:hi_all_bearings} overlays the resulting stages on the
 health indicator. In every bearing the onset of Stage~2 coincides with
@@ -119,7 +119,7 @@ with oscillations (Bearings~1-2, 2-3, 2-5 and~3-2). Abrupt failures
 occur in short- and long-lived bearings alike, which is why the
 threshold is expressed in relative terms.
 
-\begin{figure}[htbp]
+\begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/02_all_bearings_stages.png}
   \caption{Health indicator (horizontal RMS) of all 15~bearings with
@@ -127,14 +127,14 @@ threshold is expressed in relative terms.
   Stage~2 (early degradation). Red: Stage~3 (near-failure). Dashed
   lines: FPT and acceleration point.}
   \label{fig:hi_all_bearings}
-\end{figure}
+\end{figure*}
 
 Over all 9,216~recordings, Stage~1 accounts for 70.7\%, Stage~2 for
 15.9\% and Stage~3 for only 13.4\% (Fig.~\ref{fig:stage_distribution}).
 The imbalance is stronger still within bearings: several bearings
 contribute only a handful of near-failure recordings, and Bearing~3-2
 alone holds about half of all near-failure windows. This is the
-scarcity that C1 targets, and the concentration that makes calibration
+scarcity that generative augmentation targets, and the concentration that makes calibration
 on few bearings fragile.
 
 \begin{figure}[htbp]
@@ -175,7 +175,7 @@ Windows of $w = 32$ recordings are taken with a stride of one, giving
 inputs of dimension $32 \times 20$. The unit stride is kept despite the
 overlap between adjacent windows because the shortest bearings would
 otherwise contribute almost nothing: Bearing~2-4 yields only
-11~windows even at unit stride.\\
+11~windows even at unit stride.
 
 The amplitude, impulse and kurtosis features are strictly positive and
 grow by about a factor of twenty near failure. They are log-transformed
@@ -184,12 +184,12 @@ abundant healthy windows and place near-failure values tens of
 standard deviations from the mean. Standardisation statistics are
 estimated on the training windows of each model only, and the
 standardised values are clipped to $\pm 5$ standard deviations to bound
-the low-variance shape features.\\
+the low-variance shape features.
 
 \textit{Outer folds.} Five folds are formed following the protocol of
 Lu et al.~\cite{lu_joint_2022}: fold~$k$ tests on Bearings~1-$k$, 2-$k$
 and~3-$k$, so that every fold spans the three operating conditions and
-every bearing is tested exactly once.\\
+every bearing is tested exactly once.
 
 \textit{Inner groups for cross-conformal calibration.} The 12 non-test
 bearings of each fold contain four bearings per operating condition.
@@ -202,7 +202,7 @@ bearing that yields at least 300~windows, so that the validation error
 is stable enough to detect a genuine plateau, while as few windows as
 possible are withheld from training. The remaining 8~bearings form the
 training set. Over the 12 non-test bearings, the four inner models
-provide out-of-sample residuals for every window.\\
+provide out-of-sample residuals for every window.
 
 Because three bearings account for most of the recordings, the folds
 remain unbalanced after partitioning: test sets range from 412 to
@@ -219,7 +219,7 @@ ratio $r = 0.75$ and the stage-loss weight $\lambda = 1.0$ were
 selected on preliminary runs over $r \in \{0.25, 0.5, 0.75, 1.0\}$ and
 $\lambda \in \{0.3, 0.5, 1.0\}$. A generator is trained for each of the
 20 inner models (5 folds $\times$ 4 groups); it does not depend on the
-seed. In the single-task configurations, the stage used by C3 comes
+seed. In the single-task configurations, the stage used by the conformal layer comes
 from a stage network identical in architecture and training to the
 multi-task predictor without augmentation.
 
@@ -227,13 +227,14 @@ multi-task predictor without augmentation.
 \centering
 \caption{Hyperparameters of the framework components.}
 \label{tab:hyperparams}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lll}
 \toprule
 \textbf{Component} & \textbf{Setting} & \textbf{Value} \\
 \midrule
-\multirow{8}{*}{C1 (generator, critic)}
+\multirow{8}{*}{Generator, critic}
  & Noise dimension & 64 \\
  & Conv.\ channels / kernel & 128 / 5 \\
  & BiLSTM units per direction & 128 \\
@@ -243,7 +244,7 @@ multi-task predictor without augmentation.
  & Critic steps $n_{\mathrm{c}}$ & 3 \\
  & Penalty weight $\lambda_{\mathrm{gp}}$ & 10 \\
 \midrule
-\multirow{8}{*}{C2 (predictor)}
+\multirow{8}{*}{Predictor}
  & BiLSTM layers / units & 2 / 48 \\
  & Head hidden units & 48 \\
  & Dropout & 0.4 \\
@@ -254,7 +255,7 @@ multi-task predictor without augmentation.
  & Stage-loss weight $\lambda$ & 1.0 \\
 \midrule
 Augmentation & Ratio $r$ & 0.75 \\
-\multirow{2}{*}{C3 (conformal)} & Inner groups $K$ & 4 \\
+\multirow{2}{*}{Conformal layer} & Inner groups $K$ & 4 \\
  & Miscoverage $\alpha$ & 0.10\textsuperscript{a} \\
 \bottomrule
 \end{tabular}
@@ -292,11 +293,13 @@ where $\mathcal{W}_b$ is the set of evaluated windows of bearing $b$.
 Interval quality is measured by the prediction interval coverage
 probability and the mean prediction interval width,
 \begin{equation}
+  \begin{gathered}
   \mathrm{PICP} = \frac{1}{n} \sum_{i=1}^{n}
   \mathbb{1}\left\{ y_i \in \hat{C}(\mathbf{X}_i) \right\},
-  \qquad
+  \\
   \mathrm{MPIW} = \frac{1}{n} \sum_{i=1}^{n}
   \left| \hat{C}(\mathbf{X}_i) \right| ,
+  \end{gathered}
   \label{eq:picp_mpiw}
 \end{equation}
 computed over the test windows of each fold, with intervals clipped to
@@ -305,9 +308,9 @@ MPIW is better only when PICP is maintained, so the two are always
 reported together. All metrics are reported for the healthy, early and
 near-failure stages, for the post-FPT windows and for all windows.
 Stage subsets are always defined by the true stage, so that the
-configurations are compared on the same windows.\\
+configurations are compared on the same windows.
 
-Three versions of C3 are compared, all built on the same CV+
+Three versions of the conformal layer are compared, all built on the same CV+
 residuals: a single quantile for all windows; quantiles per
 \emph{predicted} stage, which is the deployable framework; and
 quantiles per \emph{true} stage, which uses information available only

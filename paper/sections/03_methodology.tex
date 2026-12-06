@@ -16,7 +16,7 @@
 
 This section presents the proposed framework. Its overall structure
 is given first, followed by the notation, the automatic construction
-of degradation stages and RUL targets, and the three contributions:
+of degradation stages and RUL targets, and its three components:
 stage-conditioned generative augmentation, multi-task prediction, and
 stage-conditional cross-conformal calibration.
 
@@ -34,18 +34,17 @@ are then segmented into fixed-length windows. The test bearings are
 set aside, and the remaining bearings are used in turn for training
 and for calibration through a cross-conformal scheme, so that every
 non-test bearing contributes to calibration without ever being scored
-by a model trained on it.\\
+by a model trained on it.
 
-The three contributions act at successive points of this pipeline.
-The stage-conditioned generator (C1) is trained on the training
-partition and produces synthetic near-failure windows, which enter
-the training set only. The multi-task predictor (C2) is trained on
-this augmented set to estimate the RUL and the degradation stage
-jointly from a shared representation. Finally, the stage-conditional
-cross-conformal procedure (C3) uses the out-of-sample errors of the
-predictor on real bearings to turn each point prediction into an
-interval, and conditions that interval on the stage predicted by the
-stage head of C2.\\
+The three components act at successive points of this pipeline. A
+stage-conditioned generator is trained on the training partition and
+produces synthetic near-failure windows, which enter the training set
+only. A multi-task predictor is trained on this augmented set to
+estimate the RUL and the degradation stage jointly from a shared
+representation. Finally, a stage-conditional cross-conformal procedure
+uses the out-of-sample errors of the predictor on real bearings to turn
+each point prediction into an interval, and conditions that interval on
+the stage predicted by the stage head of the same predictor.
 
 One constraint governs the whole pipeline: synthetic data never
 reaches the calibration or test partitions. The coverage guarantee of
@@ -60,12 +59,12 @@ can only change the predictor, and the guarantee is preserved.
   \centering
   \includegraphics[width=\textwidth]{figures/framework_overview.png}
   \caption{Overview of the proposed framework. Synthetic windows
-  produced by the stage-conditioned generator (C1) enter the training
-  set only (dashed arrow); calibration and test use real recordings
-  exclusively. The RUL head of the multi-task predictor (C2) supplies the
+  produced by the stage-conditioned generator enter the training set
+  only (dashed arrow); calibration and test use real recordings
+  exclusively. The RUL head of the multi-task predictor supplies the
   point estimates whose out-of-sample residuals define the conformal
-  intervals, and its stage head supplies the stage on which the interval
-  is conditioned (C3).}
+  intervals, and its stage head supplies the stage on which each
+  interval is conditioned.}
   \label{fig:framework}
 \end{figure*}
 
@@ -89,7 +88,7 @@ which contains no information posterior to $t$. Each window carries
 two labels taken at its final time step: a normalised RUL target
 $y^{b}_{t} \in [0,1]$ and a degradation stage
 $s^{b}_{t} \in \{1, 2, 3\}$, both defined in
-Section~\ref{sec:method_staging}.\\
+Section~\ref{sec:method_staging}.
 
 For a given model, the bearings are split into disjoint training,
 validation, calibration and test sets, denoted
@@ -99,8 +98,8 @@ level of whole bearings. This choice follows from
 Eq.~\eqref{eq:window}: consecutive windows of the same bearing share
 $w-1$ of their $w$ time steps, so a window-level split would place
 near-duplicates on both sides of the training--calibration boundary.
-Section~\ref{sec:c3_conformal} describes how these roles rotate among
-the non-test bearings.\\
+Section~\ref{sec:conformal} describes how these roles rotate among
+the non-test bearings.
 
 The objective is twofold. The first is a point predictor
 $\hat{f}: \mathbb{R}^{w \times d} \to [0,1]$ with small error on
@@ -126,7 +125,7 @@ drives maintenance decisions, is under-covered.
 Stage labels and RUL targets are derived from a scalar health
 indicator (HI) rather than annotated by hand. The HI $h_t$ is the root
 mean square of one vibration channel, computed per recording and
-smoothed with a short moving average.\\
+smoothed with a short moving average.
 
 The First Prediction Time $t_{\mathrm{F}}$ marks the end of the healthy
 regime. A healthy baseline with mean $\mu_b$ and standard deviation
@@ -150,7 +149,7 @@ baseline noise. The relative term $\rho$ guards against bearings whose
 baseline is so stable that $\sigma_b$ is close to zero, in which case
 $\mu_b + 3\sigma_b$ alone would be crossed by ordinary fluctuations.
 The persistence length $m$ in Eq.~\eqref{eq:fpt} prevents a single
-transient from being taken as a change of regime.\\
+transient from being taken as a change of regime.
 
 Within the degradation phase, an acceleration point $t_{\mathrm{A}}$
 separates gradual from severe degradation. Let
@@ -197,15 +196,15 @@ degradation phase keeps the target on a common scale across bearings
 whose lifetimes may differ by orders of magnitude.
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditioned Generative Augmentation (C1)}
-\label{sec:c1_gan}
+\subsection{Stage-Conditioned Generative Augmentation}
+\label{sec:gan}
 
 The near-failure stage is the least represented in run-to-failure data
-and the most important for maintenance. C1 enlarges it with synthetic
+and the most important for maintenance. It is enlarged with synthetic
 windows produced by a conditional generative adversarial network. The
 generator produces complete multivariate windows of dimension
 $w \times d$, rather than a scalar degradation curve, so that the
-correlations between features and between channels are reproduced.\\
+correlations between features and between channels are reproduced.
 
 \textit{Architecture.} The generator $G$ receives a noise vector
 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ concatenated with
@@ -219,7 +218,7 @@ stage encoding, repeated at every time step, and passes it through two
 convolutional layers and a bidirectional LSTM. The final hidden state
 is layer-normalised and mapped to an unbounded scalar score. Layer
 normalisation is used instead of batch normalisation because the
-gradient penalty below is defined per sample.\\
+gradient penalty below is defined per sample.
 
 Conditioning both networks on the stage is what allows a specific
 regime to be requested. An unconditional generator would reproduce the
@@ -227,7 +226,7 @@ distribution of its training data, which is dominated by healthy
 windows, and leave the scarcity unaddressed. The generator is
 therefore trained on windows of all three stages, so that it learns
 how the stages differ, and is queried only for $c = 3$ at
-augmentation time.\\
+augmentation time.
 
 \textit{Training objective.} Training follows the Wasserstein
 formulation with gradient penalty~\cite{NIPS2017_892c3b1c}, chosen for
@@ -235,12 +234,14 @@ its resistance to mode collapse. A collapsed generator would emit
 near-identical windows and add no information to the training set.
 The critic minimises
 \begin{equation}
-  \mathcal{L}_{D} =
+  \begin{aligned}
+  \mathcal{L}_{D} ={}&
   \mathbb{E}\big[ D(\tilde{\mathbf{X}}, \mathbf{e}_c) \big]
-  - \mathbb{E}\big[ D(\mathbf{X}, \mathbf{e}_c) \big]
-  + \lambda_{\mathrm{gp}}\,
+  - \mathbb{E}\big[ D(\mathbf{X}, \mathbf{e}_c) \big] \\
+  &+ \lambda_{\mathrm{gp}}\,
   \mathbb{E}\Big[ \big( \lVert \nabla_{\hat{\mathbf{X}}}
   D(\hat{\mathbf{X}}, \mathbf{e}_c) \rVert_2 - 1 \big)^2 \Big],
+  \end{aligned}
   \label{eq:critic_loss}
 \end{equation}
 where $\mathbf{X}$ is a real window of stage $c$, $\tilde{\mathbf{X}}$
@@ -257,7 +258,7 @@ estimate depends. The generator minimises
 and is updated once for every $n_{\mathrm{c}}$ critic updates. A
 separate generator is trained for every predictor, on that predictor's
 training windows only, so that no synthetic window derives from a
-bearing later used to calibrate it.\\
+bearing later used to calibrate it.
 
 \textit{Augmentation and labelling.} Let $N_3$ be the number of real
 near-failure windows in $\mathcal{D}_{\mathrm{tr}}$. For an
@@ -282,14 +283,14 @@ training the predictor. The validation, calibration and test sets are
 left unchanged.
 
 % ------------------------------------------------------------
-\subsection{Multi-task RUL and Stage Prediction (C2)}
-\label{sec:c2_multitask}
+\subsection{Multi-task RUL and Stage Prediction}
+\label{sec:multitask}
 
 The predictor estimates the RUL and the degradation stage jointly from
 a shared encoder. The auxiliary stage task asks the encoder to
 separate the three regimes, which are the same regimes in which the
 RUL behaves differently. The stage labels come from
-Eq.~\eqref{eq:stages} and therefore cost no annotation.\\
+Eq.~\eqref{eq:stages} and therefore cost no annotation.
 
 \textit{Shared encoder.} A two-layer bidirectional LSTM maps the input
 window to a sequence of hidden states
@@ -297,14 +298,16 @@ $\mathbf{H} = [\mathbf{h}_1, \dots, \mathbf{h}_w]$, where each
 $\mathbf{h}_k$ concatenates the forward and backward states. A temporal
 attention layer pools this sequence into a context vector,
 \begin{equation}
+  \begin{gathered}
   a_k = \mathbf{v}^{\top} \tanh\left( \mathbf{W}_a \mathbf{h}_k +
   \mathbf{b}_a \right), \qquad
-  \beta_k = \frac{\exp(a_k)}{\sum_{j=1}^{w} \exp(a_j)}, \qquad
+  \beta_k = \frac{\exp(a_k)}{\sum_{j=1}^{w} \exp(a_j)}, \\
   \mathbf{c} = \sum_{k=1}^{w} \beta_k \mathbf{h}_k ,
+  \end{gathered}
   \label{eq:attention}
 \end{equation}
 so that the time steps most informative about the current state of
-degradation receive the largest weights.\\
+degradation receive the largest weights.
 
 \textit{Task heads.} Two heads read the context vector $\mathbf{c}$.
 The RUL head is a small feed-forward network whose output is clipped to
@@ -319,7 +322,7 @@ Eq.~\eqref{eq:rul_target} takes the exact value 1 on every healthy
 window, a value a sigmoid only approaches asymptotically. The stage
 head is a feed-forward network followed by a softmax over the three
 stages, giving the predicted probabilities
-$\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.\\
+$\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.
 
 \textit{Joint objective.} Both heads are trained together on every
 window of $\mathcal{D}_{\mathrm{tr}}^{+}$ by minimising
@@ -340,14 +343,14 @@ validation error are retained.
 
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditional Cross-Conformal Prediction (C3)}
-\label{sec:c3_conformal}
+\subsection{Stage-Conditional Cross-Conformal Prediction}
+\label{sec:conformal}
 
-C3 converts the point prediction into an interval with a
+The conformal layer converts the point prediction into an interval with a
 distribution-free coverage guarantee. It makes no assumption about the
 predictor or the error distribution, and it is applied after training,
 so it leaves the predictor unchanged~\cite{lei2018distribution,
-angelopoulos2023gentle}.\\
+angelopoulos2023gentle}.
 
 \textit{Split conformal prediction.} In its simplest form, a trained
 predictor $\hat{f}$ is applied to a held-out calibration set, and each
@@ -367,7 +370,7 @@ $\hat{f}(\mathbf{X}) \pm \hat{q}$ with
 \end{equation}
 The correction $(n+1)$ yields the finite-sample guarantee
 $\mathbb{P}(y \in \hat{C}(\mathbf{X})) \geq 1 - \alpha$ whenever the
-calibration and test windows are exchangeable.\\
+calibration and test windows are exchangeable.
 
 \textit{Why a single calibration split is insufficient.} Exchangeability
 must hold between bearings, not only between windows, because the
@@ -377,12 +380,12 @@ removed from training. A held-out calibration set therefore represents
 the variability between bearings through very few units, and the
 intervals inherit whatever is specific to those units. The framework
 avoids this by using every non-test bearing for calibration through
-cross-conformal prediction.\\
+cross-conformal prediction.
 
 \textit{Cross-conformal calibration (CV+).} The non-test bearings are
 divided into $K$ disjoint groups $\mathcal{G}_1, \dots, \mathcal{G}_K$.
 For each $j$, a predictor $\hat{f}_{-j}$ is trained without the
-bearings of $\mathcal{G}_j$, including its own generator (C1), feature
+bearings of $\mathcal{G}_j$, including its own generator, feature
 scaler and early stopping, and is applied to the windows of
 $\mathcal{G}_j$. Every non-test window $i$ thus receives an
 out-of-sample score
@@ -408,11 +411,24 @@ If the $K$ models gave identical predictions, Eq.~\eqref{eq:cvplus}
 would reduce to the split interval of Eq.~\eqref{eq:quantile}; it
 accounts for their disagreement otherwise. The guarantee is
 $1 - 2\alpha$ in the worst case and close to $1 - \alpha$ in
-practice~\cite{barber2021jackknife}. The point estimate is the mean of
+practice~\cite{barber2021jackknife}. Fig.~\ref{fig:cvplus} shows the
+scheme for one set of test bearings. The point estimate is the mean of
 the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 \hat{f}_{-j}(\mathbf{X})$. Because the RUL lies in $[0,1]$, the
 interval is finally intersected with the unit interval, which removes
-impossible values without changing coverage.\\
+impossible values without changing coverage.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/cvplus_scheme.png}
+  \caption{Cross-conformal calibration for one set of test bearings.
+  Each inner model is trained on three of the four groups of non-test
+  bearings (one training bearing is used for early stopping), scores
+  the held-out group, and predicts the test bearings. The out-of-fold
+  residuals of all groups and the four test predictions define the
+  interval.}
+  \label{fig:cvplus}
+\end{figure}
 
 \textit{Conditioning on the predicted stage.} The coverage of
 Eq.~\eqref{eq:cvplus} holds on average over all windows, which is
@@ -431,15 +447,15 @@ stage predicted by the stage head of the model that did not see it,
 and a test window takes the stage that maximises the average of the
 $K$ stage heads' probabilities. Because $\hat{s}$ depends on the input
 only, the guarantee holds within each predicted stage; coverage within
-the true stages is measured empirically in Section~\ref{sec:results}.\\
+the true stages is measured empirically in Section~\ref{sec:results}.
 
-In the multi-task configurations this links C2 and C3 directly: the
+In the multi-task configurations this links prediction and calibration directly: the
 stage head that shapes the shared representation during training also
 supplies the stage on which the interval is conditioned, so a single
 network provides the RUL estimate, the stage and the interval. In the
 single-task configurations, which have no stage head, the stage is
 provided by a separate network with the same encoder and stage head,
-trained on the same real training windows.\\
+trained on the same real training windows.
 
 Three design choices protect the exchangeability on which these
 guarantees rest. Partitioning is done at the bearing level, so that no
@@ -457,10 +473,12 @@ as fully as the dataset allows.
 
 Algorithm~\ref{alg:framework} summarises the procedure for one set of
 test bearings. The four configurations compared in
-Section~\ref{sec:results} are obtained by switching C1 and C2 on or
-off: the baseline uses neither ($r = 0$, $\lambda = 0$), the augmented
-configuration uses C1 only, the multi-task configuration uses C2 only,
-and the full framework uses both. C3 is applied identically to all
+Section~\ref{sec:results} are obtained by switching augmentation and
+multi-task learning on or off: the baseline uses neither ($r = 0$,
+$\lambda = 0$), the augmented configuration (+GAN) uses augmentation
+only, the multi-task configuration (+MT) uses multi-task learning only,
+and the full framework (+GAN+MT) uses both. The conformal layer is
+applied identically to all
 four, so that differences in the intervals can be attributed to the
 predictor.
 
@@ -477,19 +495,19 @@ predictor.
   \State $\mathcal{D}_{\mathrm{tr}}, \mathcal{D}_{\mathrm{val}} \gets$
          non-test bearings outside $\mathcal{G}_j$
   \State Fit the feature scaler on $\mathcal{D}_{\mathrm{tr}}$
-  \If{$r > 0$} \Comment{C1}
+  \If{$r > 0$} \Comment{augmentation}
     \State Train $(G, D)$ on $\mathcal{D}_{\mathrm{tr}}$; generate
            $\lfloor r N_3 \rceil$ windows with $c=3$, labelled by
            Eq.~\eqref{eq:syn_label}
   \EndIf
   \State Train $\hat{f}_{-j}$ on $\mathcal{D}_{\mathrm{tr}}^{+}$ with
          Eq.~\eqref{eq:mt_loss}; early-stop on $\mathcal{D}_{\mathrm{val}}$
-         \Comment{C2}
+         \Comment{prediction}
   \State Score $\mathcal{G}_j$: $R_i$ by Eq.~\eqref{eq:oof_score} and
          $\hat{s}_i$ from the stage head
   \State Predict $\mathcal{D}_{\mathrm{te}}$: RUL and stage probabilities
 \EndFor
-\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{C3}
+\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{calibration}
   \State $\hat{s} \gets$ stage of the averaged probabilities;
          $\bar{f}(\mathbf{X}) \gets$ mean of the $K$ predictions
   \State $\hat{C}(\mathbf{X}) \gets$ Eq.~\eqref{eq:cvplus} over the
