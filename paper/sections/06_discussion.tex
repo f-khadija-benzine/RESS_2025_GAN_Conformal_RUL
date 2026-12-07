@@ -5,11 +5,12 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The results of Section~\ref{sec:results} raise four questions, which
-this section addresses in turn: how much each component of the
-framework contributes, what the coverage guarantee does and does not
-ensure on a small run-to-failure dataset, how the intervals can support
-maintenance decisions, and what limits the present study.
+This section interprets the results of Section~\ref{sec:results} in
+the light of the three research questions of
+Section~\ref{sec:summary_gaps}. It examines the role of each component
+of the framework (RQ1--RQ3), what the coverage guarantee does and does
+not ensure on a small run-to-failure dataset, how the intervals can
+support maintenance decisions, and what limits the present study.
 
 \subsection{Role of Each Component}
 
@@ -22,7 +23,8 @@ makes the conformal intervals about 20\% narrower than a single
 quantile over the whole life, at nominal coverage. The auxiliary task
 therefore serves twice, first to shape the representation and then to
 condition the uncertainty, and a single network provides the RUL, the
-stage and the interval.
+stage and the interval. This answers RQ1 positively: the predicted
+stage narrows the intervals without loss of coverage.
 
 The calibration scheme mattered more than any modelling choice
 for the validity of the intervals. With two calibration bearings, no
@@ -30,7 +32,7 @@ version of the intervals reached its target, including the version
 grouped by the true stage. With CV+, every version came close to it.
 On a dataset of fifteen units, the number of bearings that inform the
 calibration is the binding constraint, and a held-out calibration split
-spends too few of them. The price is computational: CV+ trains $K$
+spends too few of them, which answers RQ2. The price is computational: CV+ trains $K$
 models per fold instead of one.
 
 Generative augmentation produced windows that are hard to
@@ -43,8 +45,11 @@ GAN studies on XJTU-SY report gains of 15--30\% in
 RMSE~\cite{9486650, lu_joint_2022}, but on scalar health indicators and
 with other targets and protocols; with a multivariate input, a
 piecewise target and multi-task training, the benefit of additional
-near-failure windows was not measurable here. The finding is negative
-but informative, and it is reported as such rather than as a gain.
+near-failure windows was not measurable here. Regarding RQ3, multi-task learning is
+therefore the component that improves accuracy and intervals, while
+generative augmentation contributes mainly to the stability of the
+combined model, whose near-failure error varies least across seeds
+($\pm 0.026$ against $\pm 0.035$ without augmentation).
 
 \subsection{What the Guarantee Covers}
 
@@ -59,7 +64,8 @@ that miss most of its near-failure windows. No calibration scheme can
 repair such errors, as the bearing-balanced variant confirms, because
 they come from degradation behaviour that the other bearings do not
 exhibit. Reporting coverage per bearing is therefore necessary to
-interpret an aggregate coverage on a dataset of this size.
+interpret an aggregate coverage on a dataset of this size, which
+completes the answer to RQ3.
 
 Conditioning on the predicted stage also moves coverage between stages.
 The guarantee holds within the predicted stages, and on the true stages
@@ -74,7 +80,12 @@ optimistic.
 
 \subsection{Implications for Maintenance Decisions}
 
-The interval supports decisions that a point estimate does not. A
+The interval supports decisions that a point estimate does not, in
+line with evidence that predictive analytics create value when they
+are embedded in the industrial decision process rather than used as an
+isolated computational layer~\cite{Souames2025BI}, and that the
+reliability of model outputs must be controlled for AI-driven
+operational systems to be trusted~\cite{Zouaghi2026Balancing}. A
 maintenance rule can act on the lower bound of the interval, scheduling
 intervention when the lower bound of the RUL falls below the lead time
 needed to plan it, so that the decision is protected against

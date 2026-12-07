@@ -60,11 +60,20 @@ this by estimating the remaining useful life (RUL) of each bearing from
 its condition-monitoring signals and scheduling intervention before
 failure. Deep learning models trained on vibration data now estimate
 bearing RUL with good average accuracy on public run-to-failure
-benchmarks such as XJTU-SY~\cite{8576668, lei2019xjtusy}. A point
-estimate alone, however, is a weak basis for a maintenance decision.
-The decision maker must also know how far the true RUL may lie from the
+benchmarks such as XJTU-SY~\cite{8576668, lei2019xjtusy}. Model
+complexity alone, however, does not guarantee better prognostics: a
+carefully configured LSTM has been shown to outperform a far larger
+foundation time-series model for RUL
+estimation~\cite{Benzine2025IMSA}, which suggests that progress depends
+as much on how the model and its outputs are matched to the task as on
+architectural scale. This matters all the more because a point
+estimate alone is a weak basis for a maintenance decision. The
+decision maker must also know how far the true RUL may lie from the
 estimate, and this knowledge matters most close to failure, when the
-cost of an error is highest.
+cost of an error is highest. More generally, the value of AI-driven
+operational systems has been shown to depend on how the reliability
+of their outputs is controlled and aligned with the decision they
+support~\cite{Zouaghi2026Balancing}.
 
 Three properties of run-to-failure data make this difficult. First,
 bearings spend most of their life in a healthy state, so the
@@ -95,43 +104,39 @@ existing study combines the three, and none conditions the conformal
 interval on the degradation stage that a multi-task model predicts, or
 addresses the small number of units available for calibration.
 
-This paper proposes a framework that addresses these constraints
-together, in which a single multi-task network delivers the RUL
-estimate, the degradation stage and a calibrated prediction interval.
-Its main contribution is a stage-conditional cross-conformal
-prediction procedure. The conformal interval is conditioned on the
-degradation stage predicted by the multi-task network itself, so that
-its width adapts to the degradation regime using only information
-available while the bearing is in service. Calibration follows the
-cross-conformal CV+ scheme, which uses every non-test bearing in turn
-for training and for calibration. To our knowledge, this is the first
-conformal approach for bearing RUL that is conditioned on the
-degradation stage and that calibrates on all available run-to-failure
-units.
-
-This procedure rests on a multi-task predictor whose stage labels
-require no manual annotation. A bidirectional LSTM with temporal
-attention predicts the RUL and the degradation stage from a shared
-encoder, and both the stage labels and the piecewise RUL target are
-derived from the health indicator by a guarded first-prediction-time
-criterion. The stage head therefore serves twice: it shapes the shared
-representation during training, and it supplies the grouping of the
-conformal layer at prediction time. The scarcity of near-failure data
-is addressed by a Wasserstein generative adversarial network with
-gradient penalty, conditioned on the degradation stage, which
-synthesises complete multivariate near-failure windows rather than a
-scalar degradation curve. The synthetic windows enter training only,
-and each generator is trained on the training bearings of its own
-predictor, so that the coverage guarantee is preserved.
-
-Finally, the framework is evaluated with a protocol that resolves
-conformal coverage by degradation stage and by bearing, in addition to
-the aggregate, and that states the RUL scale, target shape, scoring
-window and aggregation in full. The intervals can thus be interpreted
-where maintenance decisions are taken and compared with the literature
-without ambiguity. The evaluation is carried out on XJTU-SY with
-bearing-level cross-validation over five random seeds, together with
-an ablation of the framework's components.
+Accordingly, this study develops a framework that addresses these
+constraints together, in which a single multi-task network delivers the
+RUL estimate, the degradation stage and a calibrated prediction
+interval. The study makes three contributions. First, it introduces a
+stage-conditional cross-conformal prediction procedure. The conformal
+interval is conditioned on the degradation stage predicted by the
+multi-task network itself, so that its width adapts to the degradation
+regime using only information available while the bearing is in
+service, and calibration follows the cross-conformal CV+ scheme, which
+uses every non-test bearing in turn for training and for calibration.
+To our knowledge, this is the first conformal approach for bearing RUL
+that is conditioned on the degradation stage and that calibrates on all
+available run-to-failure units. Second, it develops a multi-task
+predictor whose stage labels require no manual annotation: a
+bidirectional LSTM with temporal attention predicts the RUL and the
+degradation stage from a shared encoder, both the stage labels and the
+piecewise RUL target being derived from the health indicator by a
+guarded first-prediction-time criterion. The stage head therefore
+serves twice, shaping the shared representation during training and
+supplying the grouping of the conformal layer at prediction time.
+Third, it addresses the scarcity of near-failure data with a
+Wasserstein generative adversarial network, conditioned on the
+degradation stage, that synthesises complete multivariate near-failure
+windows rather than a scalar degradation curve; the synthetic windows
+enter training only, and each generator is trained on the training
+bearings of its own predictor, so that the coverage guarantee is
+preserved. The framework is evaluated on XJTU-SY with bearing-level
+cross-validation over five random seeds, an ablation of its components,
+and a protocol that resolves conformal coverage by degradation stage
+and by bearing and states the RUL scale, target shape, scoring window
+and aggregation in full. Together, these contributions move bearing
+prognostics from point estimates towards calibrated, stage-aware
+uncertainty that can be used where maintenance decisions are taken.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related_work} reviews related work.

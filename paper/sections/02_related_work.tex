@@ -102,7 +102,14 @@ as the current state of the art, while
 Palaniappan et al.~\cite{palaniappan_systematic_2026} systematically
 examined AI-based approaches across multiple bearing benchmark datasets
 and reached a similar conclusion regarding the superiority of hybrid
-deep learning models.
+deep learning models. Increasing architectural complexity does not,
+however, guarantee better predictions. Benzine et
+al.~\cite{Benzine2025IMSA} compared XGBoost, LSTM and the Chronos
+foundation time-series model and showed that a carefully optimised
+LSTM outperformed the substantially larger foundation model for RUL
+prediction, which places the emphasis on the alignment between model
+and task rather than on model scale. This observation motivates the
+compact recurrent encoder adopted in this work.
 
 Although these architectures are frequently evaluated on the XJTU-SY
 benchmark, their reported errors are difficult to compare directly. A
@@ -704,13 +711,27 @@ prediction, calibrated by cross-conformal CV+ on every non-test
 bearing and conditioned on the stage predicted by the multi-task
 model, wraps the RUL regression output to produce distribution-free
 prediction intervals, evaluated per degradation stage and per bearing
-through PICP and MPIW. Beyond this integration, two empirical
-questions examined in this work have not been posed in the prior
-literature: whether the degradation stage predicted by a multi-task
-model can condition conformal calibration so as to narrow the
-intervals without loss of coverage, and whether stage-conditioned
-generative augmentation changes the quality of the conformal
-intervals over and above its effect on point accuracy.
+through PICP and MPIW. Beyond this integration, the study addresses
+three research questions that have not been posed in the prior
+literature.
+
+\textit{RQ1.} Can the degradation stage predicted by a multi-task model
+condition conformal calibration so as to narrow the prediction
+intervals without loss of coverage?
+
+\textit{RQ2.} On a dataset with few run-to-failure units, does
+calibrating on every non-test unit through cross-conformal prediction
+recover the nominal coverage that a held-out calibration split fails to
+deliver?
+
+\textit{RQ3.} How do multi-task stage learning and stage-conditioned
+generative augmentation affect point accuracy and the quality of the
+conformal intervals, and how does the resulting coverage behave per
+degradation stage and per bearing?
+
+The framework of Section~\ref{sec:methodology} is designed to answer
+these questions, and Section~\ref{sec:discussion} returns to each of
+them in the light of the results.
 
 
 % ============================================================

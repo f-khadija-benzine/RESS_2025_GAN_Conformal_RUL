@@ -21,7 +21,7 @@
 \let\printorcid\relax
 
 \shorttitle{Bearing RUL prediction with conformal intervals}
-\shortauthors{F.K. Benzine}
+\shortauthors{F.K. Benzine et al.}
 
 \title[mode = title]{Three-stage framework for bearing remaining useful
 life prediction: conditional GAN augmentation, multi-task learning, and
@@ -30,14 +30,20 @@ conformal prediction intervals}
 \author[1]{Fatima Khadija Benzine}
 \cormark[1]
 % \ead{<email>}
-\credit{Conceptualization, Methodology, Software, Formal analysis,
-Writing -- original draft}
-% \author[2]{Co-author}
-% \credit{...}
+\author[2]{Samia Beldjoudi}
+\author[2]{Iskander Zouaghi}
+\author[3]{Hassina Seridi}
 
 \affiliation[1]{organization={IECPS Laboratory, \'Ecole Nationale
 Sup\'erieure de Technologie Avanc\'ee (ENSTA)},
             city={Algiers},
+            country={Algeria}}
+\affiliation[2]{organization={\'Ecole Nationale Polytechnique (ENP)},
+            city={Algiers},
+            country={Algeria}}
+\affiliation[3]{organization={LabGED Laboratory, Badji Mokhtar
+University},
+            city={Annaba},
             country={Algeria}}
 
 \cortext[1]{Corresponding author}
@@ -104,11 +110,20 @@ this by estimating the remaining useful life (RUL) of each bearing from
 its condition-monitoring signals and scheduling intervention before
 failure. Deep learning models trained on vibration data now estimate
 bearing RUL with good average accuracy on public run-to-failure
-benchmarks such as XJTU-SY~\cite{8576668, lei2019xjtusy}. A point
-estimate alone, however, is a weak basis for a maintenance decision.
-The decision maker must also know how far the true RUL may lie from the
+benchmarks such as XJTU-SY~\cite{8576668, lei2019xjtusy}. Model
+complexity alone, however, does not guarantee better prognostics: a
+carefully configured LSTM has been shown to outperform a far larger
+foundation time-series model for RUL
+estimation~\cite{Benzine2025IMSA}, which suggests that progress depends
+as much on how the model and its outputs are matched to the task as on
+architectural scale. This matters all the more because a point
+estimate alone is a weak basis for a maintenance decision. The
+decision maker must also know how far the true RUL may lie from the
 estimate, and this knowledge matters most close to failure, when the
-cost of an error is highest.
+cost of an error is highest. More generally, the value of AI-driven
+operational systems has been shown to depend on how the reliability
+of their outputs is controlled and aligned with the decision they
+support~\cite{Zouaghi2026Balancing}.
 
 Three properties of run-to-failure data make this difficult. First,
 bearings spend most of their life in a healthy state, so the
@@ -139,43 +154,39 @@ existing study combines the three, and none conditions the conformal
 interval on the degradation stage that a multi-task model predicts, or
 addresses the small number of units available for calibration.
 
-This paper proposes a framework that addresses these constraints
-together, in which a single multi-task network delivers the RUL
-estimate, the degradation stage and a calibrated prediction interval.
-Its main contribution is a stage-conditional cross-conformal
-prediction procedure. The conformal interval is conditioned on the
-degradation stage predicted by the multi-task network itself, so that
-its width adapts to the degradation regime using only information
-available while the bearing is in service. Calibration follows the
-cross-conformal CV+ scheme, which uses every non-test bearing in turn
-for training and for calibration. To our knowledge, this is the first
-conformal approach for bearing RUL that is conditioned on the
-degradation stage and that calibrates on all available run-to-failure
-units.
-
-This procedure rests on a multi-task predictor whose stage labels
-require no manual annotation. A bidirectional LSTM with temporal
-attention predicts the RUL and the degradation stage from a shared
-encoder, and both the stage labels and the piecewise RUL target are
-derived from the health indicator by a guarded first-prediction-time
-criterion. The stage head therefore serves twice: it shapes the shared
-representation during training, and it supplies the grouping of the
-conformal layer at prediction time. The scarcity of near-failure data
-is addressed by a Wasserstein generative adversarial network with
-gradient penalty, conditioned on the degradation stage, which
-synthesises complete multivariate near-failure windows rather than a
-scalar degradation curve. The synthetic windows enter training only,
-and each generator is trained on the training bearings of its own
-predictor, so that the coverage guarantee is preserved.
-
-Finally, the framework is evaluated with a protocol that resolves
-conformal coverage by degradation stage and by bearing, in addition to
-the aggregate, and that states the RUL scale, target shape, scoring
-window and aggregation in full. The intervals can thus be interpreted
-where maintenance decisions are taken and compared with the literature
-without ambiguity. The evaluation is carried out on XJTU-SY with
-bearing-level cross-validation over five random seeds, together with
-an ablation of the framework's components.
+Accordingly, this study develops a framework that addresses these
+constraints together, in which a single multi-task network delivers the
+RUL estimate, the degradation stage and a calibrated prediction
+interval. The study makes three contributions. First, it introduces a
+stage-conditional cross-conformal prediction procedure. The conformal
+interval is conditioned on the degradation stage predicted by the
+multi-task network itself, so that its width adapts to the degradation
+regime using only information available while the bearing is in
+service, and calibration follows the cross-conformal CV+ scheme, which
+uses every non-test bearing in turn for training and for calibration.
+To our knowledge, this is the first conformal approach for bearing RUL
+that is conditioned on the degradation stage and that calibrates on all
+available run-to-failure units. Second, it develops a multi-task
+predictor whose stage labels require no manual annotation: a
+bidirectional LSTM with temporal attention predicts the RUL and the
+degradation stage from a shared encoder, both the stage labels and the
+piecewise RUL target being derived from the health indicator by a
+guarded first-prediction-time criterion. The stage head therefore
+serves twice, shaping the shared representation during training and
+supplying the grouping of the conformal layer at prediction time.
+Third, it addresses the scarcity of near-failure data with a
+Wasserstein generative adversarial network, conditioned on the
+degradation stage, that synthesises complete multivariate near-failure
+windows rather than a scalar degradation curve; the synthetic windows
+enter training only, and each generator is trained on the training
+bearings of its own predictor, so that the coverage guarantee is
+preserved. The framework is evaluated on XJTU-SY with bearing-level
+cross-validation over five random seeds, an ablation of its components,
+and a protocol that resolves conformal coverage by degradation stage
+and by bearing and states the RUL scale, target shape, scoring window
+and aggregation in full. Together, these contributions move bearing
+prognostics from point estimates towards calibrated, stage-aware
+uncertainty that can be used where maintenance decisions are taken.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related_work} reviews related work.
@@ -290,7 +301,14 @@ as the current state of the art, while
 Palaniappan et al.~\cite{palaniappan_systematic_2026} systematically
 examined AI-based approaches across multiple bearing benchmark datasets
 and reached a similar conclusion regarding the superiority of hybrid
-deep learning models.
+deep learning models. Increasing architectural complexity does not,
+however, guarantee better predictions. Benzine et
+al.~\cite{Benzine2025IMSA} compared XGBoost, LSTM and the Chronos
+foundation time-series model and showed that a carefully optimised
+LSTM outperformed the substantially larger foundation model for RUL
+prediction, which places the emphasis on the alignment between model
+and task rather than on model scale. This observation motivates the
+compact recurrent encoder adopted in this work.
 
 Although these architectures are frequently evaluated on the XJTU-SY
 benchmark, their reported errors are difficult to compare directly. A
@@ -892,13 +910,27 @@ prediction, calibrated by cross-conformal CV+ on every non-test
 bearing and conditioned on the stage predicted by the multi-task
 model, wraps the RUL regression output to produce distribution-free
 prediction intervals, evaluated per degradation stage and per bearing
-through PICP and MPIW. Beyond this integration, two empirical
-questions examined in this work have not been posed in the prior
-literature: whether the degradation stage predicted by a multi-task
-model can condition conformal calibration so as to narrow the
-intervals without loss of coverage, and whether stage-conditioned
-generative augmentation changes the quality of the conformal
-intervals over and above its effect on point accuracy.
+through PICP and MPIW. Beyond this integration, the study addresses
+three research questions that have not been posed in the prior
+literature.
+
+\textit{RQ1.} Can the degradation stage predicted by a multi-task model
+condition conformal calibration so as to narrow the prediction
+intervals without loss of coverage?
+
+\textit{RQ2.} On a dataset with few run-to-failure units, does
+calibrating on every non-test unit through cross-conformal prediction
+recover the nominal coverage that a held-out calibration split fails to
+deliver?
+
+\textit{RQ3.} How do multi-task stage learning and stage-conditioned
+generative augmentation affect point accuracy and the quality of the
+conformal intervals, and how does the resulting coverage behave per
+degradation stage and per bearing?
+
+The framework of Section~\ref{sec:methodology} is designed to answer
+these questions, and Section~\ref{sec:discussion} returns to each of
+them in the light of the results.
 
 
 % ============================================================
@@ -2270,11 +2302,12 @@ norm.: normalised. rel.: relative. conf.: conformal. cov.: coverage.
 \section{Discussion}
 \label{sec:discussion}
 
-The results of Section~\ref{sec:results} raise four questions, which
-this section addresses in turn: how much each component of the
-framework contributes, what the coverage guarantee does and does not
-ensure on a small run-to-failure dataset, how the intervals can support
-maintenance decisions, and what limits the present study.
+This section interprets the results of Section~\ref{sec:results} in
+the light of the three research questions of
+Section~\ref{sec:summary_gaps}. It examines the role of each component
+of the framework (RQ1--RQ3), what the coverage guarantee does and does
+not ensure on a small run-to-failure dataset, how the intervals can
+support maintenance decisions, and what limits the present study.
 
 \subsection{Role of Each Component}
 
@@ -2287,7 +2320,8 @@ makes the conformal intervals about 20\% narrower than a single
 quantile over the whole life, at nominal coverage. The auxiliary task
 therefore serves twice, first to shape the representation and then to
 condition the uncertainty, and a single network provides the RUL, the
-stage and the interval.
+stage and the interval. This answers RQ1 positively: the predicted
+stage narrows the intervals without loss of coverage.
 
 The calibration scheme mattered more than any modelling choice
 for the validity of the intervals. With two calibration bearings, no
@@ -2295,7 +2329,7 @@ version of the intervals reached its target, including the version
 grouped by the true stage. With CV+, every version came close to it.
 On a dataset of fifteen units, the number of bearings that inform the
 calibration is the binding constraint, and a held-out calibration split
-spends too few of them. The price is computational: CV+ trains $K$
+spends too few of them, which answers RQ2. The price is computational: CV+ trains $K$
 models per fold instead of one.
 
 Generative augmentation produced windows that are hard to
@@ -2308,8 +2342,11 @@ GAN studies on XJTU-SY report gains of 15--30\% in
 RMSE~\cite{9486650, lu_joint_2022}, but on scalar health indicators and
 with other targets and protocols; with a multivariate input, a
 piecewise target and multi-task training, the benefit of additional
-near-failure windows was not measurable here. The finding is negative
-but informative, and it is reported as such rather than as a gain.
+near-failure windows was not measurable here. Regarding RQ3, multi-task learning is
+therefore the component that improves accuracy and intervals, while
+generative augmentation contributes mainly to the stability of the
+combined model, whose near-failure error varies least across seeds
+($\pm 0.026$ against $\pm 0.035$ without augmentation).
 
 \subsection{What the Guarantee Covers}
 
@@ -2324,7 +2361,8 @@ that miss most of its near-failure windows. No calibration scheme can
 repair such errors, as the bearing-balanced variant confirms, because
 they come from degradation behaviour that the other bearings do not
 exhibit. Reporting coverage per bearing is therefore necessary to
-interpret an aggregate coverage on a dataset of this size.
+interpret an aggregate coverage on a dataset of this size, which
+completes the answer to RQ3.
 
 Conditioning on the predicted stage also moves coverage between stages.
 The guarantee holds within the predicted stages, and on the true stages
@@ -2339,7 +2377,12 @@ optimistic.
 
 \subsection{Implications for Maintenance Decisions}
 
-The interval supports decisions that a point estimate does not. A
+The interval supports decisions that a point estimate does not, in
+line with evidence that predictive analytics create value when they
+are embedded in the industrial decision process rather than used as an
+isolated computational layer~\cite{Souames2025BI}, and that the
+reliability of model outputs must be controlled for AI-driven
+operational systems to be trusted~\cite{Zouaghi2026Balancing}. A
 maintenance rule can act on the lower bound of the interval, scheduling
 intervention when the lower bound of the RUL falls below the lead time
 needed to plan it, so that the decision is protected against
@@ -2404,7 +2447,8 @@ The XJTU-SY dataset is publicly available~\cite{lei2019xjtusy}. The
 code, the saved predictions and the analysis scripts are available at
 \url{https://github.com/f-khadija-benzine/RESS_2025_GAN_Conformal_RUL}.
 
-\printcredits
+% CRediT authorship statement: add \credit{...} after each \author, then uncomment
+% \printcredits
 
 \bibliographystyle{cas-model2-names}
 \bibliography{reference,new_bib_entries}
