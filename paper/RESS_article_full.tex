@@ -142,42 +142,40 @@ addresses the small number of units available for calibration.
 This paper proposes a framework that addresses these constraints
 together, in which a single multi-task network delivers the RUL
 estimate, the degradation stage and a calibrated prediction interval.
-Its contributions are the following.
-\begin{itemize}
-  \item \textbf{Stage-conditional cross-conformal prediction.} The
-  conformal interval is conditioned on the degradation stage predicted
-  by the multi-task network itself, so that its width adapts to the
-  degradation regime using only information available while the bearing
-  is in service. Calibration follows the cross-conformal CV+ scheme,
-  which uses every non-test bearing in turn for training and for
-  calibration. To our knowledge, this is the first conformal approach
-  for bearing RUL that is conditioned on the degradation stage and that
-  calibrates on all available run-to-failure units.
-  \item \textbf{Multi-task RUL and stage learning with automatic stage
-  labels.} A bidirectional LSTM with temporal attention predicts the
-  RUL and the degradation stage from a shared encoder. The stage labels
-  and the piecewise RUL target are derived from the health indicator by
-  a guarded first-prediction-time criterion, without manual annotation.
-  The stage head therefore serves twice: it shapes the shared
-  representation during training and it supplies the grouping of the
-  conformal layer at prediction time.
-  \item \textbf{Stage-conditioned generative augmentation of
-  multivariate windows.} A Wasserstein generative adversarial network
-  with gradient penalty, conditioned on the degradation stage,
-  synthesises complete multivariate near-failure windows rather than a
-  scalar degradation curve. The synthetic windows enter training only,
-  and each generator is trained on its own predictor's training
-  bearings, so that the coverage guarantee is preserved.
-  \item \textbf{A stage- and bearing-resolved evaluation of conformal
-  coverage.} Coverage is reported per degradation stage and per
-  bearing, in addition to the aggregate, with a fully stated protocol
-  (RUL scale, target shape, scoring window and aggregation), so that
-  the intervals can be interpreted where maintenance decisions are
-  taken and compared with the literature without ambiguity.
-\end{itemize}
-The framework is evaluated on XJTU-SY with bearing-level
-cross-validation over five random seeds, together with an ablation of
-its components.
+Its main contribution is a stage-conditional cross-conformal
+prediction procedure. The conformal interval is conditioned on the
+degradation stage predicted by the multi-task network itself, so that
+its width adapts to the degradation regime using only information
+available while the bearing is in service. Calibration follows the
+cross-conformal CV+ scheme, which uses every non-test bearing in turn
+for training and for calibration. To our knowledge, this is the first
+conformal approach for bearing RUL that is conditioned on the
+degradation stage and that calibrates on all available run-to-failure
+units.
+
+This procedure rests on a multi-task predictor whose stage labels
+require no manual annotation. A bidirectional LSTM with temporal
+attention predicts the RUL and the degradation stage from a shared
+encoder, and both the stage labels and the piecewise RUL target are
+derived from the health indicator by a guarded first-prediction-time
+criterion. The stage head therefore serves twice: it shapes the shared
+representation during training, and it supplies the grouping of the
+conformal layer at prediction time. The scarcity of near-failure data
+is addressed by a Wasserstein generative adversarial network with
+gradient penalty, conditioned on the degradation stage, which
+synthesises complete multivariate near-failure windows rather than a
+scalar degradation curve. The synthetic windows enter training only,
+and each generator is trained on the training bearings of its own
+predictor, so that the coverage guarantee is preserved.
+
+Finally, the framework is evaluated with a protocol that resolves
+conformal coverage by degradation stage and by bearing, in addition to
+the aggregate, and that states the RUL scale, target shape, scoring
+window and aggregation in full. The intervals can thus be interpreted
+where maintenance decisions are taken and compared with the literature
+without ambiguity. The evaluation is carried out on XJTU-SY with
+bearing-level cross-validation over five random seeds, together with
+an ablation of the framework's components.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related_work} reviews related work.
