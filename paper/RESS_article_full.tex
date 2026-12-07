@@ -453,9 +453,9 @@ amplitude) and generate scalar HI trajectories; and
 Cheng et al.~\cite{cheng_remaining_2023} operate on processed
 frequency-domain features rather than raw signals. This compression
 discards the cross-sensor correlations that characterize multivariate
-degradation dynamics---correlations between horizontal and vertical
-vibration channels, between vibration and temperature, or between
-sensors at different measurement points. Only a minority of studies
+degradation dynamics, such as the correlations between horizontal and
+vertical vibration channels, between vibration and temperature, or
+between sensors at different measurement points. Only a minority of studies
 operate on multivariate sequences directly: Zhang et al.~\cite{9300234}
 use 14 sensor channels on C-MAPSS, Xiong et al.~\cite{xiong_controlled_2023}
 use 18 channels on N-CMAPSS, and
@@ -520,8 +520,9 @@ not been posed. This absence is consequential from a
 reliability engineering perspective: a point estimate of
 RUL without a calibrated prediction interval provides insufficient
 information for risk-informed maintenance scheduling, where the
-consequence of overestimation---predicting a component will last
-longer than it actually does---is a potential safety hazard.
+consequence of overestimation, that is, predicting that a component
+will last longer than it actually does, is a potential safety
+hazard.
 
 These three limitations (scalar health indicator input,
 unconditional generation, and the unexamined interaction between
@@ -594,8 +595,8 @@ distribution-free alternatives but introduce their own limitations.
 Zhang et al.~\cite{zhang_explainable_2025} applied a gated quantile
 regression network with kernel density estimation to XJTU-SY and IMS
 bearing data, reporting an average coverage of roughly 94\% across the
-two datasets---one of the few bearing UQ studies with rigorous interval
-evaluation. While quantile regression does not assume a
+two datasets. It is one of the few bearing UQ studies with a rigorous
+interval evaluation. While quantile regression does not assume a
 specific output distribution, it requires careful selection of
 quantile levels and does not provide a finite-sample coverage
 guarantee in the conformal sense. VAE-based methods, including the
@@ -605,9 +606,9 @@ uncertainty estimates through latent space sampling. However, these
 approaches are architecture-specific, in that the UQ mechanism is
 inseparable from the generative model, making it impossible to
 independently evaluate the contribution of data augmentation versus
-uncertainty estimation---a methodological limitation that the proposed
-framework avoids by deliberately separating the generative component
-(the GAN) from the UQ component (conformal prediction).
+uncertainty estimation. The proposed framework avoids this
+methodological limitation by deliberately separating the generative
+component (the GAN) from the UQ component (conformal prediction).
 
 Conformal prediction has recently emerged as a principled alternative
 that provides distribution-free, finite-sample coverage guarantees
@@ -757,8 +758,8 @@ assessment and RUL prediction of aero-engines, using homoscedastic
 uncertainty for task weighting.
 Zhang et al.~\cite{zhang_multi-task_2023} extended this with
 MTLTrans, a Transformer-based architecture that jointly optimizes
-three tasks---RUL prediction, state-of-health assessment, and
-performance degradation prediction, achieving an 18.83\% RMSE
+three tasks (RUL prediction, state-of-health assessment, and
+performance degradation prediction), achieving an 18.83\% RMSE
 improvement across 12 cross-domain scenarios on C-MAPSS.
 Zhou and Wang~\cite{zhou_adaptive_2024} developed an adaptive
 multi-scale feature fusion model with mixture-of-experts for joint
