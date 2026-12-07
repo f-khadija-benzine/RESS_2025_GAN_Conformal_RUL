@@ -202,12 +202,14 @@ correlations between features and between channels are reproduced.
 
 \begin{figure*}[!htbp]
   \centering
-  \includegraphics[width=0.66\textwidth]{figures/gan_step2.png}
-  \caption{Step~2, stage-conditioned generative augmentation. The
-  generator maps noise and a stage to a window; the critic compares it
-  with real windows of the same stage. At augmentation time only the
-  near-failure stage is requested, and the windows go to the training
-  set only.}
+  \includegraphics[width=0.75\textwidth]{figures/gan_step2.png}
+  \caption{Step~2, stage-conditioned generative augmentation.
+  (a)~Training: the generator maps noise and a stage to a synthetic
+  window, the critic scores it against real windows of the same stage,
+  and the Wasserstein loss with gradient penalty updates both networks.
+  (b)~Augmentation: the trained generator is queried for the
+  near-failure stage only, and its windows enter the training set of
+  Step~3 only.}
   \label{fig:gan}
 \end{figure*}
 
@@ -234,7 +236,8 @@ therefore trained on windows of all three stages, so that it learns
 how the stages differ, and is queried only for $c = 3$ at
 augmentation time.
 
-The two networks are trained adversarially, following the Wasserstein
+The two networks are trained adversarially (Fig.~\ref{fig:gan}a),
+following the Wasserstein
 formulation with gradient penalty~\cite{NIPS2017_892c3b1c}, chosen for
 its resistance to mode collapse. A collapsed generator would emit
 near-identical windows and add no information to the training set.
@@ -266,7 +269,8 @@ separate generator is trained for every predictor, on that predictor's
 training windows only, so that no synthetic window derives from a
 bearing later used to calibrate it.
 
-Once trained, the generator is used to enlarge the training set. Let
+Once trained, the generator is used to enlarge the training set
+(Fig.~\ref{fig:gan}b). Let
 $N_3$ be the number of real
 near-failure windows in $\mathcal{D}_{\mathrm{tr}}$. For an
 augmentation ratio $r$, the generator produces

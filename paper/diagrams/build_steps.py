@@ -95,21 +95,34 @@ def bx(i, x, y, w, h, title, sub, step):
 
 
 # ---------------- Step 2: conditional WGAN-GP ----------------
-BW, BH = 280, 130
+def head(i, x, y, w, t):
+    return {"id": i, "type": "text", "boundingBox": {"x": x, "y": y, "w": w, "h": 50},
+            "text": f'<p style="font-size:{T}pt;text-align:left;font-family:{FONT}"><b>{t}</b></p>'}
+BH = 110
 S2 = [
     badge("n2", 40, 20, 2),
-    bx("z", 40, 110, 220, BH, "Noise z", "", 9),
-    bx("c", 40, 300, 220, BH, "Stage c", "", 9),
-    bx("G", 340, 205, BW, BH, "Generator", "Conv + BiLSTM", 2),
-    bx("xs", 700, 110, BW, BH, "Synthetic window", "", 2),
-    bx("xr", 700, 300, BW, BH, "Real window", "same stage c", 9),
-    bx("D", 1060, 205, BW, BH, "Critic", "Conv + BiLSTM", 2),
-    bx("A", 340, 500, 640, 110, "Augmentation", "c = near-failure, added to training set only", 2),
+    head("ta", 120, 24, 900, "(a) Training, on windows of all three stages"),
+    bx("z", 40, 120, 220, BH, "Noise z", "", 9),
+    bx("c", 40, 290, 220, BH, "Stage c", "", 9),
+    bx("G", 340, 195, 260, 120, "Generator", "Conv + BiLSTM", 2),
+    bx("xs", 680, 115, 300, 120, "Synthetic window", "stage c", 2),
+    bx("xr", 680, 290, 300, 120, "Real window", "stage c", 9),
+    bx("D", 1060, 195, 260, 120, "Critic", "Conv + BiLSTM", 2),
+    bx("L", 1060, 450, 260, 120, "Wasserstein loss", "+ gradient penalty", 2),
+    head("tb", 40, 640, 900, "(b) Augmentation, after training"),
+    bx("in2", 40, 740, 260, 120, "Noise z", "c = near-failure", 9),
+    bx("G2", 380, 740, 300, 120, "Trained generator", "", 2),
+    bx("syn", 760, 740, 300, 120, "Synthetic windows", "near-failure", 2),
+    bx("tr", 1140, 740, 300, 120, "Training set", "of Step 3 only", 3),
 ]
 L2 = [ln("l1", "z", (1, .5), "G", (0, .3)), ln("l2", "c", (1, .5), "G", (0, .7)),
       ln("l3", "G", (1, .3), "xs", (0, .5)), ln("l4", "xs", (1, .5), "D", (0, .3)),
       ln("l5", "xr", (1, .5), "D", (0, .7)),
-      ln("l7", "G", (.5, 1), "A", ((480 - 340) / 640, 0), dash=True)]
+      ln("l6", "D", (.5, 1), "L", (.5, 0)),
+      ln("u1", "L", (0, .5), "G", (.5, 1), kind="elbow", dash=True, label="update generator", pos=0.35, side="top"),
+      ln("u2", "L", (1, .5), "D", (1, .5), kind="elbow", dash=True, label="update critic", pos=0.5, side="top"),
+      ln("b1", "in2", (1, .5), "G2", (0, .5)), ln("b2", "G2", (1, .5), "syn", (0, .5)),
+      ln("b3", "syn", (1, .5), "tr", (0, .5))]
 GAN = doc("Step 2 generative augmentation", S2, L2)
 
 # ---------------- Step 3: multi-task network ----------------
