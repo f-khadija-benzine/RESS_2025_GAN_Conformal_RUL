@@ -10,16 +10,16 @@
 \section{Results}
 \label{sec:results}
 
-The results follow the order of the framework. The quality of the
-synthetic near-failure windows is examined first, since they condition
-the training of the predictor. The accuracy of the RUL and stage
-predictions is then reported, followed by the effect of the
-calibration scheme, the quality of the conformal intervals, their
-coverage on individual bearings, and a comparison with published
-results.
+The results follow the steps of Fig.~\ref{fig:framework}. The quality
+of the synthetic near-failure windows produced by Step~2 is examined
+first, since they condition the training of the predictor. The
+accuracy of the RUL and stage predictions of Step~3 is then reported,
+followed by the effect of the calibration scheme of Step~4, the
+quality of the resulting intervals, their coverage on individual
+bearings, and a comparison with published results.
 
 % ------------------------------------------------------------
-\subsection{Synthetic Near-Failure Windows}
+\subsection{Synthetic Near-Failure Windows (Step 2)}
 \label{sec:res_gan}
 
 The synthetic near-failure windows were assessed on four criteria
@@ -107,7 +107,7 @@ Nearest-neighbour & 0.266 & 0.265 & 0.239 & 0.243 \\
 \end{table}
 
 % ------------------------------------------------------------
-\subsection{Point Accuracy and Stage Recognition}
+\subsection{Point Accuracy and Stage Recognition (Step 3)}
 \label{sec:res_accuracy}
 
 Table~\ref{tab:rmse} reports the RMSE of the four configurations by
@@ -154,7 +154,7 @@ main error is to assign early-degradation windows to the near-failure
 stage.
 
 % ------------------------------------------------------------
-\subsection{Calibration on Two Bearings versus Cross-Conformal Calibration}
+\subsection{Calibration on Two Bearings versus Cross-Conformal Calibration (Step 4)}
 \label{sec:res_calibration}
 
 To measure the effect of the calibration scheme, the configurations
@@ -205,7 +205,7 @@ calibrating against the full variability of the non-test bearings.
 All remaining results use CV+.
 
 % ------------------------------------------------------------
-\subsection{Interval Quality and Stage Conditioning}
+\subsection{Interval Quality and Stage Conditioning (Step 4)}
 \label{sec:res_intervals}
 
 Table~\ref{tab:intervals} compares the three versions of the conformal layer for the

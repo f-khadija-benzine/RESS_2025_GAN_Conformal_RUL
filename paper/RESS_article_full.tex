@@ -1014,56 +1014,45 @@ MDN: mixture density network. BDL: Bayesian deep learning.
 \label{sec:methodology}
 
 This section presents the proposed framework. Its overall structure
-is given first, followed by the notation, the automatic construction
-of degradation stages and RUL targets, and its three components:
-stage-conditioned generative augmentation, multi-task prediction, and
-stage-conditional cross-conformal calibration.
+is given first, in four numbered steps that are used throughout the
+paper, followed by the notation and by one subsection per step.
 
 % ------------------------------------------------------------
 \subsection{Framework Overview}
 \label{sec:method_overview}
 
-Fig.~\ref{fig:framework} summarises the framework. Raw vibration
-recordings are first converted into multivariate feature vectors and
-a scalar health indicator. The health indicator is used to place two
-landmarks on each bearing's trajectory, the First Prediction Time and
-an acceleration point, which define three degradation stages and a
-piecewise RUL target without manual annotation. The feature vectors
-are then segmented into fixed-length windows. The test bearings are
-set aside, and the remaining bearings are used in turn for training
-and for calibration through a cross-conformal scheme, so that every
-non-test bearing contributes to calibration without ever being scored
-by a model trained on it.
+Fig.~\ref{fig:framework} shows the four steps of the framework. Step~1
+prepares the data: features are extracted from the raw vibration
+recordings (1a), a scalar health indicator is computed and its First
+Prediction Time is located (1b), and three degradation stages and a
+piecewise RUL target are derived from it without manual annotation
+(1c). Step~2 trains a stage-conditioned generator and uses it to add
+synthetic near-failure windows to the training set. Step~3 trains a
+multi-task network that estimates the RUL and the degradation stage
+from a shared representation. Step~4 turns each point prediction into
+an interval by cross-conformal calibration, taking the quantiles
+within the stage that Step~3 predicts. The output for every window is
+therefore an RUL estimate, a stage and an interval.
 
-The three components act at successive points of this pipeline. A
-stage-conditioned generator is trained on the training partition and
-produces synthetic near-failure windows, which enter the training set
-only. A multi-task predictor is trained on this augmented set to
-estimate the RUL and the degradation stage jointly from a shared
-representation. Finally, a stage-conditional cross-conformal procedure
-uses the out-of-sample errors of the predictor on real bearings to turn
-each point prediction into an interval, and conditions that interval on
-the stage predicted by the stage head of the same predictor.
-
-One constraint governs the whole pipeline: synthetic data never
-reaches the calibration or test partitions. The coverage guarantee of
-conformal prediction rests on the calibration and test samples being
-exchangeable. Synthetic windows follow the distribution learned by the
-generator, not the true data distribution, so admitting them into
-calibration would measure the predictor's error against the wrong
-reference. Augmentation is therefore confined to training, where it
-can only change the predictor, and the guarantee is preserved.
+The dashed arrow of Fig.~\ref{fig:framework} expresses the one
+constraint that governs the whole pipeline: Step~4 sees real bearings
+only. The coverage guarantee of conformal prediction rests on the
+calibration and test samples being exchangeable. Synthetic windows
+follow the distribution learned by the generator, not the true data
+distribution, so admitting them into calibration would measure the
+predictor's error against the wrong reference. Step~2 is therefore
+confined to training, where it can only change the predictor, and the
+guarantee is preserved.
 
 \begin{figure*}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/framework_overview.png}
-  \caption{Overview of the proposed framework. Synthetic windows
-  produced by the stage-conditioned generator enter the training set
-  only (dashed arrow); calibration and test use real recordings
-  exclusively. The RUL head of the multi-task predictor supplies the
-  point estimates whose out-of-sample residuals define the conformal
-  intervals, and its stage head supplies the stage on which each
-  interval is conditioned.}
+  \caption{The four steps of the proposed framework. Step~1 builds
+  features, health indicator, stages and RUL targets; Step~2 adds
+  synthetic near-failure windows to the training set; Step~3 predicts
+  RUL and stage jointly; Step~4 calibrates an interval per predicted
+  stage. The dashed arrow marks that calibration uses real bearings
+  only.}
   \label{fig:framework}
 \end{figure*}
 
@@ -1118,13 +1107,16 @@ satisfy the nominal level while the near-failure stage, the one that
 drives maintenance decisions, is under-covered.
 
 % ------------------------------------------------------------
-\subsection{Automatic Degradation Staging and RUL Target}
+\subsection{Data Preparation and Staging (Step 1)}
 \label{sec:method_staging}
 
-Stage labels and RUL targets are derived from a scalar health
-indicator (HI) rather than annotated by hand. The HI $h_t$ is the root
-mean square of one vibration channel, computed per recording and
-smoothed with a short moving average.
+Step~1 of Fig.~\ref{fig:framework} provides every quantity that the
+later steps consume. The feature vectors $\mathbf{x}^{b}_{t}$ (Step~1a)
+are dataset-specific and are listed in Section~\ref{sec:hi_staging}. Stage
+labels and RUL targets are derived from a scalar health indicator (HI)
+rather than annotated by hand (Step~1b). The HI $h_t$ is the root mean
+square of one vibration channel, computed per recording and smoothed
+with a short moving average.
 
 The First Prediction Time $t_{\mathrm{F}}$ marks the end of the healthy
 regime. A healthy baseline with mean $\mu_b$ and standard deviation
@@ -1163,7 +1155,7 @@ the second half at which
 \end{equation}
 When no such instant exists, $t_{\mathrm{A}}$ is placed at 70\% of the
 degradation interval. The two landmarks define the stage of every
-recording,
+recording (Step~1c),
 \begin{equation}
   s_t =
   \begin{cases}
@@ -1195,15 +1187,28 @@ degradation phase keeps the target on a common scale across bearings
 whose lifetimes may differ by orders of magnitude.
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditioned Generative Augmentation}
+\subsection{Stage-Conditioned Generative Augmentation (Step 2)}
 \label{sec:gan}
 
-The near-failure stage is the least represented in run-to-failure data
-and the most important for maintenance. It is enlarged with synthetic
-windows produced by a conditional generative adversarial network. The
+Step~2 addresses the scarcity of the near-failure stage, the least
+represented in run-to-failure data and the most important for
+maintenance. Fig.~\ref{fig:gan} shows its components. The stage is
+enlarged with synthetic windows produced by a conditional generative
+adversarial network. The
 generator produces complete multivariate windows of dimension
 $w \times d$, rather than a scalar degradation curve, so that the
 correlations between features and between channels are reproduced.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{figures/gan_step2.png}
+  \caption{Step~2, stage-conditioned generative augmentation. The
+  generator maps noise and a stage to a window; the critic compares it
+  with real windows of the same stage. At augmentation time only the
+  near-failure stage is requested, and the windows go to the training
+  set only.}
+  \label{fig:gan}
+\end{figure*}
 
 \textit{Architecture.} The generator $G$ receives a noise vector
 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ concatenated with
@@ -1282,14 +1287,24 @@ training the predictor. The validation, calibration and test sets are
 left unchanged.
 
 % ------------------------------------------------------------
-\subsection{Multi-task RUL and Stage Prediction}
+\subsection{Multi-task RUL and Stage Prediction (Step 3)}
 \label{sec:multitask}
 
-The predictor estimates the RUL and the degradation stage jointly from
-a shared encoder. The auxiliary stage task asks the encoder to
+Step~3 trains the predictor on the augmented set produced by Step~2.
+As Fig.~\ref{fig:multitask} shows, it estimates the RUL and the
+degradation stage jointly from a shared encoder. The auxiliary stage task asks the encoder to
 separate the three regimes, which are the same regimes in which the
 RUL behaves differently. The stage labels come from
 Eq.~\eqref{eq:stages} and therefore cost no annotation.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/multitask_step3.png}
+  \caption{Step~3, multi-task network. A shared BiLSTM encoder with
+  temporal attention feeds an RUL head and a stage head, trained with a
+  joint loss. The stage head also supplies the stage used in Step~4.}
+  \label{fig:multitask}
+\end{figure*}
 
 \textit{Shared encoder.} A two-layer bidirectional LSTM maps the input
 window to a sequence of hidden states
@@ -1342,14 +1357,25 @@ validation error are retained.
 
 
 % ------------------------------------------------------------
-\subsection{Stage-Conditional Cross-Conformal Prediction}
+\subsection{Stage-Conditional Cross-Conformal Prediction (Step 4)}
 \label{sec:conformal}
 
-The conformal layer converts the point prediction into an interval with a
+Step~4 converts the point prediction of Step~3 into an interval with a
 distribution-free coverage guarantee. It makes no assumption about the
 predictor or the error distribution, and it is applied after training,
 so it leaves the predictor unchanged~\cite{lei2018distribution,
 angelopoulos2023gentle}.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/cvplus_scheme.png}
+  \caption{Step~4, cross-conformal calibration for one set of test
+  bearings. Each model of Step~3 is trained on three of the four groups
+  of non-test bearings, scores the held-out group and predicts the test
+  bearings. The residuals, grouped by predicted stage, and the four
+  test predictions define the interval.}
+  \label{fig:cvplus}
+\end{figure*}
 
 \textit{Split conformal prediction.} In its simplest form, a trained
 predictor $\hat{f}$ is applied to a held-out calibration set, and each
@@ -1417,18 +1443,6 @@ the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 interval is finally intersected with the unit interval, which removes
 impossible values without changing coverage.
 
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/cvplus_scheme.png}
-  \caption{Cross-conformal calibration for one set of test bearings.
-  Each inner model is trained on three of the four groups of non-test
-  bearings (one training bearing is used for early stopping), scores
-  the held-out group, and predicts the test bearings. The out-of-fold
-  residuals of all groups and the four test predictions define the
-  interval.}
-  \label{fig:cvplus}
-\end{figure}
-
 \textit{Conditioning on the predicted stage.} The coverage of
 Eq.~\eqref{eq:cvplus} holds on average over all windows, which is
 weaker than the requirement of Eq.~\eqref{eq:coverage_goal}. When the
@@ -1448,8 +1462,8 @@ $K$ stage heads' probabilities. Because $\hat{s}$ depends on the input
 only, the guarantee holds within each predicted stage; coverage within
 the true stages is measured empirically in Section~\ref{sec:results}.
 
-In the multi-task configurations this links prediction and calibration directly: the
-stage head that shapes the shared representation during training also
+In the multi-task configurations this links Step~3 and Step~4
+directly: the stage head that shapes the shared representation during training also
 supplies the stage on which the interval is conditioned, so a single
 network provides the RUL estimate, the stage and the interval. In the
 single-task configurations, which have no stage head, the stage is
@@ -1471,14 +1485,13 @@ as fully as the dataset allows.
 \label{sec:method_procedure}
 
 Algorithm~\ref{alg:framework} summarises the procedure for one set of
-test bearings. The four configurations compared in
-Section~\ref{sec:results} are obtained by switching augmentation and
-multi-task learning on or off: the baseline uses neither ($r = 0$,
+test bearings, with each line marked by the step of
+Fig.~\ref{fig:framework} it implements. The four configurations
+compared in Section~\ref{sec:results} are obtained by switching Step~2
+and the stage head of Step~3 on or off: the baseline uses neither ($r = 0$,
 $\lambda = 0$), the augmented configuration (+GAN) uses augmentation
 only, the multi-task configuration (+MT) uses multi-task learning only,
-and the full framework (+GAN+MT) uses both. The conformal layer is
-applied identically to all
-four, so that differences in the intervals can be attributed to the
+and the full framework (+GAN+MT) uses both. Step~4 is applied identically to all four, so that differences in the intervals can be attributed to the
 predictor.
 
 \begin{algorithm}[!htbp]
@@ -1489,24 +1502,24 @@ predictor.
          in groups $\mathcal{G}_1, \dots, \mathcal{G}_K$; ratio $r$;
          weight $\lambda$; level $\alpha$
 \State Compute $t_{\mathrm{F}}$, $t_{\mathrm{A}}$, $s_t$ and $y_t$ for
-       every bearing \Comment{Eqs.~\eqref{eq:fpt}--\eqref{eq:rul_target}}
+       every bearing \Comment{Step 1}
 \For{$j = 1, \dots, K$}
   \State $\mathcal{D}_{\mathrm{tr}}, \mathcal{D}_{\mathrm{val}} \gets$
          non-test bearings outside $\mathcal{G}_j$
   \State Fit the feature scaler on $\mathcal{D}_{\mathrm{tr}}$
-  \If{$r > 0$} \Comment{augmentation}
+  \If{$r > 0$} \Comment{Step 2}
     \State Train $(G, D)$ on $\mathcal{D}_{\mathrm{tr}}$; generate
            $\lfloor r N_3 \rceil$ windows with $c=3$, labelled by
            Eq.~\eqref{eq:syn_label}
   \EndIf
   \State Train $\hat{f}_{-j}$ on $\mathcal{D}_{\mathrm{tr}}^{+}$ with
          Eq.~\eqref{eq:mt_loss}; early-stop on $\mathcal{D}_{\mathrm{val}}$
-         \Comment{prediction}
+         \Comment{Step 3}
   \State Score $\mathcal{G}_j$: $R_i$ by Eq.~\eqref{eq:oof_score} and
          $\hat{s}_i$ from the stage head
   \State Predict $\mathcal{D}_{\mathrm{te}}$: RUL and stage probabilities
 \EndFor
-\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{calibration}
+\For{each $\mathbf{X} \in \mathcal{D}_{\mathrm{te}}$} \Comment{Step 4}
   \State $\hat{s} \gets$ stage of the averaged probabilities;
          $\bar{f}(\mathbf{X}) \gets$ mean of the $K$ predictions
   \State $\hat{C}(\mathbf{X}) \gets$ Eq.~\eqref{eq:cvplus} over the
@@ -1527,10 +1540,11 @@ predictor.
 
 The framework of Section~\ref{sec:methodology} is defined independently
 of any particular dataset. This section describes how it is
-instantiated for the experiments: the bearing dataset, the health
-indicator and features derived from it, the construction of windows
-and data partitions, the implementation settings, and the metrics used
-to evaluate both point predictions and intervals.
+instantiated for the experiments: the bearing dataset, the settings of
+Step~1 (health indicator, stages and features), the construction of
+windows and of the partitions used by Step~4, the implementation of
+Steps~2 and~3, and the metrics used to evaluate both point predictions
+and intervals.
 
 % ------------------------------------------------------------
 \subsection{Dataset Description}
@@ -1609,10 +1623,10 @@ an interval must remain valid across them.
 \end{figure*}
 
 % ------------------------------------------------------------
-\subsection{Health Indicator, Stage Labels and Features}
+\subsection{Health Indicator, Stage Labels and Features (Step 1)}
 \label{sec:hi_staging}
 
-The health indicator of Section~\ref{sec:method_staging} is the RMS of
+The health indicator of Step~1b (Section~\ref{sec:method_staging}) is the RMS of
 the horizontal channel, which responds most strongly to the radial
 load applied in these tests~\cite{lu_joint_2022}, smoothed with a
 short moving average. The healthy baseline is estimated over the first
@@ -1855,16 +1869,16 @@ stage.
 \section{Results}
 \label{sec:results}
 
-The results follow the order of the framework. The quality of the
-synthetic near-failure windows is examined first, since they condition
-the training of the predictor. The accuracy of the RUL and stage
-predictions is then reported, followed by the effect of the
-calibration scheme, the quality of the conformal intervals, their
-coverage on individual bearings, and a comparison with published
-results.
+The results follow the steps of Fig.~\ref{fig:framework}. The quality
+of the synthetic near-failure windows produced by Step~2 is examined
+first, since they condition the training of the predictor. The
+accuracy of the RUL and stage predictions of Step~3 is then reported,
+followed by the effect of the calibration scheme of Step~4, the
+quality of the resulting intervals, their coverage on individual
+bearings, and a comparison with published results.
 
 % ------------------------------------------------------------
-\subsection{Synthetic Near-Failure Windows}
+\subsection{Synthetic Near-Failure Windows (Step 2)}
 \label{sec:res_gan}
 
 The synthetic near-failure windows were assessed on four criteria
@@ -1952,7 +1966,7 @@ Nearest-neighbour & 0.266 & 0.265 & 0.239 & 0.243 \\
 \end{table}
 
 % ------------------------------------------------------------
-\subsection{Point Accuracy and Stage Recognition}
+\subsection{Point Accuracy and Stage Recognition (Step 3)}
 \label{sec:res_accuracy}
 
 Table~\ref{tab:rmse} reports the RMSE of the four configurations by
@@ -1999,7 +2013,7 @@ main error is to assign early-degradation windows to the near-failure
 stage.
 
 % ------------------------------------------------------------
-\subsection{Calibration on Two Bearings versus Cross-Conformal Calibration}
+\subsection{Calibration on Two Bearings versus Cross-Conformal Calibration (Step 4)}
 \label{sec:res_calibration}
 
 To measure the effect of the calibration scheme, the configurations
@@ -2050,7 +2064,7 @@ calibrating against the full variability of the non-test bearings.
 All remaining results use CV+.
 
 % ------------------------------------------------------------
-\subsection{Interval Quality and Stage Conditioning}
+\subsection{Interval Quality and Stage Conditioning (Step 4)}
 \label{sec:res_intervals}
 
 Table~\ref{tab:intervals} compares the three versions of the conformal layer for the

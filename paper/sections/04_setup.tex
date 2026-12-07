@@ -10,10 +10,11 @@
 
 The framework of Section~\ref{sec:methodology} is defined independently
 of any particular dataset. This section describes how it is
-instantiated for the experiments: the bearing dataset, the health
-indicator and features derived from it, the construction of windows
-and data partitions, the implementation settings, and the metrics used
-to evaluate both point predictions and intervals.
+instantiated for the experiments: the bearing dataset, the settings of
+Step~1 (health indicator, stages and features), the construction of
+windows and of the partitions used by Step~4, the implementation of
+Steps~2 and~3, and the metrics used to evaluate both point predictions
+and intervals.
 
 % ------------------------------------------------------------
 \subsection{Dataset Description}
@@ -92,10 +93,10 @@ an interval must remain valid across them.
 \end{figure*}
 
 % ------------------------------------------------------------
-\subsection{Health Indicator, Stage Labels and Features}
+\subsection{Health Indicator, Stage Labels and Features (Step 1)}
 \label{sec:hi_staging}
 
-The health indicator of Section~\ref{sec:method_staging} is the RMS of
+The health indicator of Step~1b (Section~\ref{sec:method_staging}) is the RMS of
 the horizontal channel, which responds most strongly to the radial
 load applied in these tests~\cite{lu_joint_2022}, smoothed with a
 short moving average. The healthy baseline is estimated over the first
