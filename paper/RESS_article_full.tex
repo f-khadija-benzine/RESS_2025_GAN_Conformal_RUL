@@ -189,6 +189,14 @@ their limitations, and Section~\ref{sec:conclusion} concludes.
 \section{Related work}
 \label{sec:related_work}
 
+The framework draws on four lines of research: deep learning
+architectures for RUL prediction, generative data augmentation for
+scarce degradation data, uncertainty quantification for prognostics,
+and multi-task learning with degradation-stage information. This
+section reviews each in turn, starting from the predictive models on
+which the other three build, and closes with the gaps that motivate
+the proposed framework.
+
 \subsection{Deep Learning for Remaining Useful Life Prediction}
 \label{sec:dl_rul}
 
@@ -1483,6 +1491,13 @@ predictor.
 \section{Experimental Setup}
 \label{sec:experimental_setup}
 
+The framework of Section~\ref{sec:methodology} is defined independently
+of any particular dataset. This section describes how it is
+instantiated for the experiments: the bearing dataset, the health
+indicator and features derived from it, the construction of windows
+and data partitions, the implementation settings, and the metrics used
+to evaluate both point predictions and intervals.
+
 % ------------------------------------------------------------
 \subsection{Dataset Description}
 \label{sec:dataset}
@@ -1805,6 +1820,14 @@ stage.
 
 \section{Results}
 \label{sec:results}
+
+The results follow the order of the framework. The quality of the
+synthetic near-failure windows is examined first, since they condition
+the training of the predictor. The accuracy of the RUL and stage
+predictions is then reported, followed by the effect of the
+calibration scheme, the quality of the conformal intervals, their
+coverage on individual bearings, and a comparison with published
+results.
 
 % ------------------------------------------------------------
 \subsection{Synthetic Near-Failure Windows}
@@ -2247,7 +2270,13 @@ norm.: normalised. rel.: relative. conf.: conformal. cov.: coverage.
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Role of Each Contribution}
+The results of Section~\ref{sec:results} raise four questions, which
+this section addresses in turn: how much each component of the
+framework contributes, what the coverage guarantee does and does not
+ensure on a small run-to-failure dataset, how the intervals can support
+maintenance decisions, and what limits the present study.
+
+\subsection{Role of Each Component}
 
 The three components do not act in the same way. Multi-task learning
 is the only component that improves the point prediction, and its
