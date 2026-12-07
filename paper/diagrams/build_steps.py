@@ -6,7 +6,8 @@ Step 3 multi-task network              orange
 Step 4 cross-conformal calibration     purple
 Output                                 yellow
 """
-import json
+import json, os
+FONT = os.environ.get("FIGFONT", "Liberation Serif")
 
 COL = {1: ("#DCE9F7", "#5B8DC9"), 2: ("#DDEFD9", "#6AA84F"), 3: ("#FDE7D2", "#E69138"),
        4: ("#E6E0F3", "#8E7CC3"), 0: ("#FFF2CC", "#D6B656"), 9: ("#EEF0F3", "#7F8893")}
@@ -15,7 +16,7 @@ INK = "#1F2328"
 
 def P(text, size=10, bold=False, align="center"):
     t = f"<b>{text}</b>" if bold else text
-    return f'<p style="font-size:{size}pt;text-align:{align}">{t}</p>'
+    return f'<p style="font-size:{size}pt;text-align:{align};font-family:{FONT}">{t}</p>'
 
 
 def box(i, x, y, w, h, html, step):
@@ -44,7 +45,7 @@ def ln(i, a, pa, b, pb, kind="straight", dash=False, label=None, pos=0.5, side="
          "endpoint2": {"type": "shapeEndpoint", "style": "arrow", "shapeId": b, "position": {"x": pb[0], "y": pb[1]}},
          "stroke": {"color": color, "width": 2, "style": "dashed" if dash else "solid"}}
     if label:
-        L["text"] = [{"text": label if label.startswith("<") else f'<span style="font-size:13pt">{label}</span>', "position": pos, "side": side}]
+        L["text"] = [{"text": label if label.startswith("<") else f'<span style="font-size:13pt;font-family:{FONT}">{label}</span>', "position": pos, "side": side}]
     return L
 
 
@@ -62,7 +63,7 @@ W, H, Y, G = 320, 200, 110, 90
 xs = [40 + k * (W + G) for k in range(5)]
 T, B = 15, 13
 def gg(t):
-    return f'<p style="font-size:{B}pt;text-align:center;color:#4A4F57">{t}</p>'
+    return f'<p style="font-size:{B}pt;text-align:center;color:#4A4F57;font-family:{FONT}">{t}</p>'
 S = [
     box("s1", xs[0], Y, W, H, P("Data preparation", T, True) + P("a&nbsp; Features<br>b&nbsp; Health indicator<br>c&nbsp; Stages, RUL", B), 1),
     box("s2", xs[1], Y, W, H, P("Augmentation", T, True) + P("Stage-conditioned<br>WGAN-GP", B) + gg("training only"), 2),
@@ -80,7 +81,7 @@ L = [ln("g12", "s1", (1, .5), "s2", (0, .5)),
      ln("g34", "s3", (1, .5), "s4", (0, .5)),
      ln("g45", "s4", (1, .5), "s5", (0, .5)),
      ln("g14", "s1", (.5, 1), "s4", (.5, 1), kind="elbow", dash=True,
-        label=f'<span style="font-size:{B}pt">real bearings only</span>', pos=0.5, side="bottom")]
+        label=f'<span style="font-size:{B}pt;font-family:{FONT}">real bearings only</span>', pos=0.5, side="bottom")]
 GLOBAL = doc("Framework pipeline", S, L)
 
 def badge(i, x, y, n):
