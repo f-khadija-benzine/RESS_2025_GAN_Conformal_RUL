@@ -250,7 +250,7 @@ network (baseline, +GAN).}
 \end{tabular}
 \end{table*}
 
-\textit{Effect of stage conditioning.} Conditioning on the predicted
+Conditioning on the predicted
 stage gives the narrowest intervals over the whole life in every
 configuration, at a coverage equal to or above that of the single
 quantile except for +GAN (0.872 against 0.905). For the full framework, the overall width falls from 0.75 to
@@ -262,7 +262,8 @@ $0.941 \pm 0.037$ of the windows predicted healthy,
 $0.895 \pm 0.072$ of those predicted in early degradation and
 $0.937 \pm 0.035$ of those predicted near failure.
 
-\textit{Cost of stage errors.} Measured on the true stages, the
+Stage errors have a cost, which appears when coverage is measured on
+the true stages. There, the
 predicted-stage version over-covers the near-failure windows
 (0.95--0.97) with intervals of 0.80--0.84, and under-covers the early
 degradation windows (0.76--0.85). The true-stage reference shows what
@@ -273,14 +274,15 @@ windows predicted as near-failure enter the near-failure calibration
 group with larger residuals and widen its quantile, while the
 near-failure windows themselves receive more width than they need.
 
-\textit{Effect of augmentation and multi-task learning on the intervals.} With the predicted
+The predictor itself also shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
 alone, the width is 0.66 at a coverage of 0.872. The full framework
 combines the narrowest width (0.60) with the highest overall coverage
 (0.917).
 
-\textit{Other confidence levels.} Table~\ref{tab:alpha} reports the
+The same behaviour holds at other confidence levels.
+Table~\ref{tab:alpha} reports the
 predicted-stage version at four levels. Coverage follows the nominal
 level over the whole life for the full framework, from 0.954 at a 95\%
 target to 0.882 at 80\%, with the width shrinking accordingly. The

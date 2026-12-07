@@ -1210,7 +1210,8 @@ correlations between features and between channels are reproduced.
   \label{fig:gan}
 \end{figure*}
 
-\textit{Architecture.} The generator $G$ receives a noise vector
+Both networks of Fig.~\ref{fig:gan} combine convolutional and
+recurrent layers. The generator $G$ receives a noise vector
 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ concatenated with
 a one-hot encoding $\mathbf{e}_c$ of the requested stage $c$. A linear
 layer projects this input into a short seed sequence, two
@@ -1232,7 +1233,7 @@ therefore trained on windows of all three stages, so that it learns
 how the stages differ, and is queried only for $c = 3$ at
 augmentation time.
 
-\textit{Training objective.} Training follows the Wasserstein
+The two networks are trained adversarially, following the Wasserstein
 formulation with gradient penalty~\cite{NIPS2017_892c3b1c}, chosen for
 its resistance to mode collapse. A collapsed generator would emit
 near-identical windows and add no information to the training set.
@@ -1264,7 +1265,8 @@ separate generator is trained for every predictor, on that predictor's
 training windows only, so that no synthetic window derives from a
 bearing later used to calibrate it.
 
-\textit{Augmentation and labelling.} Let $N_3$ be the number of real
+Once trained, the generator is used to enlarge the training set. Let
+$N_3$ be the number of real
 near-failure windows in $\mathcal{D}_{\mathrm{tr}}$. For an
 augmentation ratio $r$, the generator produces
 $\lfloor r N_3 \rceil$ windows with $c = 3$, and these are added to the
@@ -1306,7 +1308,8 @@ Eq.~\eqref{eq:stages} and therefore cost no annotation.
   \label{fig:multitask}
 \end{figure*}
 
-\textit{Shared encoder.} A two-layer bidirectional LSTM maps the input
+The encoder shared by the two tasks is a two-layer bidirectional
+LSTM, which maps the input
 window to a sequence of hidden states
 $\mathbf{H} = [\mathbf{h}_1, \dots, \mathbf{h}_w]$, where each
 $\mathbf{h}_k$ concatenates the forward and backward states. A temporal
@@ -1323,7 +1326,7 @@ attention layer pools this sequence into a context vector,
 so that the time steps most informative about the current state of
 degradation receive the largest weights.
 
-\textit{Task heads.} Two heads read the context vector $\mathbf{c}$.
+Two heads read the context vector $\mathbf{c}$.
 The RUL head is a small feed-forward network whose output is clipped to
 the unit interval,
 \begin{equation}
@@ -1338,7 +1341,7 @@ head is a feed-forward network followed by a softmax over the three
 stages, giving the predicted probabilities
 $\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.
 
-\textit{Joint objective.} Both heads are trained together on every
+Both heads are trained together on every
 window of $\mathcal{D}_{\mathrm{tr}}^{+}$ by minimising
 \begin{equation}
   \mathcal{L} = \frac{1}{N} \sum_{i=1}^{N} \left( \hat{y}_i - y_i
@@ -1377,7 +1380,8 @@ angelopoulos2023gentle}.
   \label{fig:cvplus}
 \end{figure*}
 
-\textit{Split conformal prediction.} In its simplest form, a trained
+Conformal prediction is easiest to present in its split form, in
+which a trained
 predictor $\hat{f}$ is applied to a held-out calibration set, and each
 calibration window receives the nonconformity score
 \begin{equation}
@@ -1397,7 +1401,8 @@ The correction $(n+1)$ yields the finite-sample guarantee
 $\mathbb{P}(y \in \hat{C}(\mathbf{X})) \geq 1 - \alpha$ whenever the
 calibration and test windows are exchangeable.
 
-\textit{Why a single calibration split is insufficient.} Exchangeability
+A single calibration split is, however, poorly suited to
+run-to-failure data. Exchangeability
 must hold between bearings, not only between windows, because the
 windows of one bearing are strongly dependent. A run-to-failure dataset
 contains few bearings, and every bearing assigned to calibration is
@@ -1407,7 +1412,7 @@ intervals inherit whatever is specific to those units. The framework
 avoids this by using every non-test bearing for calibration through
 cross-conformal prediction.
 
-\textit{Cross-conformal calibration (CV+).} The non-test bearings are
+In cross-conformal calibration (CV+), the non-test bearings are
 divided into $K$ disjoint groups $\mathcal{G}_1, \dots, \mathcal{G}_K$.
 For each $j$, a predictor $\hat{f}_{-j}$ is trained without the
 bearings of $\mathcal{G}_j$, including its own generator, feature
@@ -1443,7 +1448,7 @@ the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 interval is finally intersected with the unit interval, which removes
 impossible values without changing coverage.
 
-\textit{Conditioning on the predicted stage.} The coverage of
+The coverage of
 Eq.~\eqref{eq:cvplus} holds on average over all windows, which is
 weaker than the requirement of Eq.~\eqref{eq:coverage_goal}. When the
 scores of different stages follow different distributions, a single
@@ -1724,12 +1729,14 @@ estimated on the training windows of each model only, and the
 standardised values are clipped to $\pm 5$ standard deviations to bound
 the low-variance shape features.
 
-\textit{Outer folds.} Five folds are formed following the protocol of
+The bearings are partitioned at two levels. At the outer level, five
+folds are formed following the protocol of
 Lu et al.~\cite{lu_joint_2022}: fold~$k$ tests on Bearings~1-$k$, 2-$k$
 and~3-$k$, so that every fold spans the three operating conditions and
 every bearing is tested exactly once.
 
-\textit{Inner groups for cross-conformal calibration.} The 12 non-test
+At the inner level, which serves cross-conformal calibration, the 12
+non-test
 bearings of each fold contain four bearings per operating condition.
 They are divided into $K = 4$ groups of three, group~$j$ holding the
 $j$-th remaining bearing of each condition, so that every inner model
@@ -2109,7 +2116,7 @@ network (baseline, +GAN).}
 \end{tabular}
 \end{table*}
 
-\textit{Effect of stage conditioning.} Conditioning on the predicted
+Conditioning on the predicted
 stage gives the narrowest intervals over the whole life in every
 configuration, at a coverage equal to or above that of the single
 quantile except for +GAN (0.872 against 0.905). For the full framework, the overall width falls from 0.75 to
@@ -2121,7 +2128,8 @@ $0.941 \pm 0.037$ of the windows predicted healthy,
 $0.895 \pm 0.072$ of those predicted in early degradation and
 $0.937 \pm 0.035$ of those predicted near failure.
 
-\textit{Cost of stage errors.} Measured on the true stages, the
+Stage errors have a cost, which appears when coverage is measured on
+the true stages. There, the
 predicted-stage version over-covers the near-failure windows
 (0.95--0.97) with intervals of 0.80--0.84, and under-covers the early
 degradation windows (0.76--0.85). The true-stage reference shows what
@@ -2132,14 +2140,15 @@ windows predicted as near-failure enter the near-failure calibration
 group with larger residuals and widen its quantile, while the
 near-failure windows themselves receive more width than they need.
 
-\textit{Effect of augmentation and multi-task learning on the intervals.} With the predicted
+The predictor itself also shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
 alone, the width is 0.66 at a coverage of 0.872. The full framework
 combines the narrowest width (0.60) with the highest overall coverage
 (0.917).
 
-\textit{Other confidence levels.} Table~\ref{tab:alpha} reports the
+The same behaviour holds at other confidence levels.
+Table~\ref{tab:alpha} reports the
 predicted-stage version at four levels. Coverage follows the nominal
 level over the whole life for the full framework, from 0.954 at a 95\%
 target to 0.882 at 80\%, with the width shrinking accordingly. The

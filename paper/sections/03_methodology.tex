@@ -211,7 +211,8 @@ correlations between features and between channels are reproduced.
   \label{fig:gan}
 \end{figure*}
 
-\textit{Architecture.} The generator $G$ receives a noise vector
+Both networks of Fig.~\ref{fig:gan} combine convolutional and
+recurrent layers. The generator $G$ receives a noise vector
 $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ concatenated with
 a one-hot encoding $\mathbf{e}_c$ of the requested stage $c$. A linear
 layer projects this input into a short seed sequence, two
@@ -233,7 +234,7 @@ therefore trained on windows of all three stages, so that it learns
 how the stages differ, and is queried only for $c = 3$ at
 augmentation time.
 
-\textit{Training objective.} Training follows the Wasserstein
+The two networks are trained adversarially, following the Wasserstein
 formulation with gradient penalty~\cite{NIPS2017_892c3b1c}, chosen for
 its resistance to mode collapse. A collapsed generator would emit
 near-identical windows and add no information to the training set.
@@ -265,7 +266,8 @@ separate generator is trained for every predictor, on that predictor's
 training windows only, so that no synthetic window derives from a
 bearing later used to calibrate it.
 
-\textit{Augmentation and labelling.} Let $N_3$ be the number of real
+Once trained, the generator is used to enlarge the training set. Let
+$N_3$ be the number of real
 near-failure windows in $\mathcal{D}_{\mathrm{tr}}$. For an
 augmentation ratio $r$, the generator produces
 $\lfloor r N_3 \rceil$ windows with $c = 3$, and these are added to the
@@ -307,7 +309,8 @@ Eq.~\eqref{eq:stages} and therefore cost no annotation.
   \label{fig:multitask}
 \end{figure*}
 
-\textit{Shared encoder.} A two-layer bidirectional LSTM maps the input
+The encoder shared by the two tasks is a two-layer bidirectional
+LSTM, which maps the input
 window to a sequence of hidden states
 $\mathbf{H} = [\mathbf{h}_1, \dots, \mathbf{h}_w]$, where each
 $\mathbf{h}_k$ concatenates the forward and backward states. A temporal
@@ -324,7 +327,7 @@ attention layer pools this sequence into a context vector,
 so that the time steps most informative about the current state of
 degradation receive the largest weights.
 
-\textit{Task heads.} Two heads read the context vector $\mathbf{c}$.
+Two heads read the context vector $\mathbf{c}$.
 The RUL head is a small feed-forward network whose output is clipped to
 the unit interval,
 \begin{equation}
@@ -339,7 +342,7 @@ head is a feed-forward network followed by a softmax over the three
 stages, giving the predicted probabilities
 $\hat{\mathbf{p}} = \mathrm{softmax}(g_{\mathrm{st}}(\mathbf{c}))$.
 
-\textit{Joint objective.} Both heads are trained together on every
+Both heads are trained together on every
 window of $\mathcal{D}_{\mathrm{tr}}^{+}$ by minimising
 \begin{equation}
   \mathcal{L} = \frac{1}{N} \sum_{i=1}^{N} \left( \hat{y}_i - y_i
@@ -378,7 +381,8 @@ angelopoulos2023gentle}.
   \label{fig:cvplus}
 \end{figure*}
 
-\textit{Split conformal prediction.} In its simplest form, a trained
+Conformal prediction is easiest to present in its split form, in
+which a trained
 predictor $\hat{f}$ is applied to a held-out calibration set, and each
 calibration window receives the nonconformity score
 \begin{equation}
@@ -398,7 +402,8 @@ The correction $(n+1)$ yields the finite-sample guarantee
 $\mathbb{P}(y \in \hat{C}(\mathbf{X})) \geq 1 - \alpha$ whenever the
 calibration and test windows are exchangeable.
 
-\textit{Why a single calibration split is insufficient.} Exchangeability
+A single calibration split is, however, poorly suited to
+run-to-failure data. Exchangeability
 must hold between bearings, not only between windows, because the
 windows of one bearing are strongly dependent. A run-to-failure dataset
 contains few bearings, and every bearing assigned to calibration is
@@ -408,7 +413,7 @@ intervals inherit whatever is specific to those units. The framework
 avoids this by using every non-test bearing for calibration through
 cross-conformal prediction.
 
-\textit{Cross-conformal calibration (CV+).} The non-test bearings are
+In cross-conformal calibration (CV+), the non-test bearings are
 divided into $K$ disjoint groups $\mathcal{G}_1, \dots, \mathcal{G}_K$.
 For each $j$, a predictor $\hat{f}_{-j}$ is trained without the
 bearings of $\mathcal{G}_j$, including its own generator, feature
@@ -444,7 +449,7 @@ the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 interval is finally intersected with the unit interval, which removes
 impossible values without changing coverage.
 
-\textit{Conditioning on the predicted stage.} The coverage of
+The coverage of
 Eq.~\eqref{eq:cvplus} holds on average over all windows, which is
 weaker than the requirement of Eq.~\eqref{eq:coverage_goal}. When the
 scores of different stages follow different distributions, a single

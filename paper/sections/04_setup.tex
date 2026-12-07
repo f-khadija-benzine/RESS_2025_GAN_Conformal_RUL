@@ -194,12 +194,14 @@ estimated on the training windows of each model only, and the
 standardised values are clipped to $\pm 5$ standard deviations to bound
 the low-variance shape features.
 
-\textit{Outer folds.} Five folds are formed following the protocol of
+The bearings are partitioned at two levels. At the outer level, five
+folds are formed following the protocol of
 Lu et al.~\cite{lu_joint_2022}: fold~$k$ tests on Bearings~1-$k$, 2-$k$
 and~3-$k$, so that every fold spans the three operating conditions and
 every bearing is tested exactly once.
 
-\textit{Inner groups for cross-conformal calibration.} The 12 non-test
+At the inner level, which serves cross-conformal calibration, the 12
+non-test
 bearings of each fold contain four bearings per operating condition.
 They are divided into $K = 4$ groups of three, group~$j$ holding the
 $j$-th remaining bearing of each condition, so that every inner model
