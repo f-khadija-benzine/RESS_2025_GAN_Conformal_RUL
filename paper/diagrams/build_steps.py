@@ -80,8 +80,9 @@ L = [ln("g12", "s1", (1, .5), "s2", (0, .5)),
      ln("g23", "s2", (1, .5), "s3", (0, .5)),
      ln("g34", "s3", (1, .5), "s4", (0, .5)),
      ln("g45", "s4", (1, .5), "s5", (0, .5)),
-     ln("g14", "s1", (.5, 1), "s4", (.5, 1), kind="elbow", dash=True,
-        label=f'<span style="font-size:{B}pt;font-family:{FONT}">real bearings only</span>', pos=0.5, side="bottom")]
+     ln("g14", "s1", (.5, 1), "s4", (.5, 1), kind="elbow", dash=True)]
+S.append({"id": "lab", "type": "text", "boundingBox": {"x": 615, "y": 356, "w": 400, "h": 44},
+          "text": f'<p style="font-size:{B}pt;text-align:center;font-family:{FONT}">real bearings only</p>'})
 GLOBAL = doc("Framework pipeline", S, L)
 
 def badge(i, x, y, n):
