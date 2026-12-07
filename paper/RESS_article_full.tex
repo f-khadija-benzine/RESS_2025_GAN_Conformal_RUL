@@ -18,6 +18,7 @@
 \let\WriteBookmarks\relax
 \def\floatpagepagefraction{1}
 \def\textpagefraction{.001}
+\setlength{\emergencystretch}{2em}
 \let\printorcid\relax
 
 \shorttitle{Bearing RUL prediction with conformal intervals}
@@ -203,7 +204,7 @@ their limitations, and Section~\ref{sec:conclusion} concludes.
 The framework draws on four lines of research: deep learning
 architectures for RUL prediction, generative data augmentation for
 scarce degradation data, uncertainty quantification for prognostics,
-and multi-task learning with degradation-stage information. This
+and multi-task learning that exploits the degradation stage. This
 section reviews each in turn, starting from the predictive models on
 which the other three build, and closes with the gaps that motivate
 the proposed framework.
