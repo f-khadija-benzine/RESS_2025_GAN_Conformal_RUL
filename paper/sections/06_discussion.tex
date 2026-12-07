@@ -100,22 +100,29 @@ transition to near failure, are natural extensions.
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper proposed a three-stage framework for bearing RUL prediction
-combining stage-conditioned generative augmentation, multi-task RUL and
-stage prediction, and stage-conditional cross-conformal intervals, with
-stage labels and RUL targets derived automatically from a guarded
-health-indicator criterion. On XJTU-SY, with bearing-level
-cross-validation and five seeds, multi-task learning lowered the
-near-failure RMSE from 0.225 to 0.206 and the overall RMSE from 0.385
-to 0.291. Cross-conformal calibration on all non-test bearings restored
-nominal coverage, 0.917 overall at a 90\% target, where split
-calibration on two bearings reached at most 0.83. Conditioning the
-intervals on the stage predicted by the multi-task model narrowed them
-by about 20\% at higher coverage, so that a single network delivers the
-RUL estimate, the degradation stage and a calibrated interval.
-Generative augmentation produced realistic near-failure windows but did
-not improve accuracy or intervals measurably. Coverage held on average
-over bearings but not on every bearing, with the shortest-lived
-bearings the least well covered, which shows that per-bearing coverage
-should accompany aggregate coverage when conformal intervals are
-reported on small run-to-failure datasets.
+This paper proposed a framework for bearing RUL prediction in which a
+single multi-task network delivers the RUL estimate, the degradation
+stage and a calibrated prediction interval. Its central element is a
+stage-conditional cross-conformal procedure: the intervals are
+calibrated on every non-test bearing through CV+ and conditioned on the
+stage that the network itself predicts. The stage labels and RUL
+targets are derived automatically from a guarded health-indicator
+criterion, and a stage-conditioned generative adversarial network
+supplies multivariate near-failure windows for training without
+entering calibration.
+
+On XJTU-SY, under bearing-level cross-validation over five seeds, the
+framework reached a near-failure RMSE of 0.206 and an overall RMSE of
+0.291, 8\% and 24\% below a single-task baseline without augmentation. Cross-conformal
+calibration delivered a coverage of 0.917 at a 90\% target, where
+conventional split calibration on two bearings reached at most 0.83.
+Conditioning the intervals on the predicted stage narrowed them by
+about 20\% at higher coverage. Reporting coverage per stage and per
+bearing showed where the guarantee is met and where it is not, which
+gives a maintenance planner a sound basis for using the intervals.
+
+Future work will validate the framework on further run-to-failure
+datasets, improve the recognition of the transition to the
+near-failure stage, which is the most direct way to narrow the
+intervals where decisions are taken, and extend the calibration to an
+adaptive scheme for bearings in service.

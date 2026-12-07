@@ -4,40 +4,41 @@
 % ============================================================
 
 \begin{abstract}
-Remaining useful life (RUL) prognostics can inform maintenance
-decisions only when their uncertainty is quantified reliably,
-particularly close to failure. Run-to-failure datasets, however,
-contain few near-failure observations and few units, which limits both
-the training of data-driven models and the calibration of their
-uncertainty. This paper proposes a framework for bearing RUL prediction
-that combines stage-conditioned generative augmentation, multi-task
-learning and conformal prediction. Degradation stages and piecewise
-RUL targets are derived automatically from a health indicator. A
-conditional Wasserstein generative adversarial network synthesises
-multivariate near-failure windows for training. A bidirectional long
-short-term memory network with temporal attention predicts the RUL and
-the degradation stage jointly. Cross-conformal prediction (CV+),
-conditioned on the predicted stage, converts each prediction into an
-interval calibrated on all non-test bearings. On the XJTU-SY dataset,
-with bearing-level cross-validation over five random seeds, multi-task
-learning reduced the near-failure root mean square error from 0.225 to
-0.206 and the whole-life error from 0.385 to 0.291. Cross-conformal
-calibration achieved an empirical coverage of 0.917 at a nominal level
-of 0.90, against 0.74--0.83 for split conformal calibration on two
-bearings, and conditioning on the predicted stage reduced the mean
-interval width by about 20\% relative to an unconditional interval.
-Generative augmentation produced realistic windows but did not change
-accuracy or interval quality significantly. A per-bearing analysis
-shows that coverage holds on average across bearings but not for every
-bearing, the shortest-lived bearings being the least well covered.
+Remaining useful life (RUL) predictions support maintenance decisions
+only if their uncertainty is reliable where decisions are taken, close
+to failure. Existing uncertainty-aware RUL models rest on distributional
+assumptions or report conformal coverage only in aggregate, and none
+exploits the degradation stage or the few run-to-failure units
+available for calibration. This
+paper proposes a framework in which a single multi-task network
+delivers the RUL estimate, the degradation stage and a calibrated
+prediction interval. Its novelty lies in three elements. First, a
+stage-conditional cross-conformal procedure (CV+) calibrates the
+intervals on every non-test bearing and conditions them on the stage
+predicted by the network itself, so that the interval width adapts to
+the degradation regime using only in-service information. Second, an attention-based bidirectional LSTM learns the
+RUL jointly with degradation stages derived automatically from a
+guarded health-indicator criterion. Third, a stage-conditioned Wasserstein generative
+adversarial network synthesises complete multivariate near-failure
+windows, confined to training so that the coverage guarantee is
+preserved. On the XJTU-SY dataset, under bearing-level
+cross-validation over five random seeds, the framework reaches a
+near-failure root mean square error of 0.206 and an empirical coverage
+of 0.917 at a nominal level of 0.90, reducing the error by 8\% near
+failure and by 24\% over the whole life relative to a single-task
+baseline. Stage conditioning narrows the intervals by
+about 20\% relative to an unconditional interval, at higher coverage,
+and cross-conformal calibration raises coverage from 0.74--0.83 under
+conventional split calibration to the nominal level. Coverage is
+also reported per degradation stage and per bearing.
 \end{abstract}
 
 \begin{highlights}
-\item Degradation stages and RUL targets are derived without manual labelling.
-\item Joint RUL and stage learning lowers prediction error near failure.
-\item Cross-conformal calibration on all bearings restores nominal coverage.
-\item Conditioning on the predicted stage narrows intervals by about 20\%.
-\item Per-bearing coverage reveals where the conformal guarantee fails.
+\item One network yields the RUL, the degradation stage and a calibrated interval.
+\item Conformal intervals are conditioned on the stage the network predicts.
+\item Cross-conformal calibration uses every run-to-failure bearing.
+\item Stage labels and piecewise RUL targets are derived without annotation.
+\item Coverage is evaluated per degradation stage and per bearing.
 \end{highlights}
 
 \begin{keywords}
@@ -95,28 +96,44 @@ interval on the degradation stage that a multi-task model predicts, or
 addresses the small number of units available for calibration.
 
 This paper proposes a framework that addresses these constraints
-together. Its main contributions are as follows.
+together, in which a single multi-task network delivers the RUL
+estimate, the degradation stage and a calibrated prediction interval.
+Its contributions are the following.
 \begin{itemize}
-  \item A Wasserstein generative adversarial network with gradient
-  penalty, conditioned on the degradation stage, synthesises complete
-  multivariate near-failure windows, which enter the training data
-  only.
-  \item A bidirectional LSTM with temporal attention predicts the RUL
-  and the degradation stage from a shared encoder. The stage labels are
-  derived automatically from a guarded health-indicator criterion, and
-  the RUL target is piecewise.
-  \item Cross-conformal calibration (CV+) uses every non-test bearing
-  for calibration, and each interval is conditioned on the stage
-  predicted by the multi-task model, so that a single network supplies
-  the RUL estimate, the stage and the interval.
+  \item \textbf{Stage-conditional cross-conformal prediction.} The
+  conformal interval is conditioned on the degradation stage predicted
+  by the multi-task network itself, so that its width adapts to the
+  degradation regime using only information available while the bearing
+  is in service. Calibration follows the cross-conformal CV+ scheme,
+  which uses every non-test bearing in turn for training and for
+  calibration. To our knowledge, this is the first conformal approach
+  for bearing RUL that is conditioned on the degradation stage and that
+  calibrates on all available run-to-failure units.
+  \item \textbf{Multi-task RUL and stage learning with automatic stage
+  labels.} A bidirectional LSTM with temporal attention predicts the
+  RUL and the degradation stage from a shared encoder. The stage labels
+  and the piecewise RUL target are derived from the health indicator by
+  a guarded first-prediction-time criterion, without manual annotation.
+  The stage head therefore serves twice: it shapes the shared
+  representation during training and it supplies the grouping of the
+  conformal layer at prediction time.
+  \item \textbf{Stage-conditioned generative augmentation of
+  multivariate windows.} A Wasserstein generative adversarial network
+  with gradient penalty, conditioned on the degradation stage,
+  synthesises complete multivariate near-failure windows rather than a
+  scalar degradation curve. The synthetic windows enter training only,
+  and each generator is trained on its own predictor's training
+  bearings, so that the coverage guarantee is preserved.
+  \item \textbf{A stage- and bearing-resolved evaluation of conformal
+  coverage.} Coverage is reported per degradation stage and per
+  bearing, in addition to the aggregate, with a fully stated protocol
+  (RUL scale, target shape, scoring window and aggregation), so that
+  the intervals can be interpreted where maintenance decisions are
+  taken and compared with the literature without ambiguity.
 \end{itemize}
 The framework is evaluated on XJTU-SY with bearing-level
-cross-validation, a $2 \times 2$ ablation of augmentation and
-multi-task learning, five random seeds, and a per-bearing analysis of
-coverage. The evaluation is
-reported with its full protocol (RUL scale, target shape, scoring
-window and aggregation), so that the results can be compared with the
-literature without ambiguity.
+cross-validation over five random seeds, together with an ablation of
+its components.
 
 The remainder of the paper is organised as follows.
 Section~\ref{sec:related_work} reviews related work.

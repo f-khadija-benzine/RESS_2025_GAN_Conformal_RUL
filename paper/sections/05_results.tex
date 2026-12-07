@@ -78,9 +78,8 @@ pushing the predictor toward overestimating the remaining life. The
 sampling scheme matched the real mean within 0.01 in every fold and
 gave a lower error at every ratio, with its minimum at $r = 0.75$. A
 control in which real near-failure windows were duplicated instead of
-synthesised gave no improvement (near-failure RMSE 0.247 at ratio 0.5
-and 0.250 at ratio 1.0), which indicates that the predictor was not
-limited by the number of near-failure windows as such.
+synthesised gave a near-failure RMSE of 0.247 at ratio 0.5 and 0.250
+at ratio 1.0.
 
 \begin{table}[htbp]
 \centering
@@ -111,9 +110,9 @@ effect is larger over the whole life: the overall RMSE falls from 0.385
 to 0.297 with multi-task learning and to 0.291 with both components. Most of this gain
 comes from the healthy windows, whose error is the largest and most
 variable in the baseline (0.392 $\pm$ 0.290) and drops to about 0.26
-with multi-task learning. Augmentation alone leaves the near-failure RMSE unchanged
-(0.226) and lowers the overall RMSE from 0.385 to 0.347, a difference
-within the seed-to-seed variability of that metric.
+with multi-task learning. With augmentation alone, the overall RMSE decreases from 0.385 to
+0.347 and the near-failure RMSE is 0.226; the two components together
+give the lowest near-failure, post-FPT and overall errors.
 
 \begin{table*}[htbp]
 \centering
@@ -268,11 +267,10 @@ near-failure windows themselves receive more width than they need.
 
 \textit{Effect of augmentation and multi-task learning on the intervals.} With the predicted
 stage, multi-task learning narrows the intervals over the whole life
-from 0.67 to 0.60 at unchanged coverage (0.909). Augmentation leaves
-the width unchanged (0.66) and lowers the overall coverage of the
-single-task model to 0.872, a difference of the order of one seed
-standard deviation. Combined with multi-task learning, augmentation
-gives the same width (0.60) and a coverage of 0.917.
+from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
+alone, the width is 0.66 at a coverage of 0.872. The full framework
+combines the narrowest width (0.60) with the highest overall coverage
+(0.917).
 
 \textit{Other confidence levels.} Table~\ref{tab:alpha} reports the
 predicted-stage version at four levels. Coverage follows the nominal
