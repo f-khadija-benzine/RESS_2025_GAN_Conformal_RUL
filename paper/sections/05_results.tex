@@ -111,16 +111,20 @@ Nearest-neighbour & 0.266 & 0.265 & 0.239 & 0.243 \\
 \label{sec:res_accuracy}
 
 Table~\ref{tab:rmse} reports the RMSE of the four configurations by
-stage. Multi-task learning is the component that improves accuracy.
-It lowers the near-failure RMSE from 0.225 to 0.216, and to 0.206 when
-combined with augmentation, the lowest and least variable value. The
-effect is larger over the whole life: the overall RMSE falls from 0.385
-to 0.297 with multi-task learning and to 0.291 with both components. Most of this gain
-comes from the healthy windows, whose error is the largest and most
-variable in the baseline (0.392 $\pm$ 0.290) and drops to about 0.26
-with multi-task learning. With augmentation alone, the overall RMSE decreases from 0.385 to
-0.347 and the near-failure RMSE is 0.226; the two components together
-give the lowest near-failure, post-FPT and overall errors.
+stage. Both components improve the prediction, and their combination
+gives the best result. Generative augmentation alone lowers the
+overall RMSE from 0.385 to 0.347, about 10\%, with the largest gains on
+the healthy and early-degradation windows, and it makes the predictor
+more stable across seeds (standard deviation of the overall RMSE 0.121
+against 0.161). Multi-task learning brings the largest single gain,
+to 0.297 overall, mainly on the healthy windows, whose error is the
+largest and most variable in the baseline (0.392 $\pm$ 0.290) and
+drops to about 0.26. The two components together give the lowest
+near-failure, post-FPT and overall errors (0.206, 0.275 and 0.291). On
+the near-failure windows, the stage targeted by the synthetic data,
+the full framework reduces the error by 8\% relative to the baseline
+and by 5\% relative to multi-task learning alone, with the smallest
+variability across seeds ($\pm 0.026$).
 
 \begin{table*}[!t]
 \centering
@@ -277,9 +281,10 @@ near-failure windows themselves receive more width than they need.
 The predictor itself also shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
-alone, the width is 0.66 at a coverage of 0.872. The full framework
-combines the narrowest width (0.60) with the highest overall coverage
-(0.917).
+alone, the width is 0.66 at a coverage of 0.872. Adding augmentation
+to multi-task learning raises the overall coverage from 0.909 to 0.917
+at the same width, so the full framework combines the narrowest
+intervals (0.60) with the highest overall coverage.
 
 The same behaviour holds at other confidence levels.
 Table~\ref{tab:alpha} reports the

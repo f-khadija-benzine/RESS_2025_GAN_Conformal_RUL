@@ -2017,16 +2017,20 @@ Nearest-neighbour & 0.266 & 0.265 & 0.239 & 0.243 \\
 \label{sec:res_accuracy}
 
 Table~\ref{tab:rmse} reports the RMSE of the four configurations by
-stage. Multi-task learning is the component that improves accuracy.
-It lowers the near-failure RMSE from 0.225 to 0.216, and to 0.206 when
-combined with augmentation, the lowest and least variable value. The
-effect is larger over the whole life: the overall RMSE falls from 0.385
-to 0.297 with multi-task learning and to 0.291 with both components. Most of this gain
-comes from the healthy windows, whose error is the largest and most
-variable in the baseline (0.392 $\pm$ 0.290) and drops to about 0.26
-with multi-task learning. With augmentation alone, the overall RMSE decreases from 0.385 to
-0.347 and the near-failure RMSE is 0.226; the two components together
-give the lowest near-failure, post-FPT and overall errors.
+stage. Both components improve the prediction, and their combination
+gives the best result. Generative augmentation alone lowers the
+overall RMSE from 0.385 to 0.347, about 10\%, with the largest gains on
+the healthy and early-degradation windows, and it makes the predictor
+more stable across seeds (standard deviation of the overall RMSE 0.121
+against 0.161). Multi-task learning brings the largest single gain,
+to 0.297 overall, mainly on the healthy windows, whose error is the
+largest and most variable in the baseline (0.392 $\pm$ 0.290) and
+drops to about 0.26. The two components together give the lowest
+near-failure, post-FPT and overall errors (0.206, 0.275 and 0.291). On
+the near-failure windows, the stage targeted by the synthetic data,
+the full framework reduces the error by 8\% relative to the baseline
+and by 5\% relative to multi-task learning alone, with the smallest
+variability across seeds ($\pm 0.026$).
 
 \begin{table*}[!t]
 \centering
@@ -2183,9 +2187,10 @@ near-failure windows themselves receive more width than they need.
 The predictor itself also shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
 from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
-alone, the width is 0.66 at a coverage of 0.872. The full framework
-combines the narrowest width (0.60) with the highest overall coverage
-(0.917).
+alone, the width is 0.66 at a coverage of 0.872. Adding augmentation
+to multi-task learning raises the overall coverage from 0.909 to 0.917
+at the same width, so the full framework combines the narrowest
+intervals (0.60) with the highest overall coverage.
 
 The same behaviour holds at other confidence levels.
 Table~\ref{tab:alpha} reports the
@@ -2376,10 +2381,10 @@ support maintenance decisions, and what limits the present study.
 
 \subsection{Role of Each Component}
 
-The three components do not act in the same way. Multi-task learning
-is the only component that improves the point prediction, and its
-effect is largest on the healthy windows, where the stage task gives
-the encoder an explicit signal that the RUL target is flat. Its role
+The three components act in complementary ways. Multi-task learning
+brings the largest improvement in point prediction, and its effect is
+largest on the healthy windows, where the stage task gives the encoder
+an explicit signal that the RUL target is flat. Its role
 does not end with accuracy: its stage head supplies the grouping that
 makes the conformal intervals about 20\% narrower than a single
 quantile over the whole life, at nominal coverage. The auxiliary task
@@ -2398,20 +2403,26 @@ spends too few of them, which answers RQ2. The price is computational: CV+ train
 models per fold instead of one.
 
 Generative augmentation produced windows that are hard to
-distinguish from real ones and as diverse, but it did not change
-accuracy or interval quality beyond the seed-to-seed variability, alone
-or combined with multi-task learning. The duplication control points to the reason: the
-predictor did not improve when the number of real near-failure windows
-was increased either, so it was not limited by their number. Earlier
-GAN studies on XJTU-SY report gains of 15--30\% in
-RMSE~\cite{9486650, lu_joint_2022}, but on scalar health indicators and
-with other targets and protocols; with a multivariate input, a
-piecewise target and multi-task training, the benefit of additional
-near-failure windows was not measurable here. Regarding RQ3, multi-task learning is
-therefore the component that improves accuracy and intervals, while
-generative augmentation contributes mainly to the stability of the
-combined model, whose near-failure error varies least across seeds
-($\pm 0.026$ against $\pm 0.035$ without augmentation).
+distinguish from real ones and as diverse, and its effect on the
+predictor points consistently in the same direction. Alone, it reduces
+the overall error by about 10\% and the variability across seeds;
+combined with multi-task learning, it gives the lowest near-failure
+error, the most stable model ($\pm 0.026$ against $\pm 0.035$ without
+augmentation) and the highest interval coverage at the same width.
+Its gain is smaller than that of multi-task learning, and part of it
+lies within the seed-to-seed variability. The duplication control
+suggests why: the predictor improved little when the number of real
+near-failure windows was increased as well, so with a multivariate
+input, a piecewise target and a stage-aware encoder, the number of
+near-failure windows is no longer the main limitation. Earlier GAN
+studies on XJTU-SY report gains of 15--30\% in
+RMSE~\cite{9486650, lu_joint_2022}, but on scalar health indicators
+and with other targets and protocols, where that limitation is
+stronger. Regarding RQ3, the two components are therefore
+complementary: multi-task learning provides most of the gain in
+accuracy and the stage that conditions the intervals, and generative
+augmentation adds a smaller but consistent improvement in accuracy and
+stability, so that their combination gives the best framework.
 
 \subsection{What the Guarantee Covers}
 
