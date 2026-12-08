@@ -157,7 +157,7 @@ for j in range(1, 5):
         S4.append(cell(f"c{j}{g}", g, j, "Residuals" if g == j else "Train", HO if g == j else TR))
     S4.append(cell(f"p{j}", 5, j, "Predict", TE))
 gb = GY + 5 * CH  # 460
-S4 += [bx("R", 240, gb + 90, 560, 120, "Residuals", "grouped by predicted stage", 4),
+S4 += [bx("R", 240, gb + 90, 560, 120, "Residuals R = |y &minus; &ycirc;|", "grouped by predicted stage", 4),
        bx("A", 840, gb + 90, 400, 120, "Test predictions", "mean of four models", 0),
        bx("O", 360, gb + 280, 560, 110, "CV+ interval", "per predicted stage", 4)]
 L4 = [ln("k1", "c42", (.5, 1), "R", ((GX + 2.5 * CW - 240) / 560, 0)),

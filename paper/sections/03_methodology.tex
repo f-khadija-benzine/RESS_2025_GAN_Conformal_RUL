@@ -377,11 +377,12 @@ angelopoulos2023gentle}.
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/cvplus_scheme.png}
-  \caption{Step~4, cross-conformal calibration for one set of test
-  bearings. Each model of Step~3 is trained on three of the four groups
-  of non-test bearings, scores the held-out group and predicts the test
-  bearings. The residuals, grouped by predicted stage, and the four
-  test predictions define the interval.}
+  \caption{Step~4, cross-conformal calibration for one fold. Each
+  model of Step~3 is trained on three of the four groups of non-test
+  bearings, computes residuals $R_i = |y_i - \hat{f}_{-j}(\mathbf{X}_i)|$,
+  its absolute RUL error, on the windows of the held-out group, and
+  predicts the test bearings. The residuals, grouped by predicted stage,
+  and the four test predictions define the interval.}
   \label{fig:cvplus}
 \end{figure*}
 
@@ -423,13 +424,17 @@ For each $j$, a predictor $\hat{f}_{-j}$ is trained without the
 bearings of $\mathcal{G}_j$, including its own generator, feature
 scaler and early stopping, and is applied to the windows of
 $\mathcal{G}_j$. Every non-test window $i$ thus receives an
-out-of-sample score
+out-of-sample residual, the absolute RUL error of a model that never
+saw its bearing,
 \begin{equation}
   R_i = \left| y_i - \hat{f}_{-j(i)}(\mathbf{X}_i) \right|,
   \label{eq:oof_score}
 \end{equation}
-where $j(i)$ is the group containing the bearing of window $i$. For a
-test window $\mathbf{X}$, each score is combined with the prediction of
+where $j(i)$ is the group containing the bearing of window $i$. These residuals
+play the role of the calibration scores of Eq.~\eqref{eq:score}
+(Fig.~\ref{fig:cvplus}).
+
+For a test window $\mathbf{X}$, each residual is combined with the prediction of
 the model that produced it, and the CV+
 interval~\cite{barber2021jackknife} is
 \begin{equation}
@@ -446,8 +451,7 @@ If the $K$ models gave identical predictions, Eq.~\eqref{eq:cvplus}
 would reduce to the split interval of Eq.~\eqref{eq:quantile}; it
 accounts for their disagreement otherwise. The guarantee is
 $1 - 2\alpha$ in the worst case and close to $1 - \alpha$ in
-practice~\cite{barber2021jackknife}. Fig.~\ref{fig:cvplus} shows the
-scheme for one set of test bearings. The point estimate is the mean of
+practice~\cite{barber2021jackknife}. The point estimate is the mean of
 the $K$ predictions, $\bar{f}(\mathbf{X}) = K^{-1}\sum_j
 \hat{f}_{-j}(\mathbf{X})$. Because the RUL lies in $[0,1]$, the
 interval is finally intersected with the unit interval, which removes
