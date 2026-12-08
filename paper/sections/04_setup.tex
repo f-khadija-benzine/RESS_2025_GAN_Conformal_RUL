@@ -30,7 +30,7 @@ horizontal and vertical vibration simultaneously. Each recording lasts
 1.28~s (32,768~samples at 25.6~kHz) and is taken once per minute until
 failure.
 
-\begin{table*}[!htbp]
+\begin{table*}[!t]
 \centering
 \caption{XJTU-SY operating conditions and bearing characteristics.}
 \label{tab:xjtu_conditions}
@@ -65,7 +65,7 @@ identical settings. Failure modes also differ between bearings of the
 same condition, so the operating parameters influence the failure mode
 without determining it.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\columnwidth]{figures/01_lifetime_distribution.png}
   \caption{Bearing lifetimes across the three operating conditions
@@ -83,7 +83,7 @@ recoveries (Bearing~2-5), or several distinct rates of change
 (Bearing~1-2). A predictor must learn from all of these patterns, and
 an interval must remain valid across them.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/01_all_15_bearings_rms_overview.png}
   \caption{RMS vibration amplitude (horizontal channel) over the
@@ -127,7 +127,7 @@ with oscillations (Bearings~1-2, 2-3, 2-5 and~3-2). Abrupt failures
 occur in short- and long-lived bearings alike, which is why the
 threshold is expressed in relative terms.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/02_all_bearings_stages.png}
   \caption{Health indicator (horizontal RMS) of all 15~bearings with
@@ -145,7 +145,7 @@ alone holds about half of all near-failure windows. This is the
 scarcity that generative augmentation targets, and the concentration that makes calibration
 on few bearings fragile.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\columnwidth]{figures/02_stage_distribution_per_bearing_pct.png}
   \caption{Degradation stage distribution. Left: composition of each
@@ -166,7 +166,7 @@ directions. The feature families therefore carry complementary
 information, which motivates generating and predicting from the full
 multivariate window rather than a scalar indicator.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\columnwidth]{figures/02_feature_matrix_heatmap.png}
   \caption{Temporal evolution of the 20 time-domain features (z-scored
@@ -233,7 +233,7 @@ seed. In the single-task configurations, the stage used by the conformal layer c
 from a stage network identical in architecture and training to the
 multi-task predictor without augmentation.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Hyperparameters of the framework components.}
 \label{tab:hyperparams}

@@ -29,7 +29,7 @@ distributions. Table~\ref{tab:gan_quality} reports the first two for
 the generators of the five outer folds, trained on the same
 configuration as the inner generators.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Quality of the synthetic near-failure windows per fold.
 Separability: accuracy of a classifier separating real from synthetic
@@ -61,7 +61,7 @@ separate cluster. The per-feature distributions of
 Fig.~\ref{fig:feature_dist} coincide for all twenty features,
 including the bimodal shape of the amplitude features near failure.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/04_tsne_real_vs_synthetic.png}
   \caption{t-SNE embedding of real (blue) and synthetic (red)
@@ -69,7 +69,7 @@ including the bimodal shape of the amplitude features near failure.
   \label{fig:tsne}
 \end{figure*}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
   \centering
   \includegraphics[width=\columnwidth]{figures/04_feature_distributions.png}
   \caption{Per-feature distributions of real and synthetic near-failure
@@ -89,7 +89,7 @@ control in which real near-failure windows were duplicated instead of
 synthesised gave a near-failure RMSE of 0.247 at ratio 0.5 and 0.250
 at ratio 1.0.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Exploratory sweep (single run per setting) of near-failure
 RMSE by labelling scheme and augmentation ratio.}
@@ -122,7 +122,7 @@ with multi-task learning. With augmentation alone, the overall RMSE decreases fr
 0.347 and the near-failure RMSE is 0.226; the two components together
 give the lowest near-failure, post-FPT and overall errors.
 
-\begin{table*}[htbp]
+\begin{table*}[!t]
 \centering
 \caption{RMSE (normalised RUL, per bearing) by stage, mean $\pm$
 standard deviation over five seeds. Point estimate: mean of the four
@@ -165,7 +165,7 @@ composition close to the test set. Table~\ref{tab:calibration}
 compares this protocol with CV+ for the baseline and the full
 framework.
 
-\begin{table*}[!htbp]
+\begin{table*}[!t]
 \centering
 \caption{Coverage and width at a 90\% target under split conformal
 calibration on two bearings and under cross-conformal (CV+)
@@ -211,7 +211,7 @@ All remaining results use CV+.
 Table~\ref{tab:intervals} compares the three versions of the conformal layer for the
 four configurations.
 
-\begin{table*}[!htbp]
+\begin{table*}[!t]
 \centering
 \caption{CV+ coverage and width at a 90\% target by grouping and
 configuration. PICP $\pm$ std over seeds / MPIW (clipped). Stage
@@ -290,7 +290,7 @@ near-failure coverage stays between 0.95 and 0.97 at every level,
 consistent with the over-coverage described above, and the post-FPT
 coverage remains a few points below target.
 
-\begin{table*}[htbp]
+\begin{table*}[!t]
 \centering
 \caption{CV+ with predicted-stage conditioning at four confidence
 levels: PICP over all windows, post-FPT and near-failure windows, and
@@ -327,7 +327,7 @@ Averages over windows can hide bearings on which the intervals fail.
 Table~\ref{tab:per_bearing} reports the coverage of the full framework
 for each bearing, each tested once over the five folds.
 
-\begin{table}[htbp]
+\begin{table}[!htb]
 \centering
 \caption{Per-bearing coverage of the full framework (+GAN+MT, CV+,
 predicted stage, 90\% target), mean over five seeds. $n$: test windows
@@ -404,7 +404,7 @@ of 0.945~\cite{wang_uncertainty-aware_2026} and 0.919 with a width of
 with a width of 0.60 over the whole life, and is the only one to report
 coverage by stage and by bearing.
 
-\begin{table*}[!htbp]
+\begin{table*}[!t]
 \centering
 \caption{Reported RUL prediction results on XJTU-SY. ``NR'': not
 reported in the source, which precludes strict comparability.}

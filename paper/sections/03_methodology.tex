@@ -45,7 +45,7 @@ predictor's error against the wrong reference. Step~2 is therefore
 confined to training, where it can only change the predictor, and the
 guarantee is preserved.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/framework_overview.png}
   \caption{The four steps of the proposed framework. Step~1 builds
@@ -200,7 +200,7 @@ generator produces complete multivariate windows of dimension
 $w \times d$, rather than a scalar degradation curve, so that the
 correlations between features and between channels are reproduced.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=0.75\textwidth]{figures/gan_step2.png}
   \caption{Step~2, stage-conditioned generative augmentation.
@@ -304,7 +304,7 @@ separate the three regimes, which are the same regimes in which the
 RUL behaves differently. The stage labels come from
 Eq.~\eqref{eq:stages} and therefore cost no annotation.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=0.8\textwidth]{figures/multitask_step3.png}
   \caption{Step~3, multi-task network. A shared BiLSTM encoder with
@@ -374,7 +374,7 @@ predictor or the error distribution, and it is applied after training,
 so it leaves the predictor unchanged~\cite{lei2018distribution,
 angelopoulos2023gentle}.
 
-\begin{figure*}[!htbp]
+\begin{figure*}[!t]
   \centering
   \includegraphics[width=0.62\textwidth]{figures/cvplus_scheme.png}
   \caption{Step~4, cross-conformal calibration for one set of test
