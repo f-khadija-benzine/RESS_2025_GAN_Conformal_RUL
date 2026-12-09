@@ -61,6 +61,11 @@ for c, tag in TAGS.items():
                         continue
                     lo, hi = cvplus_intervals(mu, R, J, gc, gt, a)
                     cov = (y >= lo) & (y <= hi)
+                    if g == 'pred' and a == 0.10:
+                        # coverage within each predicted stage (where the guarantee is defined)
+                        for gi, gn in enumerate(['healthy', 'early', 'nearfail']):
+                            if (gt == gi).any():
+                                row[f'predgroup_{gn}_picp'] = float(cov[gt == gi].mean())
                     wid = np.clip(hi, 0, 1) - np.clip(lo, 0, 1)
                     for n, m in sub.items():
                         if m.any():

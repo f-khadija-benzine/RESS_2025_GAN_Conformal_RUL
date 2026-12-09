@@ -275,10 +275,31 @@ the single quantile, the width falls from 0.75 to 0.60, about 20\%,
 while coverage rises from 0.856 to 0.917. The gain comes from the
 healthy windows, whose intervals narrow from 0.74 to 0.52 while their
 coverage rises from 0.79 to 0.90, the best healthy-stage result of the
-table. Within the predicted stages, on which the guarantee is defined,
-the full framework covers $0.941 \pm 0.037$ of the windows predicted
-healthy, $0.895 \pm 0.072$ of those predicted in early degradation and
-$0.937 \pm 0.035$ of those predicted near failure.
+table. Table~\ref{tab:cond_cov} reports the coverage within the predicted
+stages, on which the guarantee is defined: the full framework covers
+$0.941$ of the windows predicted healthy, $0.895$ of those predicted
+in early degradation and $0.937$ of those predicted near failure.
+
+\begin{table}[!htb]
+\centering
+\caption{CV+ coverage (PICP $\pm$ std over seeds) at a 90\% target
+within each predicted stage, i.e.\ over the windows assigned to that
+stage by the stage head or stage network.}
+\label{tab:cond_cov}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Config.} & \textbf{Pred.\ healthy} & \textbf{Pred.\ early} &
+\textbf{Pred.\ near-failure} \\
+\midrule
+Baseline & $0.888 \pm 0.117$ & $0.949 \pm 0.045$ & $0.925 \pm 0.023$ \\
++GAN     & $0.890 \pm 0.065$ & $0.890 \pm 0.067$ & $0.924 \pm 0.019$ \\
++MT      & $0.911 \pm 0.057$ & $0.897 \pm 0.025$ & $0.916 \pm 0.025$ \\
++GAN+MT  & $0.941 \pm 0.037$ & $0.895 \pm 0.072$ & $0.937 \pm 0.035$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Second, the near-failure windows are covered by every version (0.95 to
 0.97 with the deployable groupings), but more generously than needed.
