@@ -130,7 +130,7 @@ variability across seeds ($\pm 0.026$).
 \centering
 \caption{RMSE (normalised RUL, per bearing) by stage, mean $\pm$
 standard deviation over five seeds. Point estimate: mean of the four
-inner models.}
+inner models. Bold: lowest error in each column.}
 \label{tab:rmse}
 \footnotesize
 \renewcommand{\arraystretch}{1.2}
@@ -142,8 +142,8 @@ inner models.}
 \midrule
 Baseline & $0.392 \pm 0.290$ & $0.360 \pm 0.120$ & $0.225 \pm 0.041$ & $0.339 \pm 0.068$ & $0.385 \pm 0.161$ \\
 +GAN     & $0.337 \pm 0.226$ & $0.329 \pm 0.084$ & $0.226 \pm 0.038$ & $0.313 \pm 0.042$ & $0.347 \pm 0.121$ \\
-+MT      & $0.261 \pm 0.173$ & $0.280 \pm 0.068$ & $0.216 \pm 0.035$ & $0.284 \pm 0.045$ & $0.297 \pm 0.101$ \\
-+GAN+MT  & $0.266 \pm 0.166$ & $0.280 \pm 0.075$ & $\mathbf{0.206 \pm 0.026}$ & $\mathbf{0.275 \pm 0.041}$ & $\mathbf{0.291 \pm 0.098}$ \\
++MT      & $\mathbf{0.261 \pm 0.173}$ & $\mathbf{0.280 \pm 0.068}$ & $0.216 \pm 0.035$ & $0.284 \pm 0.045$ & $0.297 \pm 0.101$ \\
++GAN+MT  & $0.266 \pm 0.166$ & $\mathbf{0.280 \pm 0.075}$ & $\mathbf{0.206 \pm 0.026}$ & $\mathbf{0.275 \pm 0.041}$ & $\mathbf{0.291 \pm 0.098}$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -173,7 +173,10 @@ framework.
 \centering
 \caption{Coverage and width at a 90\% target under split conformal
 calibration on two bearings and under cross-conformal (CV+)
-calibration on twelve bearings. PICP $\pm$ std over seeds / MPIW.}
+calibration on twelve bearings. PICP $\pm$ std over seeds / MPIW.
+Groupings as in Table~\ref{tab:intervals}. Bold: best grouping within
+each calibration scheme; shaded: best in each column. The true stage
+is a reference and is not ranked.}
 \label{tab:calibration}
 \scriptsize
 \renewcommand{\arraystretch}{1.2}
@@ -185,13 +188,13 @@ calibration on twelve bearings. PICP $\pm$ std over seeds / MPIW.}
 \textbf{Calibration} & \textbf{Grouping} & \textbf{All} & \textbf{Near-failure} & \textbf{All} & \textbf{Near-failure} \\
 \midrule
 \multirow{3}{*}{Split, 2 bearings}
- & Single $q$        & $0.793 \pm 0.069$ / 0.68 & $0.871 \pm 0.105$ / 0.69 & $0.830 \pm 0.050$ / 0.59 & $0.839 \pm 0.080$ / 0.63 \\
- & Predicted stage   & $0.740 \pm 0.022$ / 0.63 & $0.887 \pm 0.046$ / 0.65 & $0.817 \pm 0.047$ / 0.54 & $0.884 \pm 0.046$ / 0.67 \\
+ & Single $q$        & $\mathbf{0.793 \pm 0.069}$ / \textbf{0.68} & $0.871 \pm 0.105$ / 0.69 & $\mathbf{0.830 \pm 0.050}$ / \textbf{0.59} & $0.839 \pm 0.080$ / 0.63 \\
+ & Predicted stage   & $0.740 \pm 0.022$ / 0.63 & $\mathbf{0.887 \pm 0.046}$ / \textbf{0.65} & $0.817 \pm 0.047$ / 0.54 & $\mathbf{0.884 \pm 0.046}$ / \textbf{0.67} \\
  & True stage        & $0.786 \pm 0.052$ / 0.55 & $0.860 \pm 0.027$ / 0.47 & $0.811 \pm 0.034$ / 0.46 & $0.864 \pm 0.025$ / 0.49 \\
 \midrule
 \multirow{3}{*}{CV+, 12 bearings}
- & Single $q$        & $0.898 \pm 0.087$ / 0.84 & $0.971 \pm 0.029$ / 0.88 & $0.856 \pm 0.043$ / 0.75 & $0.959 \pm 0.024$ / 0.79 \\
- & Predicted stage   & $\mathbf{0.909 \pm 0.040}$ / 0.67 & $0.968 \pm 0.028$ / 0.83 & $\mathbf{0.917 \pm 0.039}$ / 0.60 & $0.954 \pm 0.023$ / 0.84 \\
+ & Single $q$        & $0.898 \pm 0.087$ / 0.84 & $0.971 \pm 0.029$ / 0.88 & $0.856 \pm 0.043$ / 0.75 & \cellcolor{gray!22}$\mathbf{0.959 \pm 0.024}$ / \textbf{0.79} \\
+ & Predicted stage   & \cellcolor{gray!22}$\mathbf{0.909 \pm 0.040}$ / \textbf{0.67} & \cellcolor{gray!22}$\mathbf{0.968 \pm 0.028}$ / \textbf{0.83} & \cellcolor{gray!22}$\mathbf{0.917 \pm 0.039}$ / \textbf{0.60} & $0.954 \pm 0.023$ / 0.84 \\
  & True stage        & $0.898 \pm 0.065$ / 0.76 & $0.905 \pm 0.027$ / 0.54 & $0.880 \pm 0.038$ / 0.69 & $0.910 \pm 0.014$ / 0.55 \\
 \bottomrule
 \end{tabular}
@@ -205,23 +208,33 @@ test bearings. Under CV+, coverage returns to the nominal level: the
 predicted-stage version reaches 0.909 and 0.917 overall, and the
 true-stage version 0.905 and 0.910 near failure. The intervals are
 wider than under split calibration, which is the expected price of
-calibrating against the full variability of the non-test bearings.
+calibrating against the full variability of the non-test bearings,
+and the best version of every column is obtained with CV+.
 All remaining results use CV+.
 
 % ------------------------------------------------------------
 \subsection{Interval Quality and Stage Conditioning (Step 4)}
 \label{sec:res_intervals}
 
-Table~\ref{tab:intervals} compares the three versions of the conformal layer for the
-four configurations.
+Table~\ref{tab:intervals} compares the three versions of the interval
+for the four configurations. In each cell, the first number is the
+coverage, which should reach 0.90, and the second the mean width on
+the normalised RUL scale, which should be as small as possible; a
+version is better when it reaches the target with a narrower
+interval.
 
 \begin{table*}[!t]
 \centering
 \caption{CV+ coverage and width at a 90\% target by grouping and
 configuration. PICP $\pm$ std over seeds / MPIW (clipped). Stage
-subsets are defined by the true stage. The predicted stage comes from
-the model's own stage head (+MT, +GAN+MT) or from the separate stage
-network (baseline, +GAN).}
+subsets are defined by the true stage. Single $q$: one quantile of
+the residuals for all windows. Predicted stage: one quantile per stage
+predicted by the model's own stage head (+MT, +GAN+MT) or by the
+separate stage network (baseline, +GAN); this is the deployable
+framework. True stage: one quantile per true stage, a reference that
+is not ranked. Bold: best grouping within each configuration, i.e.\
+the narrowest interval reaching the 90\% target, or the highest
+coverage when none does. Shaded: best over all configurations.}
 \label{tab:intervals}
 \scriptsize
 \renewcommand{\arraystretch}{1.2}
@@ -232,59 +245,60 @@ network (baseline, +GAN).}
 \textbf{Near-failure} & \textbf{Post-FPT} & \textbf{All} \\
 \midrule
 \multirow{3}{*}{Baseline}
- & Single $q$      & $0.825 \pm 0.153$ / 0.83 & $0.902 \pm 0.080$ / 0.87 & $0.971 \pm 0.029$ / 0.88 & $0.932 \pm 0.057$ / 0.87 & $0.898 \pm 0.087$ / 0.84 \\
- & Predicted stage & $0.900 \pm 0.037$ / 0.62 & $0.819 \pm 0.100$ / 0.77 & $0.968 \pm 0.028$ / 0.83 & $0.885 \pm 0.067$ / 0.80 & $0.909 \pm 0.040$ / 0.67 \\
+ & Single $q$      & $0.825 \pm 0.153$ / 0.83 & \cellcolor{gray!22}$\mathbf{0.902 \pm 0.080}$ / \textbf{0.87} & $0.971 \pm 0.029$ / 0.88 & $\mathbf{0.932 \pm 0.057}$ / \textbf{0.87} & $0.898 \pm 0.087$ / 0.84 \\
+ & Predicted stage & $\mathbf{0.900 \pm 0.037}$ / \textbf{0.62} & $0.819 \pm 0.100$ / 0.77 & $\mathbf{0.968 \pm 0.028}$ / \textbf{0.83} & $0.885 \pm 0.067$ / 0.80 & $\mathbf{0.909 \pm 0.040}$ / \textbf{0.67} \\
  & True stage      & $0.827 \pm 0.153$ / 0.80 & $0.944 \pm 0.013$ / 0.88 & $0.905 \pm 0.027$ / 0.54 & $0.925 \pm 0.013$ / 0.73 & $0.898 \pm 0.065$ / 0.76 \\
 \midrule
 \multirow{3}{*}{+GAN}
- & Single $q$      & $0.846 \pm 0.086$ / 0.86 & $0.901 \pm 0.079$ / 0.88 & $0.972 \pm 0.028$ / 0.90 & $0.932 \pm 0.055$ / 0.89 & $0.905 \pm 0.064$ / 0.86 \\
- & Predicted stage & $0.799 \pm 0.062$ / 0.60 & $0.851 \pm 0.088$ / 0.80 & $0.969 \pm 0.028$ / 0.82 & $0.903 \pm 0.057$ / 0.81 & $0.872 \pm 0.030$ / 0.66 \\
+ & Single $q$      & $\mathbf{0.846 \pm 0.086}$ / \textbf{0.86} & $\mathbf{0.901 \pm 0.079}$ / \textbf{0.88} & $0.972 \pm 0.028$ / 0.90 & $0.932 \pm 0.055$ / 0.89 & $\mathbf{0.905 \pm 0.064}$ / \textbf{0.86} \\
+ & Predicted stage & $0.799 \pm 0.062$ / 0.60 & $0.851 \pm 0.088$ / 0.80 & $\mathbf{0.969 \pm 0.028}$ / \textbf{0.82} & \cellcolor{gray!22}$\mathbf{0.903 \pm 0.057}$ / \textbf{0.81} & $0.872 \pm 0.030$ / 0.66 \\
  & True stage      & $0.853 \pm 0.086$ / 0.84 & $0.939 \pm 0.020$ / 0.89 & $0.908 \pm 0.022$ / 0.54 & $0.923 \pm 0.021$ / 0.74 & $0.904 \pm 0.045$ / 0.79 \\
 \midrule
 \multirow{3}{*}{+MT}
- & Single $q$      & $0.807 \pm 0.100$ / 0.73 & $0.833 \pm 0.100$ / 0.79 & $0.955 \pm 0.044$ / 0.79 & $0.886 \pm 0.075$ / 0.79 & $0.860 \pm 0.076$ / 0.74 \\
- & Predicted stage & $0.931 \pm 0.013$ / 0.53 & $0.759 \pm 0.089$ / 0.67 & $0.960 \pm 0.025$ / 0.80 & $0.847 \pm 0.057$ / 0.73 & $0.909 \pm 0.026$ / 0.60 \\
+ & Single $q$      & $0.807 \pm 0.100$ / 0.73 & $\mathbf{0.833 \pm 0.100}$ / \textbf{0.79} & $\mathbf{0.955 \pm 0.044}$ / \textbf{0.79} & $\mathbf{0.886 \pm 0.075}$ / \textbf{0.79} & $0.860 \pm 0.076$ / 0.74 \\
+ & Predicted stage & $\mathbf{0.931 \pm 0.013}$ / \textbf{0.53} & $0.759 \pm 0.089$ / 0.67 & $0.960 \pm 0.025$ / 0.80 & $0.847 \pm 0.057$ / 0.73 & $\mathbf{0.909 \pm 0.026}$ / \textbf{0.60} \\
  & True stage      & $0.807 \pm 0.100$ / 0.69 & $0.911 \pm 0.040$ / 0.86 & $0.893 \pm 0.007$ / 0.58 & $0.898 \pm 0.026$ / 0.73 & $0.871 \pm 0.040$ / 0.69 \\
 \midrule
 \multirow{3}{*}{+GAN+MT}
- & Single $q$      & $0.793 \pm 0.077$ / 0.74 & $0.823 \pm 0.039$ / 0.79 & $0.959 \pm 0.024$ / 0.79 & $0.882 \pm 0.031$ / 0.79 & $0.856 \pm 0.043$ / 0.75 \\
- & Predicted stage & $0.900 \pm 0.051$ / 0.52 & $0.809 \pm 0.133$ / 0.74 & $0.954 \pm 0.023$ / 0.84 & $0.871 \pm 0.080$ / 0.78 & $\mathbf{0.917 \pm 0.039}$ / \textbf{0.60} \\
+ & Single $q$      & $0.793 \pm 0.077$ / 0.74 & $\mathbf{0.823 \pm 0.039}$ / \textbf{0.79} & \cellcolor{gray!22}$\mathbf{0.959 \pm 0.024}$ / \textbf{0.79} & $\mathbf{0.882 \pm 0.031}$ / \textbf{0.79} & $0.856 \pm 0.043$ / 0.75 \\
+ & Predicted stage & \cellcolor{gray!22}$\mathbf{0.900 \pm 0.051}$ / \textbf{0.52} & $0.809 \pm 0.133$ / 0.74 & $0.954 \pm 0.023$ / 0.84 & $0.871 \pm 0.080$ / 0.78 & \cellcolor{gray!22}$\mathbf{0.917 \pm 0.039}$ / \textbf{0.60} \\
  & True stage      & $0.793 \pm 0.077$ / 0.70 & $0.943 \pm 0.022$ / 0.88 & $0.910 \pm 0.014$ / 0.55 & $0.925 \pm 0.020$ / 0.73 & $0.880 \pm 0.038$ / 0.69 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Conditioning on the predicted
-stage gives the narrowest intervals over the whole life in every
-configuration, at a coverage equal to or above that of the single
-quantile except for +GAN (0.872 against 0.905). For the full framework, the overall width falls from 0.75 to
-0.60, about 20\%, while coverage rises from 0.856 to 0.917. The gain
-comes from the healthy windows, whose intervals narrow from 0.74 to
-0.52 while their coverage rises from 0.79 to 0.90. Within the predicted
-stages, on which the guarantee is defined, the full framework covers
-$0.941 \pm 0.037$ of the windows predicted healthy,
-$0.895 \pm 0.072$ of those predicted in early degradation and
+Three observations follow from the table. First, conditioning on the
+predicted stage gives the best intervals over the whole life. It is
+the best grouping of the last column in every configuration except
++GAN, and for the full framework it is the best overall: compared with
+the single quantile, the width falls from 0.75 to 0.60, about 20\%,
+while coverage rises from 0.856 to 0.917. The gain comes from the
+healthy windows, whose intervals narrow from 0.74 to 0.52 while their
+coverage rises from 0.79 to 0.90, the best healthy-stage result of the
+table. Within the predicted stages, on which the guarantee is defined,
+the full framework covers $0.941 \pm 0.037$ of the windows predicted
+healthy, $0.895 \pm 0.072$ of those predicted in early degradation and
 $0.937 \pm 0.035$ of those predicted near failure.
 
-Stage errors have a cost, which appears when coverage is measured on
-the true stages. There, the
-predicted-stage version over-covers the near-failure windows
-(0.95--0.97) with intervals of 0.80--0.84, and under-covers the early
-degradation windows (0.76--0.85). The true-stage reference shows what
-correct stage recognition would give: 0.89--0.91 near failure with
-intervals of 0.54--0.58, about 35\% narrower. The difference follows
-from the precision of Section~\ref{sec:res_accuracy}: early-degradation
-windows predicted as near-failure enter the near-failure calibration
-group with larger residuals and widen its quantile, while the
-near-failure windows themselves receive more width than they need.
+Second, the near-failure windows are covered by every version (0.95 to
+0.97 with the deployable groupings), but more generously than needed.
+With the predicted stage their intervals measure 0.80--0.84, whereas
+the true-stage reference reaches 0.89--0.91 with intervals of
+0.54--0.58, about 35\% narrower. The difference follows from the
+precision of Section~\ref{sec:res_accuracy}: early-degradation windows
+predicted as near-failure enter the near-failure calibration group
+with larger residuals and widen its quantile. The same confusion
+explains the early-degradation column, the only one where the single
+quantile remains the best grouping, since the predicted-stage
+intervals under-cover these windows (0.76--0.85).
 
-The predictor itself also shapes the intervals. With the predicted
+Third, the predictor itself shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
-from 0.67 to 0.60 at unchanged coverage (0.909). With augmentation
-alone, the width is 0.66 at a coverage of 0.872. Adding augmentation
-to multi-task learning raises the overall coverage from 0.909 to 0.917
-at the same width, so the full framework combines the narrowest
-intervals (0.60) with the highest overall coverage.
+from 0.67 to 0.60 at unchanged coverage (0.909), and adding
+augmentation raises the coverage to 0.917 at the same width, so the
+full framework combines the narrowest intervals with the highest
+overall coverage. With augmentation alone, the width is 0.66 at a
+coverage of 0.872.
 
 The same behaviour holds at other confidence levels.
 Table~\ref{tab:alpha} reports the
