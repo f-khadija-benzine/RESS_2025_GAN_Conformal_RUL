@@ -66,7 +66,7 @@ trained on some bearings must therefore generalise to bearings whose
 life and failure mechanism it has not seen, which is the situation the
 evaluation protocol of Section~\ref{sec:windowing} reproduces.
 
-\begin{figure}[!htb]
+\begin{figure}
   \centering
   \includegraphics[width=0.9\columnwidth]{figures/01_lifetime_distribution.png}
   \caption{Bearing lifetimes across the three operating conditions
@@ -74,7 +74,7 @@ evaluation protocol of Section~\ref{sec:windowing} reproduces.
   \label{fig:lifetime_distribution}
 \end{figure}
 
-\begin{figure*}[!t]
+\begin{figure*}
   \centering
   \includegraphics[width=0.92\textwidth]{figures/02_all_bearings_stages.png}
   \caption{Health indicator (horizontal RMS) of the 15~bearings, one
@@ -133,7 +133,7 @@ half of all near-failure windows. This is the scarcity that Step~2
 targets, and the concentration that makes calibration on few bearings
 fragile.
 
-\begin{figure}[!htb]
+\begin{figure}
   \centering
   \includegraphics[width=\columnwidth]{figures/02_stage_distribution_per_bearing_pct.png}
   \caption{Degradation stage distribution. Left: composition of each
@@ -155,14 +155,14 @@ complementary information, which motivates generating and predicting
 from the full multivariate window rather than from the indicator
 alone.
 
-\begin{figure}[!htb]
+\begin{figure*}
   \centering
-  \includegraphics[width=\columnwidth]{figures/02_feature_matrix_heatmap.png}
+  \includegraphics[width=\textwidth]{figures/02_feature_matrix_heatmap.png}
   \caption{Temporal evolution of the 20 time-domain features (z-scored
   per feature) for Bearing~2-1. Dashed lines: FPT and acceleration
   point.}
   \label{fig:feature_matrix}
-\end{figure}
+\end{figure*}
 
 % ------------------------------------------------------------
 \subsection{Windowing, Normalisation and Partitioning}
