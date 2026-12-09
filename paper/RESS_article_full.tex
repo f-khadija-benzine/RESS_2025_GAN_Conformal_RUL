@@ -2080,9 +2080,8 @@ framework.
 \caption{Coverage and width at a 90\% target under split conformal
 calibration on two bearings and under cross-conformal (CV+)
 calibration on twelve bearings. PICP $\pm$ std over seeds / MPIW.
-Groupings as in Table~\ref{tab:intervals}. Bold: best grouping within
-each calibration scheme; shaded: best in each column. The true stage
-is a reference and is not ranked.}
+Groupings and marks as in Table~\ref{tab:intervals}: bold within each
+calibration scheme, $^{*}$ best in each column.}
 \label{tab:calibration}
 \scriptsize
 \renewcommand{\arraystretch}{1.2}
@@ -2094,14 +2093,14 @@ is a reference and is not ranked.}
 \textbf{Calibration} & \textbf{Grouping} & \textbf{All} & \textbf{Near-failure} & \textbf{All} & \textbf{Near-failure} \\
 \midrule
 \multirow{3}{*}{Split, 2 bearings}
- & Single $q$        & $\mathbf{0.793 \pm 0.069}$ / \textbf{0.68} & $0.871 \pm 0.105$ / 0.69 & $\mathbf{0.830 \pm 0.050}$ / \textbf{0.59} & $0.839 \pm 0.080$ / 0.63 \\
- & Predicted stage   & $0.740 \pm 0.022$ / 0.63 & $\mathbf{0.887 \pm 0.046}$ / \textbf{0.65} & $0.817 \pm 0.047$ / 0.54 & $\mathbf{0.884 \pm 0.046}$ / \textbf{0.67} \\
- & True stage        & $0.786 \pm 0.052$ / 0.55 & $0.860 \pm 0.027$ / 0.47 & $0.811 \pm 0.034$ / 0.46 & $0.864 \pm 0.025$ / 0.49 \\
+ & Single $q$        & $0.793 \pm 0.069$ / 0.68 & $0.871 \pm 0.105$ / 0.69 & $0.830 \pm 0.050$ / 0.59 & $0.839 \pm 0.080$ / 0.63 \\
+ & Predicted stage   & $0.740 \pm 0.022$ / 0.63 & $0.887 \pm 0.046$ / 0.65 & $0.817 \pm 0.047$ / 0.54 & $0.884 \pm 0.046$ / 0.67 \\
+ & True stage (ref.) & $0.786 \pm 0.052$ / 0.55 & $0.860 \pm 0.027$ / 0.47 & $0.811 \pm 0.034$ / 0.46 & $0.864 \pm 0.025$ / 0.49 \\
 \midrule
 \multirow{3}{*}{CV+, 12 bearings}
- & Single $q$        & $0.898 \pm 0.087$ / 0.84 & $0.971 \pm 0.029$ / 0.88 & $0.856 \pm 0.043$ / 0.75 & \cellcolor{gray!22}$\mathbf{0.959 \pm 0.024}$ / \textbf{0.79} \\
- & Predicted stage   & \cellcolor{gray!22}$\mathbf{0.909 \pm 0.040}$ / \textbf{0.67} & \cellcolor{gray!22}$\mathbf{0.968 \pm 0.028}$ / \textbf{0.83} & \cellcolor{gray!22}$\mathbf{0.917 \pm 0.039}$ / \textbf{0.60} & $0.954 \pm 0.023$ / 0.84 \\
- & True stage        & $0.898 \pm 0.065$ / 0.76 & $0.905 \pm 0.027$ / 0.54 & $0.880 \pm 0.038$ / 0.69 & $0.910 \pm 0.014$ / 0.55 \\
+ & Single $q$        & $0.898 \pm 0.087$ / 0.84 & $0.971 \pm 0.029$ / 0.88 & $0.856 \pm 0.043$ / 0.75 & $\mathbf{0.959 \pm 0.024}$ / \textbf{0.79}$^{*}$ \\
+ & Predicted stage   & $\mathbf{0.909 \pm 0.040}$ / \textbf{0.67}$^{*}$ & $\mathbf{0.968 \pm 0.028}$ / \textbf{0.83}$^{*}$ & $\mathbf{0.917 \pm 0.039}$ / \textbf{0.60}$^{*}$ & $0.954 \pm 0.023$ / 0.84 \\
+ & True stage (ref.) & $0.898 \pm 0.065$ / 0.76 & $0.905 \pm 0.027$ / 0.54 & $0.880 \pm 0.038$ / 0.69 & $0.910 \pm 0.014$ / 0.55 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2137,10 +2136,11 @@ subsets are defined by the true stage. Single $q$: one quantile of
 the residuals for all windows. Predicted stage: one quantile per stage
 predicted by the model's own stage head (+MT, +GAN+MT) or by the
 separate stage network (baseline, +GAN); this is the deployable
-framework. True stage: one quantile per true stage, a reference that
-is not ranked. Bold: best grouping within each configuration, i.e.\
-the narrowest interval reaching the 90\% target, or the highest
-coverage when none does. Shaded: best over all configurations.}
+framework. True stage (ref.): one quantile per true stage, known
+only after failure; it is a reference and is not ranked. Bold: within
+each configuration, the narrowest interval among the deployable
+groupings that reach the 90\% target (none is marked when no grouping
+reaches it). $^{*}$: best over all configurations.}
 \label{tab:intervals}
 \scriptsize
 \renewcommand{\arraystretch}{1.2}
@@ -2151,24 +2151,24 @@ coverage when none does. Shaded: best over all configurations.}
 \textbf{Near-failure} & \textbf{Post-FPT} & \textbf{All} \\
 \midrule
 \multirow{3}{*}{Baseline}
- & Single $q$      & $0.825 \pm 0.153$ / 0.83 & \cellcolor{gray!22}$\mathbf{0.902 \pm 0.080}$ / \textbf{0.87} & $0.971 \pm 0.029$ / 0.88 & $\mathbf{0.932 \pm 0.057}$ / \textbf{0.87} & $0.898 \pm 0.087$ / 0.84 \\
+ & Single $q$      & $0.825 \pm 0.153$ / 0.83 & $\mathbf{0.902 \pm 0.080}$ / \textbf{0.87}$^{*}$ & $0.971 \pm 0.029$ / 0.88 & $\mathbf{0.932 \pm 0.057}$ / \textbf{0.87} & $0.898 \pm 0.087$ / 0.84 \\
  & Predicted stage & $\mathbf{0.900 \pm 0.037}$ / \textbf{0.62} & $0.819 \pm 0.100$ / 0.77 & $\mathbf{0.968 \pm 0.028}$ / \textbf{0.83} & $0.885 \pm 0.067$ / 0.80 & $\mathbf{0.909 \pm 0.040}$ / \textbf{0.67} \\
- & True stage      & $0.827 \pm 0.153$ / 0.80 & $0.944 \pm 0.013$ / 0.88 & $0.905 \pm 0.027$ / 0.54 & $0.925 \pm 0.013$ / 0.73 & $0.898 \pm 0.065$ / 0.76 \\
+ & True stage (ref.) & $0.827 \pm 0.153$ / 0.80 & $0.944 \pm 0.013$ / 0.88 & $0.905 \pm 0.027$ / 0.54 & $0.925 \pm 0.013$ / 0.73 & $0.898 \pm 0.065$ / 0.76 \\
 \midrule
 \multirow{3}{*}{+GAN}
- & Single $q$      & $\mathbf{0.846 \pm 0.086}$ / \textbf{0.86} & $\mathbf{0.901 \pm 0.079}$ / \textbf{0.88} & $0.972 \pm 0.028$ / 0.90 & $0.932 \pm 0.055$ / 0.89 & $\mathbf{0.905 \pm 0.064}$ / \textbf{0.86} \\
- & Predicted stage & $0.799 \pm 0.062$ / 0.60 & $0.851 \pm 0.088$ / 0.80 & $\mathbf{0.969 \pm 0.028}$ / \textbf{0.82} & \cellcolor{gray!22}$\mathbf{0.903 \pm 0.057}$ / \textbf{0.81} & $0.872 \pm 0.030$ / 0.66 \\
- & True stage      & $0.853 \pm 0.086$ / 0.84 & $0.939 \pm 0.020$ / 0.89 & $0.908 \pm 0.022$ / 0.54 & $0.923 \pm 0.021$ / 0.74 & $0.904 \pm 0.045$ / 0.79 \\
+ & Single $q$      & $0.846 \pm 0.086$ / 0.86 & $\mathbf{0.901 \pm 0.079}$ / \textbf{0.88} & $0.972 \pm 0.028$ / 0.90 & $0.932 \pm 0.055$ / 0.89 & $\mathbf{0.905 \pm 0.064}$ / \textbf{0.86} \\
+ & Predicted stage & $0.799 \pm 0.062$ / 0.60 & $0.851 \pm 0.088$ / 0.80 & $\mathbf{0.969 \pm 0.028}$ / \textbf{0.82} & $\mathbf{0.903 \pm 0.057}$ / \textbf{0.81}$^{*}$ & $0.872 \pm 0.030$ / 0.66 \\
+ & True stage (ref.) & $0.853 \pm 0.086$ / 0.84 & $0.939 \pm 0.020$ / 0.89 & $0.908 \pm 0.022$ / 0.54 & $0.923 \pm 0.021$ / 0.74 & $0.904 \pm 0.045$ / 0.79 \\
 \midrule
 \multirow{3}{*}{+MT}
- & Single $q$      & $0.807 \pm 0.100$ / 0.73 & $\mathbf{0.833 \pm 0.100}$ / \textbf{0.79} & $\mathbf{0.955 \pm 0.044}$ / \textbf{0.79} & $\mathbf{0.886 \pm 0.075}$ / \textbf{0.79} & $0.860 \pm 0.076$ / 0.74 \\
+ & Single $q$      & $0.807 \pm 0.100$ / 0.73 & $0.833 \pm 0.100$ / 0.79 & $\mathbf{0.955 \pm 0.044}$ / \textbf{0.79} & $0.886 \pm 0.075$ / 0.79 & $0.860 \pm 0.076$ / 0.74 \\
  & Predicted stage & $\mathbf{0.931 \pm 0.013}$ / \textbf{0.53} & $0.759 \pm 0.089$ / 0.67 & $0.960 \pm 0.025$ / 0.80 & $0.847 \pm 0.057$ / 0.73 & $\mathbf{0.909 \pm 0.026}$ / \textbf{0.60} \\
- & True stage      & $0.807 \pm 0.100$ / 0.69 & $0.911 \pm 0.040$ / 0.86 & $0.893 \pm 0.007$ / 0.58 & $0.898 \pm 0.026$ / 0.73 & $0.871 \pm 0.040$ / 0.69 \\
+ & True stage (ref.) & $0.807 \pm 0.100$ / 0.69 & $0.911 \pm 0.040$ / 0.86 & $0.893 \pm 0.007$ / 0.58 & $0.898 \pm 0.026$ / 0.73 & $0.871 \pm 0.040$ / 0.69 \\
 \midrule
 \multirow{3}{*}{+GAN+MT}
- & Single $q$      & $0.793 \pm 0.077$ / 0.74 & $\mathbf{0.823 \pm 0.039}$ / \textbf{0.79} & \cellcolor{gray!22}$\mathbf{0.959 \pm 0.024}$ / \textbf{0.79} & $\mathbf{0.882 \pm 0.031}$ / \textbf{0.79} & $0.856 \pm 0.043$ / 0.75 \\
- & Predicted stage & \cellcolor{gray!22}$\mathbf{0.900 \pm 0.051}$ / \textbf{0.52} & $0.809 \pm 0.133$ / 0.74 & $0.954 \pm 0.023$ / 0.84 & $0.871 \pm 0.080$ / 0.78 & \cellcolor{gray!22}$\mathbf{0.917 \pm 0.039}$ / \textbf{0.60} \\
- & True stage      & $0.793 \pm 0.077$ / 0.70 & $0.943 \pm 0.022$ / 0.88 & $0.910 \pm 0.014$ / 0.55 & $0.925 \pm 0.020$ / 0.73 & $0.880 \pm 0.038$ / 0.69 \\
+ & Single $q$      & $0.793 \pm 0.077$ / 0.74 & $0.823 \pm 0.039$ / 0.79 & $\mathbf{0.959 \pm 0.024}$ / \textbf{0.79}$^{*}$ & $0.882 \pm 0.031$ / 0.79 & $0.856 \pm 0.043$ / 0.75 \\
+ & Predicted stage & $\mathbf{0.900 \pm 0.051}$ / \textbf{0.52}$^{*}$ & $0.809 \pm 0.133$ / 0.74 & $0.954 \pm 0.023$ / 0.84 & $0.871 \pm 0.080$ / 0.78 & $\mathbf{0.917 \pm 0.039}$ / \textbf{0.60}$^{*}$ \\
+ & True stage (ref.) & $0.793 \pm 0.077$ / 0.70 & $0.943 \pm 0.022$ / 0.88 & $0.910 \pm 0.014$ / 0.55 & $0.925 \pm 0.020$ / 0.73 & $0.880 \pm 0.038$ / 0.69 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2194,9 +2194,8 @@ the true-stage reference reaches 0.89--0.91 with intervals of
 precision of Section~\ref{sec:res_accuracy}: early-degradation windows
 predicted as near-failure enter the near-failure calibration group
 with larger residuals and widen its quantile. The same confusion
-explains the early-degradation column, the only one where the single
-quantile remains the best grouping, since the predicted-stage
-intervals under-cover these windows (0.76--0.85).
+explains why the predicted-stage intervals under-cover the
+early-degradation windows (0.76--0.85).
 
 Third, the predictor itself shapes the intervals. With the predicted
 stage, multi-task learning narrows the intervals over the whole life
