@@ -2524,32 +2524,87 @@ transition to near failure, are natural extensions.
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper proposed a framework for bearing RUL prediction in which a
-single multi-task network delivers the RUL estimate, the degradation
-stage and a calibrated prediction interval. Its central element is a
-stage-conditional cross-conformal procedure: the intervals are
-calibrated on every non-test bearing through CV+ and conditioned on the
-stage that the network itself predicts. The stage labels and RUL
-targets are derived automatically from a guarded health-indicator
-criterion, and a stage-conditioned generative adversarial network
-supplies multivariate near-failure windows for training without
-entering calibration.
+Predictive maintenance turns a forecast of the remaining life of a
+component into a decision on when to intervene, and the quality of
+that decision depends on two properties of the forecast: how close the
+RUL estimate is to the true remaining life, and how reliably its
+uncertainty is stated. This paper addressed both for rolling element
+bearings with a framework in which a single multi-task network
+delivers the RUL estimate, the degradation stage and a calibrated
+prediction interval, so that the forecast is both more precise and
+accompanied by a narrower interval whose coverage is guaranteed.
 
-On XJTU-SY, under bearing-level cross-validation over five seeds, the
-framework reached a near-failure RMSE of 0.206 and an overall RMSE of
-0.291, 8\% and 24\% below a single-task baseline without augmentation. Cross-conformal
+The central contribution is a stage-conditional cross-conformal
+procedure. Instead of calibrating on a few held-out units with a
+single quantile, as in the conformal studies published on bearings so
+far, the intervals are calibrated on every non-test bearing through
+CV+ and conditioned on the stage that the network itself predicts.
+On XJTU-SY, under bearing-level cross-validation over five seeds, this
 calibration delivered a coverage of 0.917 at a 90\% target, where
-conventional split calibration on two bearings reached at most 0.83.
-Conditioning the intervals on the predicted stage narrowed them by
-about 20\% at higher coverage. Reporting coverage per stage and per
-bearing showed where the guarantee is met and where it is not, which
-gives a maintenance planner a sound basis for using the intervals.
+split calibration on two bearings reached at most 0.83, and
+conditioning on the predicted stage narrowed the intervals by about
+20\% while raising the coverage from 0.856 to 0.917. The coverage also
+holds within each predicted stage, at 0.941, 0.895 and 0.937 for the
+windows predicted healthy, in early degradation and near failure,
+which is where the guarantee is defined and where a maintenance
+decision is taken.
 
-Future work will validate the framework on further run-to-failure
-datasets, improve the recognition of the transition to the
-near-failure stage, which is the most direct way to narrow the
-intervals where decisions are taken, and extend the calibration to an
-adaptive scheme for bearings in service.
+The second contribution is the multi-task network itself. Learning
+the degradation stage jointly with the RUL gives the encoder an
+explicit view of the degradation dynamics and lowers the overall RMSE
+from 0.385 to 0.297. The same stage head then supplies the grouping
+used by the conformal layer, so that one auxiliary task serves twice,
+first to sharpen the point prediction and then to adapt the width of
+the interval to the state of the bearing, without any additional
+model.
+
+The third contribution is a stage-conditioned generative adversarial
+network that produces complete multivariate near-failure windows,
+rather than scalar degradation curves, and is confined to training so
+that calibration remains on real data and the guarantee is preserved.
+Augmentation lowers the overall RMSE by about 10\% on its own and,
+combined with multi-task learning, gives the most accurate and most
+stable predictor of the study, with a near-failure RMSE of
+$0.206 \pm 0.026$ and an overall RMSE of 0.291, 8\% and 24\% below the
+single-task baseline, together with the highest interval coverage.
+The stage labels and RUL targets on which all three components rely
+are derived automatically from a guarded health-indicator criterion,
+so the framework needs no manual annotation of the degradation.
+
+Compared with recent work on the same dataset, the framework adds what
+point-prediction methods do not provide and what earlier uncertainty
+methods provide only partially. GAN-based approaches have augmented
+scalar health indicators and judged the result by accuracy alone;
+here the synthetic data are multivariate, stage-conditioned and
+assessed for their effect on the intervals as well. Parametric
+uncertainty layers and quantile methods give intervals without a
+coverage guarantee; the conformal intervals of this framework carry
+one. Among the conformal studies, the framework reaches the same
+aggregate coverage as the closest reported result (0.917 against
+0.919) with intervals about 8\% narrower (0.60 against 0.654), and it
+is the only one to report coverage by degradation stage and by
+bearing, which shows a planner where the intervals can be trusted.
+
+These properties are what an optimisation of maintenance decisions
+requires. A replacement or inspection schedule computed from a point
+estimate inherits its errors without knowing their size; a schedule
+computed from a calibrated interval can weigh the cost of acting early
+against the risk of failure at a known confidence level, for instance
+by planning on the lower bound of the interval. The narrower the
+interval at a guaranteed coverage, the less life is sacrificed for
+safety, and the stage label indicates when the bearing has entered
+the regime in which such decisions become urgent. The framework
+therefore provides the prognostic layer of an AI- and
+optimisation-based predictive maintenance strategy, in which accurate
+and reliably bounded RUL forecasts feed the decision model.
+
+Future work will follow this direction. The intervals will be
+integrated into a cost-based maintenance optimisation model to
+quantify the economic value of their precision, the framework will be
+validated on further run-to-failure datasets, the recognition of the
+transition to the near-failure stage will be refined to narrow the
+intervals further where decisions are taken, and the calibration will
+be extended to an adaptive scheme for bearings in service.
 
 
 \section*{Data and code availability}
