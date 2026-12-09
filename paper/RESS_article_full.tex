@@ -2409,9 +2409,10 @@ norm.: normalised. rel.: relative. conf.: conformal. cov.: coverage.
 This section interprets the results of Section~\ref{sec:results} in
 the light of the three research questions of
 Section~\ref{sec:summary_gaps}. It examines the role of each component
-of the framework (RQ1--RQ3), what the coverage guarantee does and does
-not ensure on a small run-to-failure dataset, how the intervals can
-support maintenance decisions, and what limits the present study.
+of the framework (RQ1--RQ3), positions each contribution against
+previous work, clarifies what the coverage guarantee ensures on a small
+run-to-failure dataset, shows how the intervals can support
+maintenance decisions, and states what limits the present study.
 
 \subsection{Role of Each Component}
 
@@ -2449,14 +2450,67 @@ suggests why: the predictor improved little when the number of real
 near-failure windows was increased as well, so with a multivariate
 input, a piecewise target and a stage-aware encoder, the number of
 near-failure windows is no longer the main limitation. Earlier GAN
-studies on XJTU-SY report gains of 15--30\% in
-RMSE~\cite{9486650, lu_joint_2022}, but on scalar health indicators
-and with other targets and protocols, where that limitation is
-stronger. Regarding RQ3, the two components are therefore
+studies on XJTU-SY report larger gains, 15--30\% in
+RMSE~\cite{9486650, lu_joint_2022}, under other inputs, targets and
+protocols, where that limitation is stronger. Regarding RQ3, the two components are therefore
 complementary: multi-task learning provides most of the gain in
 accuracy and the stage that conditions the intervals, and generative
 augmentation adds a smaller but consistent improvement in accuracy and
 stability, so that their combination gives the best framework.
+
+\subsection{Contributions Relative to Previous Work}
+
+Each component of the framework answers a limitation identified in
+Section~\ref{sec:related_work}, and the results allow the gain to be
+stated against the closest published work.
+
+The calibration procedure is the clearest advance. The two conformal
+studies on bearing RUL calibrate on a held-out split and report a
+single aggregate coverage: Bott et al.~\cite{11373138} reach 0.919
+with a mean width of 0.654 for predictors trained on simulated data,
+and Wang et al.~\cite{wang_uncertainty-aware_2026} raise the coverage
+of Monte Carlo dropout intervals from 0.484 to 0.945 by conformal
+recalibration. The present framework reaches the same coverage level
+(0.917) with intervals about 8\% narrower than the closest reported
+width (0.60), and it does so with a calibration that uses every
+non-test bearing. The comparison with split calibration on two
+bearings, which reached at most 0.83 in this study, shows why this
+matters: on a dataset of fifteen units, the number of calibration
+bearings, not the model, decides whether the nominal coverage is met.
+To our knowledge, cross-conformal calibration has not been applied to
+bearing RUL before, nor has coverage been reported per degradation
+stage and per bearing, which turns an aggregate guarantee into
+information a planner can use.
+
+The coupling of multi-task learning and conformal prediction is the
+second difference. Multi-task RUL models with uncertainty have so far
+relied on parametric outputs, such as mixture density
+networks~\cite{wang_multi-task_2024} or Bayesian
+layers~\cite{gao_bmtr-former_2026}, whose intervals carry no coverage
+guarantee and, as the reliability curves of Lu et
+al.~\cite{lu_joint_2022} show for a Gaussian output layer, tend to be
+overconfident. The only multi-task study with conformal
+intervals~\cite{11488562} addresses turbofan engines and does not use
+the stage to calibrate. Here the stage head both improves the
+prediction and conditions the calibration, which narrows the
+intervals by about 20\% at higher coverage; the auxiliary task thus
+becomes part of the uncertainty model rather than a regulariser only.
+
+The generative component differs from earlier GAN augmentation for
+bearings in what it generates and in how it is evaluated. Previous
+studies augmented scalar health indicators without conditioning on the
+degradation stage and judged the result by point accuracy
+alone~\cite{9486650, lu_joint_2022}. The proposed generator produces
+complete multivariate windows for a requested stage, is kept out of
+calibration so that the guarantee is preserved, and is evaluated on
+both the point prediction and the intervals: it lowers the overall
+error on its own and, combined with multi-task learning, yields the
+most stable predictor and the highest coverage of the study. Finally,
+the stage labels and RUL targets are derived automatically from a
+guarded health-indicator criterion, whereas many multi-task studies
+rely on manually annotated fault
+labels~\cite{8709822, LAI2026112091, 11434241}, so the whole pipeline
+runs without manual labelling.
 
 \subsection{What the Guarantee Covers}
 
@@ -2499,7 +2553,13 @@ needed to plan it, so that the decision is protected against
 overestimation of the remaining life at the chosen confidence level.
 Because the interval is conditioned on the predicted stage, the same
 rule automatically becomes more cautious once a bearing is recognised
-as near failure. The per-bearing results also indicate when such a rule
+as near failure. In an optimisation-based maintenance strategy, the
+interval enters the decision model directly: the schedule can weigh
+the cost of an early intervention against the risk of failure at a
+known confidence level, and every reduction in width at guaranteed
+coverage reduces the useful life sacrificed for safety. Precision of
+the prognostic layer, in the point estimate and in the interval,
+therefore translates into lower maintenance cost. The per-bearing results also indicate when such a rule
 should not be trusted alone: on short-lived bearings that fail
 abruptly, a confident prediction can still be wrong, and a fixed
 inspection schedule or a threshold on the raw health indicator remains
@@ -2525,8 +2585,9 @@ transition to near failure, are natural extensions.
 \label{sec:conclusion}
 
 Predictive maintenance turns a forecast of the remaining life of a
-component into a decision on when to intervene, and the quality of
-that decision depends on two properties of the forecast: how close the
+component into a decision on when to intervene. The precision of that
+forecast remains the main difficulty of prognostics, and the quality
+of the decision depends on two of its properties: how close the
 RUL estimate is to the true remaining life, and how reliably its
 uncertainty is stated. This paper addressed both for rolling element
 bearings with a framework in which a single multi-task network
@@ -2571,32 +2632,22 @@ The stage labels and RUL targets on which all three components rely
 are derived automatically from a guarded health-indicator criterion,
 so the framework needs no manual annotation of the degradation.
 
-Compared with recent work on the same dataset, the framework adds what
-point-prediction methods do not provide and what earlier uncertainty
-methods provide only partially. GAN-based approaches have augmented
-scalar health indicators and judged the result by accuracy alone;
-here the synthetic data are multivariate, stage-conditioned and
-assessed for their effect on the intervals as well. Parametric
-uncertainty layers and quantile methods give intervals without a
-coverage guarantee; the conformal intervals of this framework carry
-one. Among the conformal studies, the framework reaches the same
-aggregate coverage as the closest reported result (0.917 against
-0.919) with intervals about 8\% narrower (0.60 against 0.654), and it
-is the only one to report coverage by degradation stage and by
-bearing, which shows a planner where the intervals can be trusted.
+Compared with recent work on XJTU-SY, the framework is, to our
+knowledge, the first to calibrate bearing RUL intervals on every
+non-test unit, to condition them on a predicted degradation stage and
+to report their coverage by stage and by bearing; it reaches the
+coverage of the closest conformal study with intervals about 8\%
+narrower, and it extends GAN augmentation from scalar indicators to
+stage-conditioned multivariate windows evaluated on the intervals as
+well as on accuracy.
 
-These properties are what an optimisation of maintenance decisions
-requires. A replacement or inspection schedule computed from a point
-estimate inherits its errors without knowing their size; a schedule
-computed from a calibrated interval can weigh the cost of acting early
-against the risk of failure at a known confidence level, for instance
-by planning on the lower bound of the interval. The narrower the
-interval at a guaranteed coverage, the less life is sacrificed for
-safety, and the stage label indicates when the bearing has entered
-the regime in which such decisions become urgent. The framework
-therefore provides the prognostic layer of an AI- and
-optimisation-based predictive maintenance strategy, in which accurate
-and reliably bounded RUL forecasts feed the decision model.
+These results serve the aim of a prognosis based on artificial
+intelligence and optimisation: improving the precision of the RUL, in
+the point estimate and in the interval, so that the decision model
+that schedules maintenance can trade the cost of acting early against
+the risk of failure at a known confidence level. A narrower interval at
+guaranteed coverage means less useful life sacrificed for safety, and
+the predicted stage signals when such decisions become urgent.
 
 Future work will follow this direction. The intervals will be
 integrated into a cost-based maintenance optimisation model to
